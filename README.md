@@ -1,12 +1,12 @@
-# Título do Projeto
+# Onde Tem
 
-`CURSO`
+Análise e Desenvolvimento de Sistemas - PUC Minas
 
-`DISCIPLINA`
+Desenvolvimento de aplicação web front-end
 
-`SEMESTRE`
+2º semestre/2026
 
-[Descrever resumidamente, em um ou dois parágrafos, o projeto desenvolvido.]
+O objetivo desse projeto é a criação de uma aplicação web destinada a pessoas que buscam comprar um determinado produto e desejam saber mais sobre a qualidade do mesmo e onde encontrar com mais custo benefício.
 
 ## Integrantes
 
@@ -19,7 +19,7 @@
 
 ## Orientador
 
-* Nome completo do professor
+* Claudiney Vander Ramos
 
 # Documentação
 
