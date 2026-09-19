@@ -18,10 +18,6 @@ A equipe utiliza o Scrum como base para definição do processo de desenvolvimen
 - Equipe de Desenvolvimento: Abner Paiva, Arthur Madureira, Gustavo Guedes, José Augusto, Narayane Ferreira e Sara Gonçalves
 - Equipe de Design: Sara Gonsalve, Jose Augusto
 
-> **Links Úteis**:
-> - [11 Passos Essenciais para Implantar Scrum no seu 
-> Projeto](https://mindmaster.com.br/scrum-11-passos/)
-> - [Scrum em 9 minutos](https://www.youtube.com/watch?v=XfvQWnRgxG0)
 
 ### Processo
 
