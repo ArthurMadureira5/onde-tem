@@ -13,10 +13,10 @@ A metodologia ágil escolhida para o desenvolvimento deste projeto foi o SCRUM, 
 
 A equipe utiliza o Scrum como base para definição do processo de desenvolvimento.
 [Adicione informações abaixo sobre a divisão de papéis entre os membros da equipe.]
-- Scrum Master: [Nome de um membro da equipe, principal responsável pela gestão do projeto.]
-- Product Owner: [Nome de um membro da equipe, representante dos interesses de todos os envolvidos (Stakeholders), define as funcionalidades do produto e prioriza os itens de Product Backlog.]
-- Equipe de Desenvolvimento: [Nomes de todos os membros da equipe, pois todos os membros deverão implementar uma tela/funcionalidade.]
-- Equipe de Design: [Nomes dos membros da equipe que trabalharão com design.]
+- Scrum Master: Abner Paiva
+- Product Owner: Arthur Madureira
+- Equipe de Desenvolvimento: Abner Paiva, Arthur Madureira, Gustavo Guedes, José Augusto, Narayane Ferreira e Sara Gonçalves
+- Equipe de Design: Sara Gonsalve, Jose Augusto
 
 > **Links Úteis**:
 > - [11 Passos Essenciais para Implantar Scrum no seu 
@@ -34,12 +34,10 @@ A equipe utiliza o GitHub Projects para o acompanhamento do desenvolvimento do p
 - Testing: Esta coluna representa as Tarefas da Etapa em Revisão e/ou Teste. O integrante definido pela equipe revisa/testa a Tarefa do colega e, logo em seguida, apresenta na descrição da tarefa os resultados obtidos. O integrante que desenvolveu a Tarefa que apresenta revisões a serem realizadas deve aprimorar a sua Tarefa a partir das observações recebidas antes de movê-la para Done.
 - Done: Esta coluna representa as Tarefas concluídas, considerando que as Tarefas passaram pelos testes, foram aprimoradas pelos feedbacks obtidos nas revisões/testes e estão prontas para ser entregues.
 
-[Adicione uma imagem do Kanban do projeto]
-
-> **Links Úteis**:
-> - [Planejamento de projetos para desenvolvedores](https://github.com/features/project-management/)
-> - [Sobre Projects](https://docs.github.com/pt/github/managing-your-work-on-github/about-project-boards)
-> - [Ferramentas de gerenciamento do Projects no GitHub](https://www.youtube.com/watch?v=RXEy6CFu9Hk)
+<figure> 
+  <img src="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Kanbanavaliacaodeprodutos.png"
+    <figcaption>Figura 2 - Tela do kanban no GitHub utilizada pelo grupo</figcaption>
+</figure> 
 
 
 ### Etiquetas
@@ -67,10 +65,10 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 
 | AMBIENTE                            | PLATAFORMA                         | LINK DE ACESSO                         |
 |-------------------------------------|------------------------------------|----------------------------------------|
-| Repositório de código fonte         | GitHub                             | http://....                            |
-| Documentos do projeto               | GitHub                             | http://....                            |
+| Repositório de código fonte         | GitHub                             |https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/tree/main/codigo-fonte|
+| Documentos do projeto               | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/01-Documenta%C3%A7%C3%A3o%20de%20Contexto.md|
 | Projeto de Interface                | Figma                              | http://....                            |
-| Gerenciamento do Projeto            | GitHub Projects                    | http://....                            |
+| Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/projects|
 | Hospedagem                          | GitHub Pages                       | http://....                            |
 
 
