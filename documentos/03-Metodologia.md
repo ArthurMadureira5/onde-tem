@@ -63,7 +63,7 @@ Os artefatos do projeto são desenvolvidos a partir de diversas plataformas e a 
 |-------------------------------------|------------------------------------|----------------------------------------|
 | Repositório de código fonte         | GitHub                             |https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/tree/main/codigo-fonte|
 | Documentos do projeto               | GitHub                             | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/01-Documenta%C3%A7%C3%A3o%20de%20Contexto.md|
-| Projeto de Interface                | Figma                              | http://....                            |
+| Projeto de Interface                | Figma                              | https://www.figma.com/proto/TXqyK3UnqAghCXjcaXupNN/Projeto-Eixo-1?node-id=22-3022&p=f&m=draw&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=22%3A3022|
 | Gerenciamento do Projeto            | GitHub Projects                    | https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/projects|
 | Hospedagem                          | GitHub Pages                       | http://....                            |
 
