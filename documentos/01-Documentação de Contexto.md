@@ -38,7 +38,6 @@ Esse cenário é reforçado por um estudo publicado na revista Electronic Commer
 
 Diante dessa realidade, torna-se necessário desenvolver soluções que promovam maior segurança, confiança e praticidade durante o processo de compra. Nesse contexto, o presente projeto propõe a criação de uma plataforma que reúna informações confiáveis sobre produtos e vendedores, auxiliando os consumidores a realizarem escolhas mais seguras, conscientes e eficientes.
 
-Este link pode ajudar a equipe a formular a justificativa: [Como montar a justificativa.](https://guiadamonografia.com.br/como-montar-justificativa-do-tcc/)
 
 ## Público-Alvo
 
