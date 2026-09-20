@@ -5,7 +5,6 @@ Segundo Kotler e Keller (2012), o processo de decisão de compra envolve diferen
 ## Problema
 As compras online apresentam diversos problemas para os consumidores. Muitos sites não fornecem informações claras sobre os vendedores nem avaliações confiáveis, o que aumenta o risco de golpes e fraudes. Além disso, pessoas idosas ou com pouca experiência em tecnologia podem ter dificuldades para identificar lojas seguras. Outro desafio é a grande quantidade de sites e aplicativos disponíveis, cada um com preços, promoções e produtos diferentes, obrigando o usuário a gastar mais tempo pesquisando para encontrar a melhor opção. Isso torna o processo de compra mais complexo, demorado e inseguro. 
 
-Este link pode ajudar a equipe a entender mais sobre definição do problema: [Objetivos, Problema de pesquisa e Justificativa.](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
 
 
 ## Objetivos
@@ -28,7 +27,6 @@ Otimizar o tempo gasto na busca por produtos e promoções.
 
 Auxiliar os usuários na tomada de decisões de compra mais seguras e vantajosas. 
  
-Este link pode ajudar a equipe a entender mais sobre definição dos objetivos: [Objetivos, Problema de pesquisa e Justificativa.](https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3)
 
 ## Justificativa
 
@@ -46,8 +44,5 @@ Este link pode ajudar a equipe a formular a justificativa: [Como montar a justif
 
 O público-alvo da plataforma abrange pessoas de diferentes faixas etárias, desde jovens até idosos, que tenham interesse em realizar compras pela internet. A plataforma busca atender consumidores que procuram mais praticidade, segurança e eficiência durante o processo de compra, facilitando a busca por produtos, a comparação entre opções e a escolha do melhor local para realizar a aquisição.
 
-Os links abaixo podem ajudar a equipe a conhecer um pouco mais sobre o público-alvo. 
 
-> - [Público-alvo](https://blog.hotmart.com/pt-br/publico-alvo/)
-> - [Público-alvo: o que é, tipos, como definir seu público e exemplos](https://klickpages.com.br/blog/publico-alvo-o-que-e/)
 
