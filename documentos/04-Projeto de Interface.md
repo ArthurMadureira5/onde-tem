@@ -26,7 +26,7 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 <hr>
 
 <h3><b>Tela - Home page</b></h3>
-<p>A tela de home page apresenta banners que remetem para as páginas de Livros, Tutorias e Cadastro, depoimentos de estudantes e uma breve descrição sobre o projeto. </p>
+<p>A tela de home page apresenta lojas e produtos nas quais o usuário pode encontrar o produto que deseja ou que se que possa o interessar. Juntamente, tendo acesso a categoria de produtos e barra de pesquisa.</p>
   
 ![homepage](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Tela%20inial.png)
 
@@ -36,42 +36,42 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 <hr>
 
 
-<h3><b>Tela - Livros</b></h3>
-<p>A tela de Livros apresenta os livros disponíveis para troca, as informações sobre os livros e o contato do proprietário do livro.</p>
+<h3><b>Tela - Catalogo de itens</b></h3>
+<p>A tela dos itens mais comprados e pesquisados com seus preços, lojas oficiais, filtragem, sistema de notas e com a opção de favoritar o item. </p>
   
 ![livros](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Itens.png)
 
   
 <figure> 
-  <figcaption> Figura 4 - Tela de Livros
+  <figcaption> Figura 4 - Tela de Catalogo de itens
 </figure> 
 <hr>
 
-<h3><b>Tela - Tutorias</b></h3>
-<p>A tela de Tutorias apresenta as informações sobre os tutores/alunos, disciplinas e informações para contato.</p>
+<h3><b>Tela - Item</b></h3>
+<p>A tela do item, apresenta com mais detalhes informações do produto como frete, avaliações e fotos do mesmo além de mostrar itens semelhantes ou correlacionados e por fim o cliente pode fazer a compra do produto.</p>
 
 
 ![tutoria (1)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Pag%20item.png)
 
   
 <figure>  
-    <figcaption>Figura 5 - Tela de Tutorias      
+    <figcaption>Figura 5 - Tela do item     
 </figure> 
 <hr>
 
-<h3><b>Tela – Login</b></h3>
-<p>A tela de Login apresenta campos para a inserção do e-mail e da senha, e a funcionalidade de manter-se logado. </p>
+<h3><b>Tela – Avaliação</b></h3>
+<p>A tela onde o usuário pode tanto ver os comentários quanto tecer comentários sobre o produto de consumidores. </p>
   
   ![login](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Avalia%C3%A7oes.png)
 
 
 <figure> 
-    <figcaption>Figura 6 - Tela de acesso à conta do usuário
+    <figcaption>Figura 6 - Tela de Avaliação
 </figure>
 <hr>
 
-<h3><b>Tela – Cadastro</b></h3>
-<p>A tela de cadastro apresenta os seguintes campos para a inserção das informações pessoais do usuário: Nome Completo, E-mail, Telefone, Instituição de Ensino, Endereço, Senha e Confirmação de Senha.</p>
+<h3><b>Tela – Cadastro/Login</b></h3>
+<p>A tela de cadastro apresenta para usuários que são novos no site e não tem conta, permitindo que eles façam uma, ou usuários que não estam logado mais possuem conta. Eles colocam sua conta de e-mail e criam senhas e podem acessar com uma conexão na conta google ou facebook..</p>
   
   ![cadastro](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Cadastro.png)
 
@@ -81,19 +81,19 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 </figure>
 <hr> 
   
-  <h3><b>Tela – Perfil</b></h3>
-<p>A tela de Perfil apresenta um menu lateral, que permite ter acesso às informações do usuário (que foram inseridas na Página de Cadastro), às telas de Cadastro de Livros e de Tutores, e à opção de "Logout".  </p>
+  <h3><b>Tela – Carrinho vazio</b></h3>
+<p>A tela de carrinho vazio apresenta quando o cliente clica no ícone de carrinho mesmo sem um produto selecionado</p>
   
 ![perfil](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Carrinho.png)
 
 
 <figure> 
-    <figcaption>Figura 8 - Tela de Perfil
+    <figcaption>Figura 8 - Tela de Carrinho vazio
 </figure>
 <hr>
 
-  <h3><b>Tela – Cadastro de Livros</b></h3>
-<p>A tela de Cadastro de Livros apresenta os seguintes campos: Título, Imagem da capa, Resumo, Autor, Ano de publicação, Área de conhecimento, Estado de conservação, Nome do(a) proprietário(a) e Contato. Esta tela só pode ser acessada por usuários cadastrados, após realizarem o Login.   </p>
+  <h3><b>Tela – Carrinho com o produto </b></h3>
+<p>A tela de carrinho com o produto apresenta a partir do momento que o produto é selecionado na pagina do item em comprar agora, mostrando o subtotal da compra e caso tenha algum cupom pode selecionar. O método de pagamento também é possível escolher. </p>
   
 
 ![livros (1)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Carrinho%20com%20tenis.png)
@@ -102,17 +102,17 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 
 
 <figure> 
-    <figcaption>Figura 9 - Tela de Cadastro de Livros
+    <figcaption>Figura 9 - Tela do Carrinho vazio
 </figure>
  <hr>
 
-  <h3><b>Tela – Cadastro de Tutores</b></h3>
-<p>A tela de Cadastro de Tutores apresenta os seguintes campos: Foto, Nome, Instituição de ensino, Cidade, Disciplina e Contato. Esta tela só pode ser acessada por usuários cadastrados, após realizarem o Login. </p>
+  <h3><b>Tela – Checkout</b></h3>
+<p>A tela de Checkout é a tela para finalizar a compra e assim poder escolher o local da entrega, revisar a compra e assim finaliza-la </p>
   
 ![tutores](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Compra.png)
 
 <figure> 
-    <figcaption>Figura 10 - Tela de Cadastro de Tutores
+    <figcaption>Figura 10 - Tela de Checkout
 </figure>
 
 
