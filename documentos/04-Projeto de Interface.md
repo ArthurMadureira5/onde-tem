@@ -73,7 +73,7 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 <h3><b>Tela – Cadastro/Login</b></h3>
 <p>A tela de cadastro apresenta para usuários que são novos no site e não tem conta, permitindo que eles façam uma, ou usuários que não estam logado mais possuem conta. Eles colocam sua conta de e-mail e criam senhas e podem acessar com uma conexão na conta google ou facebook..</p>
   
-  ![cadastro](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Cadastro.png)
+  ![cadastro](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/login_2.jpeg)
 
 
 <figure> 
@@ -96,7 +96,7 @@ As telas do sistema apresentam uma estrutura comum que é apresentada na figura 
 <p>A tela de carrinho com o produto apresenta a partir do momento que o produto é selecionado na pagina do item em comprar agora, mostrando o subtotal da compra e caso tenha algum cupom pode selecionar. O método de pagamento também é possível escolher. </p>
   
 
-![livros (1)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/Carrinho%20com%20tenis.png)
+![livros (1)](https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/blob/main/documentos/img/avaliacao_2.jpeg)
 
 
 
