@@ -73,6 +73,20 @@ a {
     cursor: pointer;
 }
 
+.menu-usuario a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.menu-usuario img {
+    width: 20px;
+}
+
+.busca-topo img {
+    width: 18px;
+}
+
 /* menu de categorias */
 .categorias {
     display: flex;
