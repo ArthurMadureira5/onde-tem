@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onde Tem</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="home-page.css">
+</head>
+<body>
+
+    <!-- cabeçalho -->
+    <header class="cabecalho">
+        <a href="#" class="logo">🔍 ONDE TEM</a>
+
+        <!-- barra de busca do topo -->
+        <form class="busca-topo">
+            <input type="text" placeholder="Buscar produtos, marcas e categorias...">
+            <button type="submit">🔍</button>
+        </form>
+
+        <!-- botões do topo -->
+        <div class="menu-usuario">
+            <button class="botao-tema">🌙</button>
+            <a href="#">👤 Entrar</a>
+            <a href="#">🛒 Carrinho</a>
+        </div>
+    </header>
+
+    <!-- menu de categorias -->
+    <nav class="categorias">
+        <a href="#">Todos</a>
+        <a href="#">Esportes</a>
+        <a href="#">Acessórios</a>
+        <a href="#">Beleza</a>
+        <a href="#">Casa</a>
+        <a href="#">Eletrônicos</a>
+        <a href="#">Moda</a>
+    </nav>
+
+    <main class="principal">
+
+        <!-- lado esquerdo azul -->
+        <section class="destaque">
+            <p class="boas-vindas">BEM-VINDO AO ONDE TEM</p>
+            <h1>Descubra o <span>melhor</span> de tudo.</h1>
+
+            <!-- busca do destaque -->
+            <form class="busca-destaque">
+                <input type="text" placeholder="O que você procura?">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <p class="texto-destaque">Milhares de produtos com avaliações reais e entrega garantida em todo o Brasil.</p>
+        </section>
+
+        <!-- lado direito -->
+        <section class="conteudo">
+
+            <!-- lojas parceiras -->
+            <div class="lojas">
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #0086ff;">magalu</div>
+                    <p class="loja-nome">Magazine Luiza</p>
+                    <p class="loja-desconto">6%</p>
+                    <p class="loja-antes">era 1%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #ff5a00;">B:</div>
+                    <p class="loja-nome">Brastemp</p>
+                    <p class="loja-desconto">8%</p>
+                    <p class="loja-antes">era 0.5%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #8cc63f;">Consul</div>
+                    <p class="loja-nome">Consul</p>
+                    <p class="loja-desconto">8%</p>
+                    <p class="loja-antes">era 0.5%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #111111;">FAST</div>
+                    <p class="loja-nome">Fast Shop</p>
+                    <p class="loja-desconto">até 6%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #1f6fd1;">W</div>
+                    <p class="loja-nome">Webcontinental</p>
+                    <p class="loja-desconto">0.5%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #111111;">amazon</div>
+                    <p class="loja-nome">Amazon</p>
+                    <p class="loja-desconto">Até 50%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #f68b1f;">KaBuM!</div>
+                    <p class="loja-nome">KaBuM!</p>
+                    <p class="loja-desconto">0.5%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #e6334a;">LG</div>
+                    <p class="loja-nome">Loja Online LG</p>
+                    <p class="loja-desconto">0.5%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #0d2a52;">Electrolux</div>
+                    <p class="loja-nome">Electrolux</p>
+                    <p class="loja-desconto">Até 50%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #007db8;">DELL</div>
+                    <p class="loja-nome">Dell</p>
+                    <p class="loja-desconto">20%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #7b2ff7;">N</div>
+                    <p class="loja-nome">Netshoes</p>
+                    <p class="loja-desconto">Até 60%</p>
+                </div>
+                <div class="loja">
+                    <div class="loja-icone" style="background-color: #444444;">AVON</div>
+                    <p class="loja-nome">Avon</p>
+                    <p class="loja-desconto">14%</p>
+                    <p class="loja-antes">era 1%</p>
+                </div>
+            </div>
+
+            <!-- cards de produtos -->
+            <div class="vitrine">
+
+                <!-- card de celulares -->
+                <div class="grupo">
+                    <h2>Celulares</h2>
+                    <div class="card">
+                        <div class="produto">
+                            <div class="foto">iPhone 11 Pro</div>
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 1.299,00</p>
+                                <p class="preco-atual">R$ 899,90</p>
+                            </div>
+                        </div>
+                        <div class="produto">
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 620,00</p>
+                                <p class="preco-atual">R$ 459,00</p>
+                            </div>
+                            <div class="foto">Galaxy S23</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card de tvs -->
+                <div class="grupo">
+                    <h2>TVs</h2>
+                    <div class="card">
+                        <div class="produto">
+                            <div class="foto">TV Samsung</div>
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 3.200,00</p>
+                                <p class="preco-atual">R$ 1.000,90</p>
+                            </div>
+                        </div>
+                        <div class="produto">
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 2.000,00</p>
+                                <p class="preco-atual">R$ 860,99</p>
+                            </div>
+                            <div class="foto">TV LG 43"</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- card de consoles -->
+                <div class="grupo">
+                    <h2>Consoles</h2>
+                    <div class="card">
+                        <div class="produto">
+                            <div class="foto">PlayStation 5</div>
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 4.200,00</p>
+                                <p class="preco-atual">R$ 3.400,99</p>
+                            </div>
+                        </div>
+                        <div class="produto">
+                            <div class="preco">
+                                <p class="preco-antigo">R$ 4.000,00</p>
+                                <p class="preco-atual">R$ 3.600,99</p>
+                            </div>
+                            <div class="foto">Xbox Series X</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- rodapé -->
+    <footer class="rodape"></footer>
+
+</body>
+</html>
