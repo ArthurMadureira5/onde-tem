@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 05/10/2026 00:54
+**Última atualização:** 08/10/2026 00:21
 
 ---
 
@@ -9,15 +9,20 @@
 | Aluno               |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
 |---------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva         |        28 |       286 |       102 |         19 |             28 |               3 |
+| ArthurMadureira5    |         2 |       519 |         4 |          6 |              0 |               0 |
 | Kleber Souza        |         1 |       774 |         0 |         19 |              1 |               3 |
-| github-actions[bot] |        24 |       137 |        90 |          3 |             24 |               1 |
+| github-actions[bot] |        25 |       140 |        93 |          3 |             25 |               1 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-09-21**: Abner Paiva: 4, github-actions[bot]: 3
+**2026-10-01**: ArthurMadureira5: 2, github-actions[bot]: 1
 
-**2026-09-14**: Abner Paiva: 24, Kleber Souza: 1, github-actions[bot]: 21
+**2026-09-24**: Abner Paiva: 4, github-actions[bot]: 3
+
+**2026-09-17**: Abner Paiva: 24, github-actions[bot]: 20
+
+**2026-09-10**: Kleber Souza: 1, github-actions[bot]: 1
 
 
 
