@@ -1,0 +1,550 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', Arial, sans-serif;
+            background-color: #ffffff;
+            color: #1b2a3a;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 15px 6%;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .logo {
+            color: #2e7d32;
+            font-size: 26px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .menu-usuario {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            color: #1e6a8d;
+        }
+
+        .conteudo {
+            width: min(1100px, 90%);
+            min-height: calc(100vh - 155px);
+            margin: 0 auto;
+            padding: 48px 0;
+        }
+
+        .titulo {
+            margin-bottom: 28px;
+            color: #1e6a8d;
+            font-size: 32px;
+        }
+
+        .layout-carrinho {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            align-items: start;
+            gap: 28px;
+        }
+
+        .lista-itens,
+        .resumo {
+            border: 1px solid #d7e1e5;
+            border-radius: 10px;
+            background-color: #ffffff;
+        }
+
+        .lista-itens {
+            padding: 22px;
+        }
+
+        .item {
+            display: grid;
+            grid-template-columns: 90px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 18px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .item:first-child {
+            padding-top: 0;
+        }
+
+        .item:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .item-imagem {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            padding: 8px;
+            border-radius: 8px;
+            background-color: #f1f4f5;
+            color: #1e6a8d;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .item-nome {
+            margin-bottom: 5px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .item-preco {
+            color: #555555;
+            font-size: 14px;
+        }
+
+        .item-acoes {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .quantidade {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            padding: 4px 8px;
+        }
+
+        .quantidade button,
+        .remover {
+            border: 0;
+            background: none;
+            color: #1e6a8d;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .quantidade button {
+            width: 22px;
+            height: 22px;
+            font-size: 18px;
+        }
+
+        .remover {
+            color: #a33a3a;
+            font-size: 13px;
+        }
+
+        .item-total {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .resumo {
+            padding: 22px;
+        }
+
+        .resumo h2 {
+            margin-bottom: 20px;
+            color: #1e6a8d;
+            font-size: 21px;
+        }
+
+        .linha-resumo {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+            color: #555555;
+        }
+
+        .linha-total {
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #dddddd;
+            color: #1b2a3a;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .botao {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            border: 0;
+            border-radius: 8px;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .botao-comprar {
+            width: 100%;
+            margin-top: 10px;
+            background-color: #1e6a8d;
+            color: #ffffff;
+        }
+
+        .botao-comprar:hover {
+            background-color: #185673;
+        }
+
+        .continuar {
+            display: inline-block;
+            margin-top: 22px;
+            color: #1e6a8d;
+            font-weight: 500;
+        }
+
+        .estado-vazio,
+        .erro-carrinho {
+            padding: 36px 18px;
+            text-align: center;
+        }
+
+        .estado-vazio h2 {
+            margin-bottom: 8px;
+            color: #1e6a8d;
+        }
+
+        .estado-vazio p,
+        .erro-carrinho {
+            color: #555555;
+        }
+
+        .botao-voltar {
+            margin-top: 20px;
+            padding: 0 20px;
+            background-color: #9db523;
+            color: #ffffff;
+        }
+
+        .rodape {
+            min-height: 60px;
+            background-color: #9db523;
+        }
+
+        @media (max-width: 760px) {
+            .cabecalho {
+                flex-wrap: wrap;
+            }
+
+            .menu-usuario {
+                gap: 14px;
+            }
+
+            .conteudo {
+                padding: 32px 0;
+            }
+
+            .layout-carrinho {
+                grid-template-columns: 1fr;
+            }
+
+            .item {
+                grid-template-columns: 70px minmax(0, 1fr);
+                gap: 12px;
+            }
+
+            .item-imagem {
+                width: 70px;
+                height: 70px;
+            }
+
+            .item-total {
+                grid-column: 2;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .logo {
+                font-size: 21px;
+            }
+
+            .menu-usuario {
+                font-size: 14px;
+            }
+
+            .titulo {
+                font-size: 27px;
+            }
+
+            .lista-itens,
+            .resumo {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <a href="home-page.html" class="logo">🔍 ONDE TEM</a>
+        <nav class="menu-usuario" aria-label="Navegação">
+            <a href="home-page.html">Continuar comprando</a>
+        </nav>
+    </header>
+
+    <main class="conteudo">
+        <h1 class="titulo">Meu carrinho</h1>
+        <div id="carrinho"></div>
+        <a class="continuar" href="home-page.html">← Voltar às compras</a>
+    </main>
+
+    <footer class="rodape"></footer>
+
+    <script>
+        const CHAVE_CARRINHO = 'ondeTemCarrinho';
+        const elementoCarrinho = document.querySelector('#carrinho');
+
+        function formatarPreco(valor) {
+            return Number(valor).toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function carregarCarrinho() {
+            const dados = localStorage.getItem(CHAVE_CARRINHO);
+
+            if (dados === null) {
+                return [];
+            }
+
+            const itens = JSON.parse(dados);
+
+            if (!Array.isArray(itens)) {
+                throw new Error('O conteúdo salvo no carrinho não é válido.');
+            }
+
+            return itens;
+        }
+
+        function salvarCarrinho(itens) {
+            localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
+        }
+
+        function criarBotao(texto, classe, acao, rotulo) {
+            const botao = document.createElement('button');
+            botao.type = 'button';
+            botao.className = classe;
+            botao.textContent = texto;
+            botao.setAttribute('aria-label', rotulo);
+            botao.addEventListener('click', acao);
+            return botao;
+        }
+
+        function atualizarQuantidade(id, alteracao) {
+            const itens = carregarCarrinho();
+            const item = itens.find(produto => String(produto.id) === String(id));
+
+            if (!item) {
+                return;
+            }
+
+            item.quantity = Number(item.quantity) + alteracao;
+
+            salvarCarrinho(itens.filter(produto => Number(produto.quantity) > 0));
+            renderizarCarrinho();
+        }
+
+        function removerItem(id) {
+            const itens = carregarCarrinho().filter(
+                produto => String(produto.id) !== String(id)
+            );
+
+            salvarCarrinho(itens);
+            renderizarCarrinho();
+        }
+
+        function renderizarCarrinho() {
+            let itens;
+
+            try {
+                itens = carregarCarrinho();
+            } catch (erro) {
+                elementoCarrinho.className = 'erro-carrinho';
+                elementoCarrinho.textContent = 'Não foi possível carregar o carrinho. Verifique os dados salvos no navegador.';
+                return;
+            }
+
+            elementoCarrinho.className = '';
+
+            if (itens.length === 0) {
+                const vazio = document.createElement('section');
+                vazio.className = 'lista-itens estado-vazio';
+
+                const titulo = document.createElement('h2');
+                titulo.textContent = 'Seu carrinho está vazio';
+
+                const mensagem = document.createElement('p');
+                mensagem.textContent = 'Adicione produtos para vê-los aqui.';
+
+                const botao = document.createElement('a');
+                botao.className = 'botao botao-voltar';
+                botao.href = 'home-page.html';
+                botao.textContent = 'Ver produtos';
+
+                vazio.append(titulo, mensagem, botao);
+                elementoCarrinho.appendChild(vazio);
+                return;
+            }
+
+            const layout = document.createElement('div');
+            layout.className = 'layout-carrinho';
+
+            const lista = document.createElement('section');
+            lista.className = 'lista-itens';
+            lista.setAttribute('aria-label', 'Produtos no carrinho');
+
+            let subtotal = 0;
+
+            itens.forEach(item => {
+                const preco = Number(item.price);
+                const quantidade = Number(item.quantity);
+
+                if (
+                    !item.id ||
+                    typeof item.name !== 'string' ||
+                    !Number.isFinite(preco) ||
+                    preco < 0 ||
+                    !Number.isInteger(quantidade) ||
+                    quantidade < 1
+                ) {
+                    return;
+                }
+
+                subtotal += preco * quantidade;
+
+                const linha = document.createElement('article');
+                linha.className = 'item';
+
+                const imagem = document.createElement('div');
+                imagem.className = 'item-imagem';
+                imagem.textContent = item.name;
+
+                const detalhes = document.createElement('div');
+
+                const nome = document.createElement('h2');
+                nome.className = 'item-nome';
+                nome.textContent = item.name;
+
+                const precoUnitario = document.createElement('p');
+                precoUnitario.className = 'item-preco';
+                precoUnitario.textContent = `${formatarPreco(preco)} cada`;
+
+                const acoes = document.createElement('div');
+                acoes.className = 'item-acoes';
+
+                const controleQuantidade = document.createElement('div');
+                controleQuantidade.className = 'quantidade';
+                controleQuantidade.setAttribute('aria-label', 'Quantidade');
+
+                const menos = criarBotao(
+                    '−',
+                    '',
+                    () => atualizarQuantidade(item.id, -1),
+                    `Diminuir quantidade de ${item.name}`
+                );
+
+                const valorQuantidade = document.createElement('span');
+                valorQuantidade.textContent = String(quantidade);
+
+                const mais = criarBotao(
+                    '+',
+                    '',
+                    () => atualizarQuantidade(item.id, 1),
+                    `Aumentar quantidade de ${item.name}`
+                );
+
+                const remover = criarBotao(
+                    'Remover',
+                    'remover',
+                    () => removerItem(item.id),
+                    `Remover ${item.name} do carrinho`
+                );
+
+                controleQuantidade.append(menos, valorQuantidade, mais);
+                acoes.append(controleQuantidade, remover);
+                detalhes.append(nome, precoUnitario, acoes);
+
+                const totalItem = document.createElement('p');
+                totalItem.className = 'item-total';
+                totalItem.textContent = formatarPreco(preco * quantidade);
+
+                linha.append(imagem, detalhes, totalItem);
+                lista.appendChild(linha);
+            });
+
+            const resumo = document.createElement('aside');
+            resumo.className = 'resumo';
+
+            const tituloResumo = document.createElement('h2');
+            tituloResumo.textContent = 'Resumo da compra';
+
+            const linhaSubtotal = document.createElement('div');
+            linhaSubtotal.className = 'linha-resumo';
+
+            const textoSubtotal = document.createElement('span');
+            textoSubtotal.textContent = 'Subtotal';
+
+            const valorSubtotal = document.createElement('span');
+            valorSubtotal.textContent = formatarPreco(subtotal);
+
+            linhaSubtotal.append(textoSubtotal, valorSubtotal);
+
+            const linhaTotal = document.createElement('div');
+            linhaTotal.className = 'linha-resumo linha-total';
+
+            const textoTotal = document.createElement('span');
+            textoTotal.textContent = 'Total';
+
+            const valorTotal = document.createElement('span');
+            valorTotal.textContent = formatarPreco(subtotal);
+
+            linhaTotal.append(textoTotal, valorTotal);
+
+            const finalizar = document.createElement('button');
+            finalizar.type = 'button';
+            finalizar.className = 'botao botao-comprar';
+            finalizar.textContent = 'Continuar comprando';
+            finalizar.addEventListener('click', () => {
+                window.location.href = 'home-page.html';
+            });
+
+            resumo.append(tituloResumo, linhaSubtotal, linhaTotal, finalizar);
+            layout.append(lista, resumo);
+            elementoCarrinho.appendChild(layout);
+        }
+
+        renderizarCarrinho();
+    </script>
+</body>
+</html>
+```
