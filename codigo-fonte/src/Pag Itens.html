@@ -741,9 +741,9 @@
                 }
 
                 localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
-                mensagem.textContent = `${produto.name} foi adicionado ao carrinho.`;
-            } catch (erro) {
-                mensagem.textContent = 'Não foi possível salvar o produto no carrinho neste navegador.';
+} catch (erro) {
+    alert('Não foi possível salvar o produto no carrinho neste navegador.');
+}
             }
         }
 
