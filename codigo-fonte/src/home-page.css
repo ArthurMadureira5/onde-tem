@@ -206,6 +206,13 @@ a {
     margin: auto 0;
 }
 
+/* espaço do mesmo tamanho da faixa de logos, para os cards ficarem no meio da coluna */
+.conteudo::after {
+    content: '';
+    height: 115px;
+    flex-shrink: 0;
+}
+
 /* lojas parceiras (faixa com movimento) */
 .lojas {
     overflow: hidden;
@@ -317,6 +324,11 @@ a {
     align-items: center;
     gap: 10px;
     margin-bottom: 15px;
+}
+
+/* sem margem no último produto para o card ficar centralizado */
+.produto:last-child {
+    margin-bottom: 0;
 }
 
 .foto {
