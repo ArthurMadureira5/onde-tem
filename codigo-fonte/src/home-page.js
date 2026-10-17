@@ -137,3 +137,4 @@ document.querySelectorAll('.botao-carrinho').forEach(function (botao) {
 });
 
 atualizarContador();
+
