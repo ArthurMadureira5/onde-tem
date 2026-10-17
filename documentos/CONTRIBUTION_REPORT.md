@@ -1,23 +1,24 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 17/10/2026 20:46
+**Última atualização:** 17/10/2026 21:03
 
 ---
 
 ## 📈 Resumo Geral de Contribuições
 
-| Aluno               |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
-|---------------------|-----------|-----------|-----------|------------|----------------|-----------------|
-| Abner Paiva         |        28 |       286 |       102 |         19 |             28 |               3 |
-| ArthurMadureira5    |        15 |      1699 |       522 |         52 |              0 |               0 |
-| Kleber Souza        |         1 |       774 |         0 |         19 |              1 |               3 |
-| Sara Goncalves      |        53 |      2454 |       665 |         40 |              0 |               0 |
-| github-actions[bot] |        69 |       336 |       281 |          3 |             69 |               1 |
+| Aluno                         |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
+|-------------------------------|-----------|-----------|-----------|------------|----------------|-----------------|
+| Abner Paiva                   |        28 |       286 |       102 |         19 |             28 |               3 |
+| ArthurMadureira5              |        15 |      1699 |       522 |         52 |              0 |               0 |
+| José Augusto Freitas de Sousa |         1 |      2017 |       534 |         15 |              0 |               0 |
+| Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
+| Sara Goncalves                |        53 |      2454 |       665 |         40 |              0 |               0 |
+| github-actions[bot]           |        70 |       340 |       285 |          3 |             70 |               1 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-10-10**: ArthurMadureira5: 13, Sara Goncalves: 53, github-actions[bot]: 43
+**2026-10-10**: ArthurMadureira5: 13, José Augusto Freitas de Sousa: 1, Sara Goncalves: 53, github-actions[bot]: 44
 
 **2026-10-03**: ArthurMadureira5: 2, github-actions[bot]: 2
 
