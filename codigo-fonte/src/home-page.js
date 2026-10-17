@@ -3,7 +3,6 @@ const formsBusca = document.querySelectorAll('.busca-topo, .busca-destaque');
 const camposBusca = document.querySelectorAll('input[name="busca"]');
 const grupos = document.querySelectorAll('.grupo');
 const semResultado = document.querySelector('.sem-resultado');
-const vitrine = document.querySelector('.vitrine');
 
 // deixa o texto minusculo e sem acento
 function normalizar(texto) {
@@ -53,12 +52,9 @@ formsBusca.forEach(function (form) {
         filtrarProdutos(campo.value);
     });
 
-    // filtra ao enviar e rola ate os produtos
-    form.addEventListener('submit', function (evento) {
-        evento.preventDefault();
-        sincronizarCampos(campo.value);
-        filtrarProdutos(campo.value);
-        vitrine.scrollIntoView({ behavior: 'smooth' });
+    // ao enviar, o formulário abre o catálogo de itens com a busca (?busca=...)
+    form.addEventListener('submit', function () {
+        campo.value = campo.value.trim();
     });
 });
 

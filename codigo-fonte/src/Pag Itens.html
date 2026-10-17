@@ -464,6 +464,7 @@
                 <input
                     id="campoBusca"
                     type="search"
+                    name="busca"
                     placeholder="Buscar produtos, marcas e categorias..."
                     aria-label="Buscar produtos"
                 >
@@ -473,7 +474,7 @@
             <nav class="menu-usuario" aria-label="Menu do usuário">
                 <a href="#">☾</a>
                 <a href="#"><img src="img/usuario.svg" alt="">Entrar</a>
-                <a href="carrinho.html">
+                <a href="Carrinho.html">
                     <img src="img/carrinho.svg" alt="">Carrinho
                 </a>
             </nav>
@@ -481,13 +482,13 @@
     </header>
 
     <nav class="categorias" aria-label="Categorias">
-        <a href="itens.html">Todos</a>
-        <a href="#produtos">Esportes</a>
-        <a href="#produtos">Acessórios</a>
-        <a href="#produtos">Beleza</a>
-        <a href="#produtos">Casa</a>
-        <a href="#produtos">Eletrônicos</a>
-        <a href="#produtos">Moda</a>
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
     </nav>
 
     <main class="pagina">
@@ -575,7 +576,7 @@
 
             <section>
                 <h2>Navegação</h2>
-                <a href="itens.html">Produtos</a>
+                <a href="Pag%20Itens.html">Produtos</a>
                 <a href="#produtos">Categorias</a>
                 <a href="#produtos">Promoções</a>
                 <a href="#produtos">Mais vendidos</a>
@@ -920,6 +921,28 @@
         });
 
         campoBusca.addEventListener('input', renderizarProdutos);
+
+        // aplica a busca e a categoria vindas de outra página (ex.: home)
+        const parametros = new URLSearchParams(window.location.search);
+        const buscaRecebida = parametros.get('busca');
+        const categoriaRecebida = parametros.get('categoria');
+
+        if (buscaRecebida) {
+            campoBusca.value = buscaRecebida;
+        }
+
+        if (categoriaRecebida) {
+            const botaoCategoria = document.querySelector(
+                `.categoria-filtro[data-categoria="${CSS.escape(categoriaRecebida)}"]`
+            );
+
+            if (botaoCategoria) {
+                categoriaSelecionada = categoriaRecebida;
+                document.querySelectorAll('.categoria-filtro').forEach(categoria => {
+                    categoria.classList.toggle('ativa', categoria === botaoCategoria);
+                });
+            }
+        }
 
         renderizarProdutos();
     </script>
