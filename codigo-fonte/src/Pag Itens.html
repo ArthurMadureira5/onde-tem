@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: #1b2a3a;
+            background: #ffffff;
+            font-family: 'Outfit', Arial, sans-serif;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .cabecalho {
+            min-height: 45px;
+            display: flex;
+            justify-content: center;
+            padding: 6px 5%;
+        }
+
+        .cabecalho-conteudo {
+            width: min(1100px, 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo img {
+            display: block;
+            width: 100px;
+            height: auto;
+        }
+
+        .busca {
+            flex: 1;
+            max-width: 430px;
+            display: flex;
+            overflow: hidden;
+            border: 1px solid #d5e0e5;
+            border-radius: 8px;
+            background: #f1f3f4;
+        }
+
+        .busca input {
+            width: 100%;
+            padding: 8px 11px;
+            border: 0;
+            outline: 0;
+            background: transparent;
+            font-size: 10px;
+        }
+
+        .busca button {
+            padding: 0 10px;
+            border: 0;
+            background: transparent;
+            color: #176b8a;
+            cursor: pointer;
+        }
+
+        .menu-usuario {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #52636b;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .menu-usuario a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .menu-usuario img {
+            width: 14px;
+            height: 14px;
+        }
+
+        .categorias {
+            min-height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 7px 12px;
+            background: #8eae18;
+            color: #ffffff;
+            font-size: 8px;
+        }
+
+        .pagina {
+            width: min(1100px, 92%);
+            flex: 1;
+            display: grid;
+            grid-template-columns: 145px minmax(0, 1fr);
+            gap: 22px;
+            margin: 0 auto;
+            padding: 54px 0 42px;
+        }
+
+        .filtros {
+            font-size: 10px;
+        }
+
+        .ordenacao {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 8px;
+            border: 1px solid #d5e0e5;
+            border-radius: 5px;
+            color: #1b2a3a;
+            background: #ffffff;
+            font-size: 10px;
+        }
+
+        .filtro-grupo {
+            margin-bottom: 22px;
+        }
+
+        .filtro-grupo h2 {
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .categorias-filtro {
+            display: grid;
+            gap: 3px;
+        }
+
+        .categoria-filtro {
+            padding: 6px 8px;
+            border-radius: 5px;
+            color: #52636b;
+            cursor: pointer;
+        }
+
+        .categoria-filtro:hover,
+        .categoria-filtro.ativa {
+            background: #176b8a;
+            color: #ffffff;
+        }
+
+        .opcao-filtro {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 7px 0;
+            color: #52636b;
+            cursor: pointer;
+        }
+
+        .opcao-filtro input {
+            accent-color: #176b8a;
+        }
+
+        .estrelas {
+            color: #8eae18;
+            letter-spacing: 1px;
+        }
+
+        .vitrine {
+            min-width: 0;
+        }
+
+        .mensagem {
+            min-height: 18px;
+            margin-bottom: 8px;
+            color: #176b8a;
+            font-size: 11px;
+        }
+
+        .grade-produtos {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: 28px;
+            row-gap: 30px;
+        }
+
+        .produto {
+            min-width: 0;
+            position: relative;
+            font-size: 9px;
+        }
+
+        .imagem-produto {
+            height: 170px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f7f8f8;
+        }
+
+        .imagem-produto img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .imagem-produto img[hidden] {
+            display: none;
+        }
+
+        .selo {
+            position: absolute;
+            z-index: 1;
+            top: 7px;
+            left: 7px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            background: #8eae18;
+            color: #ffffff;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .frete {
+            position: absolute;
+            z-index: 1;
+            top: 23px;
+            left: 7px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            background: #477d32;
+            color: #ffffff;
+            font-size: 8px;
+            font-weight: 600;
+        }
+
+        .favorito {
+            position: absolute;
+            z-index: 1;
+            top: 7px;
+            right: 7px;
+            width: 22px;
+            height: 22px;
+            border: 1px solid #d5e0e5;
+            border-radius: 50%;
+            background: #d9eef4;
+            color: #176b8a;
+            cursor: pointer;
+        }
+
+        .favorito.marcado {
+            color: #d9485f;
+        }
+
+        .detalhes-produto {
+            min-height: 105px;
+            display: flex;
+            flex-direction: column;
+            padding: 8px 6px 0;
+        }
+
+        .loja-produto {
+            margin-bottom: 2px;
+            color: #607681;
+            font-size: 8px;
+            text-transform: uppercase;
+        }
+
+        .nome-produto {
+            min-height: 26px;
+            color: #176b8a;
+            font-size: 10px;
+            text-decoration: underline;
+        }
+
+        .avaliacao {
+            margin-top: 3px;
+            color: #607681;
+            font-size: 8px;
+        }
+
+        .preco-produto {
+            margin-top: 7px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .botao-carrinho {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            padding: 6px 10px;
+            border: 0;
+            border-radius: 5px;
+            background: #176b8a;
+            color: #ffffff;
+            font-size: 9px;
+            cursor: pointer;
+        }
+
+        .botao-carrinho:hover {
+            background: #125775;
+        }
+
+        .sem-resultados {
+            grid-column: 1 / -1;
+            padding: 35px 15px;
+            color: #607681;
+            text-align: center;
+        }
+
+        .rodape {
+            min-height: 95px;
+            display: flex;
+            justify-content: center;
+            padding: 14px 5%;
+            background: #176b87;
+            color: #ffffff;
+        }
+
+        .rodape-conteudo {
+            width: min(1100px, 100%);
+            display: grid;
+            grid-template-columns: 1.35fr 1fr 1fr 0.8fr;
+            gap: 30px;
+        }
+
+        .logo-rodape img {
+            display: block;
+            width: 90px;
+            height: auto;
+            margin-bottom: 7px;
+        }
+
+        .rodape h2 {
+            margin-bottom: 6px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .rodape p,
+        .rodape a {
+            display: block;
+            margin-bottom: 4px;
+            color: #b8d0d9;
+            font-size: 9px;
+        }
+
+        .pagamentos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pagamentos span {
+            padding: 4px 7px;
+            border-radius: 3px;
+            background: #2c7d98;
+            color: #d4e5eb;
+            font-size: 8px;
+        }
+
+        @media (max-width: 760px) {
+            .cabecalho-conteudo {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .busca {
+                order: 3;
+                flex-basis: 100%;
+                max-width: none;
+            }
+
+            .pagina {
+                grid-template-columns: 125px minmax(0, 1fr);
+                gap: 14px;
+            }
+
+            .grade-produtos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .rodape-conteudo {
+                grid-template-columns: 1fr 1fr;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-usuario {
+                gap: 9px;
+            }
+
+            .pagina {
+                width: 94%;
+                grid-template-columns: 1fr;
+                padding-top: 25px;
+            }
+
+            .filtros {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .ordenacao {
+                grid-column: 1 / -1;
+            }
+
+            .filtro-grupo {
+                margin-bottom: 8px;
+            }
+
+            .categorias-filtro {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .grade-produtos {
+                gap: 12px;
+            }
+
+            .imagem-produto {
+                height: 135px;
+            }
+
+            .rodape-conteudo {
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a class="logo" href="home-page.html">
+                <img src="img/logo-colorida.png" alt="Onde Tem">
+            </a>
+
+            <form class="busca" id="formBusca">
+                <input
+                    id="campoBusca"
+                    type="search"
+                    placeholder="Buscar produtos, marcas e categorias..."
+                    aria-label="Buscar produtos"
+                >
+                <button type="submit" aria-label="Buscar">⌕</button>
+            </form>
+
+            <nav class="menu-usuario" aria-label="Menu do usuário">
+                <a href="#">☾</a>
+                <a href="#"><img src="img/usuario.svg" alt="">Entrar</a>
+                <a href="carrinho.html">
+                    <img src="img/carrinho.svg" alt="">Carrinho
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="itens.html">Todos</a>
+        <a href="#produtos">Esportes</a>
+        <a href="#produtos">Acessórios</a>
+        <a href="#produtos">Beleza</a>
+        <a href="#produtos">Casa</a>
+        <a href="#produtos">Eletrônicos</a>
+        <a href="#produtos">Moda</a>
+    </nav>
+
+    <main class="pagina">
+        <aside class="filtros" aria-label="Filtros dos produtos">
+            <select class="ordenacao" id="ordenacao" aria-label="Ordenar produtos">
+                <option value="relevancia">Relevância</option>
+                <option value="menor-preco">Menor preço</option>
+                <option value="maior-preco">Maior preço</option>
+                <option value="avaliacao">Melhor avaliação</option>
+            </select>
+
+            <section class="filtro-grupo">
+                <h2>Categorias</h2>
+                <div class="categorias-filtro" id="filtroCategorias">
+                    <button class="categoria-filtro ativa" type="button" data-categoria="Todas">Todas</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Esportes">Esportes</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Eletrônicos">Eletrônicos</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Moda">Moda</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Casa">Casa</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Beleza">Beleza</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Acessórios">Acessórios</button>
+                </div>
+            </section>
+
+            <section class="filtro-grupo">
+                <h2>Faixa de preço</h2>
+                <label class="opcao-filtro">
+                    <input type="radio" name="preco" value="todos" checked>
+                    Qualquer preço
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="preco" value="0-200">
+                    Até R$ 200
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="preco" value="200-500">
+                    R$ 200 – R$ 500
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="preco" value="500-1000">
+                    R$ 500 – R$ 1.000
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="preco" value="1000+">
+                    Acima de R$ 1.000
+                </label>
+            </section>
+
+            <section class="filtro-grupo">
+                <h2>Avaliação mínima</h2>
+                <label class="opcao-filtro">
+                    <input type="radio" name="avaliacao" value="0" checked>
+                    Qualquer nota
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="avaliacao" value="3">
+                    <span class="estrelas">★★★</span> ou mais
+                </label>
+                <label class="opcao-filtro">
+                    <input type="radio" name="avaliacao" value="4">
+                    <span class="estrelas">★★★★</span> ou mais
+                </label>
+            </section>
+
+            <label class="opcao-filtro">
+                <input id="filtroFrete" type="checkbox">
+                Somente frete grátis
+            </label>
+        </aside>
+
+        <section class="vitrine" id="produtos">
+            <p class="mensagem" id="mensagem" aria-live="polite"></p>
+            <div class="grade-produtos" id="gradeProdutos"></div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <section>
+                <a href="home-page.html" class="logo-rodape">
+                    <img src="img/logo-branca.png" alt="Onde Tem">
+                </a>
+                <p>O marketplace brasileiro com os melhores<br>produtos e as melhores avaliações.</p>
+            </section>
+
+            <section>
+                <h2>Navegação</h2>
+                <a href="itens.html">Produtos</a>
+                <a href="#produtos">Categorias</a>
+                <a href="#produtos">Promoções</a>
+                <a href="#produtos">Mais vendidos</a>
+            </section>
+
+            <section>
+                <h2>Suporte</h2>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Política de devolução</a>
+                <a href="#">Rastrear pedido</a>
+                <a href="#">Fale conosco</a>
+            </section>
+
+            <section>
+                <h2>Formas de pagamento</h2>
+                <div class="pagamentos">
+                    <span>PIX</span>
+                    <span>Visa</span>
+                    <span>Master</span>
+                    <span>Elo</span>
+                    <span>Boleto</span>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    <script>
+        const produtos = [
+            {
+                id: 'nike-dunk-low',
+                name: 'Nike Youth Dunk Low Retro',
+                price: 769.50,
+                image: 'img/tenis-nike.png',
+                store: 'Nike',
+                category: 'Esportes',
+                rating: 4.8,
+                reviews: 241,
+                badge: '10% OFF',
+                freeShipping: true
+            },
+            {
+                id: 'camiseta-f7',
+                name: 'Camiseta F7 Feminina Proteção UV 50+',
+                price: 43.90,
+                image: 'img/camiseta-f7.png',
+                store: 'F7 New Style',
+                category: 'Moda',
+                rating: 4.7,
+                reviews: 234,
+                badge: '25% OFF',
+                freeShipping: true
+            },
+            {
+                id: 'headset-gamer',
+                name: 'Headset Gamer USB RGB com Microfone',
+                price: 319.90,
+                image: 'img/headset-gamer.png',
+                store: 'Fifine',
+                category: 'Eletrônicos',
+                rating: 4.8,
+                reviews: 130,
+                badge: 'Mais vendido',
+                freeShipping: false
+            },
+            {
+                id: 'relogio-smartwatch',
+                name: 'Relógio Inteligente Smartwatch Alexa',
+                price: 207.00,
+                image: 'img/smartwatch.png',
+                store: 'Novanite',
+                category: 'Eletrônicos',
+                rating: 4.6,
+                reviews: 126,
+                badge: '',
+                freeShipping: true
+            },
+            {
+                id: 'kit-ferramentas',
+                name: 'Caixa Jogo de Ferramentas 128 peças',
+                price: 153.84,
+                image: 'img/kit-ferramentas.png',
+                store: 'Titanium',
+                category: 'Casa',
+                rating: 4.5,
+                reviews: 212,
+                badge: '25% OFF',
+                freeShipping: true
+            },
+            {
+                id: 'mario-kart',
+                name: 'Jogo Mario Kart World',
+                price: 439.90,
+                image: 'img/mario-kart.png',
+                store: 'Nintendo',
+                category: 'Eletrônicos',
+                rating: 4.9,
+                reviews: 103,
+                badge: '',
+                freeShipping: true
+            },
+            {
+                id: 'cafeteira-prensa',
+                name: 'Cafeteira Prensa Francesa 1L',
+                price: 49.99,
+                image: 'img/prensa-francesa.png',
+                store: 'Lyca',
+                category: 'Casa',
+                rating: 4.5,
+                reviews: 445,
+                badge: '21% OFF',
+                freeShipping: true
+            },
+            {
+                id: 'principia-kit',
+                name: 'Principia Kit Reparador Essencial',
+                price: 167.99,
+                image: 'img/kit-principia.png',
+                store: 'Principia',
+                category: 'Beleza',
+                rating: 4.8,
+                reviews: 198,
+                badge: '',
+                freeShipping: false
+            },
+            {
+                id: 'oculos-unissex',
+                name: 'Óculos Clubmaster Retrô',
+                price: 49.99,
+                image: 'img/oculos-clubmaster.png',
+                store: 'Óculos de Sol Polarizado Unissex',
+                category: 'Acessórios',
+                rating: 4.7,
+                reviews: 76,
+                badge: '26% OFF',
+                freeShipping: false
+            }
+        ];
+
+        const grade = document.querySelector('#gradeProdutos');
+        const mensagem = document.querySelector('#mensagem');
+        const campoBusca = document.querySelector('#campoBusca');
+
+        let categoriaSelecionada = 'Todas';
+
+        function formatarPreco(valor) {
+            return valor.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function produtoCorrespondeAoPreco(produto) {
+            const faixa = document.querySelector('input[name="preco"]:checked').value;
+
+            if (faixa === '0-200') return produto.price <= 200;
+            if (faixa === '200-500') return produto.price >= 200 && produto.price <= 500;
+            if (faixa === '500-1000') return produto.price >= 500 && produto.price <= 1000;
+            if (faixa === '1000+') return produto.price > 1000;
+
+            return true;
+        }
+
+        function obterProdutosFiltrados() {
+            const busca = campoBusca.value.trim().toLocaleLowerCase('pt-BR');
+            const avaliacaoMinima = Number(
+                document.querySelector('input[name="avaliacao"]:checked').value
+            );
+
+            const filtrados = produtos.filter(produto => {
+                const correspondeCategoria =
+                    categoriaSelecionada === 'Todas' ||
+                    produto.category === categoriaSelecionada;
+
+                const correspondeBusca =
+                    `${produto.name} ${produto.store} ${produto.category}`
+                        .toLocaleLowerCase('pt-BR')
+                        .includes(busca);
+
+                const correspondeAvaliacao = produto.rating >= avaliacaoMinima;
+                const correspondeFrete =
+                    !document.querySelector('#filtroFrete').checked ||
+                    produto.freeShipping;
+
+                return correspondeCategoria &&
+                    correspondeBusca &&
+                    correspondeAvaliacao &&
+                    correspondeFrete &&
+                    produtoCorrespondeAoPreco(produto);
+            });
+
+            const ordenacao = document.querySelector('#ordenacao').value;
+
+            if (ordenacao === 'menor-preco') {
+                filtrados.sort((a, b) => a.price - b.price);
+            } else if (ordenacao === 'maior-preco') {
+                filtrados.sort((a, b) => b.price - a.price);
+            } else if (ordenacao === 'avaliacao') {
+                filtrados.sort((a, b) => b.rating - a.rating);
+            }
+
+            return filtrados;
+        }
+
+        function adicionarAoCarrinho(produto) {
+            try {
+                const dados = localStorage.getItem('ondeTemCarrinho');
+                const carrinho = dados ? JSON.parse(dados) : [];
+
+                if (!Array.isArray(carrinho)) {
+                    throw new Error('O conteúdo salvo no carrinho não é uma lista.');
+                }
+
+                const itemExistente = carrinho.find(
+                    item => String(item.id) === String(produto.id)
+                );
+
+                if (itemExistente) {
+                    itemExistente.quantity = Number(itemExistente.quantity) + 1;
+                } else {
+                    carrinho.push({
+                        id: produto.id,
+                        name: produto.name,
+                        price: produto.price,
+                        quantity: 1,
+                        image: produto.image
+                    });
+                }
+
+                localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
+                mensagem.textContent = `${produto.name} foi adicionado ao carrinho.`;
+            } catch (erro) {
+                mensagem.textContent = 'Não foi possível salvar o produto no carrinho.';
+            }
+        }
+
+        function renderizarProdutos() {
+            const filtrados = obterProdutosFiltrados();
+            grade.replaceChildren();
+
+            if (filtrados.length === 0) {
+                const aviso = document.createElement('p');
+                aviso.className = 'sem-resultados';
+                aviso.textContent = 'Nenhum produto encontrado com esses filtros.';
+                grade.appendChild(aviso);
+                return;
+            }
+
+            filtrados.forEach(produto => {
+                const card = document.createElement('article');
+                card.className = 'produto';
+
+                const imagemContainer = document.createElement('div');
+                imagemContainer.className = 'imagem-produto';
+
+                if (produto.badge) {
+                    const selo = document.createElement('span');
+                    selo.className = 'selo';
+                    selo.textContent = produto.badge;
+                    imagemContainer.appendChild(selo);
+                }
+
+                if (produto.freeShipping) {
+                    const frete = document.createElement('span');
+                    frete.className = 'frete';
+                    frete.textContent = 'Frete grátis';
+                    imagemContainer.appendChild(frete);
+                }
+
+                const imagem = document.createElement('img');
+                imagem.src = produto.image;
+                imagem.alt = produto.name;
+                imagem.addEventListener('error', () => {
+                    imagem.hidden = true;
+                }, { once: true });
+                imagemContainer.appendChild(imagem);
+
+                const favorito = document.createElement('button');
+                favorito.type = 'button';
+                favorito.className = 'favorito';
+                favorito.textContent = '♥';
+                favorito.setAttribute('aria-label', `Favoritar ${produto.name}`);
+                favorito.addEventListener('click', () => {
+                    favorito.classList.toggle('marcado');
+                });
+                imagemContainer.appendChild(favorito);
+
+                const detalhes = document.createElement('div');
+                detalhes.className = 'detalhes-produto';
+
+                const loja = document.createElement('p');
+                loja.className = 'loja-produto';
+                loja.textContent = produto.store;
+
+                const nome = document.createElement('a');
+                nome.className = 'nome-produto';
+                nome.href = '#';
+                nome.textContent = produto.name;
+
+                const avaliacao = document.createElement('p');
+                avaliacao.className = 'avaliacao';
+                avaliacao.innerHTML =
+                    `<span class="estrelas">★★★★★</span> (${produto.reviews})`;
+
+                const preco = document.createElement('p');
+                preco.className = 'preco-produto';
+                preco.textContent = formatarPreco(produto.price);
+
+                const botao = document.createElement('button');
+                botao.type = 'button';
+                botao.className = 'botao-carrinho';
+                botao.textContent = '+ Carrinho';
+                botao.addEventListener('click', () => adicionarAoCarrinho(produto));
+
+                detalhes.append(loja, nome, avaliacao, preco);
+                card.append(imagemContainer, detalhes, botao);
+                grade.appendChild(card);
+            });
+        }
+
+        document.querySelector('#filtroCategorias').addEventListener('click', evento => {
+            const botao = evento.target.closest('[data-categoria]');
+            if (!botao) return;
+
+            categoriaSelecionada = botao.dataset.categoria;
+
+            document.querySelectorAll('.categoria-filtro').forEach(categoria => {
+                categoria.classList.toggle('ativa', categoria === botao);
+            });
+
+            renderizarProdutos();
+        });
+
+        document.querySelectorAll(
+            'input[name="preco"], input[name="avaliacao"], #filtroFrete, #ordenacao'
+        ).forEach(controle => {
+            controle.addEventListener('change', renderizarProdutos);
+        });
+
+        document.querySelector('#formBusca').addEventListener('submit', evento => {
+            evento.preventDefault();
+            renderizarProdutos();
+        });
+
+        campoBusca.addEventListener('input', renderizarProdutos);
+
+        renderizarProdutos();
+    </script>
+</body>
+</html>
