@@ -16,8 +16,8 @@
         <a href="#" class="logo">🔍 ONDE TEM</a>
 
         <!-- barra de busca do topo -->
-        <form class="busca-topo">
-            <input type="text" placeholder="Buscar produtos, marcas e categorias...">
+        <form class="busca-topo" role="search">
+            <input type="search" name="busca" placeholder="Buscar produtos, marcas e categorias...">
             <button type="submit"><img src="img/lupa.svg" alt="buscar"></button>
         </form>
 
@@ -48,8 +48,8 @@
             <h1>Descubra o <span>melhor</span> de tudo.</h1>
 
             <!-- busca do destaque -->
-            <form class="busca-destaque">
-                <input type="text" placeholder="O que você procura?">
+            <form class="busca-destaque" role="search">
+                <input type="search" name="busca" placeholder="O que você procura?">
                 <button type="submit">Buscar</button>
             </form>
 
@@ -59,71 +59,73 @@
         <!-- lado direito -->
         <section class="conteudo">
 
-            <!-- lojas parceiras -->
+            <!-- lojas parceiras (faixa com movimento) -->
             <div class="lojas">
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #0086ff;">magalu</div>
-                    <p class="loja-nome">Magazine Luiza</p>
-                    <p class="loja-desconto">6%</p>
-                    <p class="loja-antes">era 1%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #ff5a00;">B:</div>
-                    <p class="loja-nome">Brastemp</p>
-                    <p class="loja-desconto">8%</p>
-                    <p class="loja-antes">era 0.5%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #8cc63f;">Consul</div>
-                    <p class="loja-nome">Consul</p>
-                    <p class="loja-desconto">8%</p>
-                    <p class="loja-antes">era 0.5%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #111111;">FAST</div>
-                    <p class="loja-nome">Fast Shop</p>
-                    <p class="loja-desconto">até 6%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #1f6fd1;">W</div>
-                    <p class="loja-nome">Webcontinental</p>
-                    <p class="loja-desconto">0.5%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #111111;">amazon</div>
-                    <p class="loja-nome">Amazon</p>
-                    <p class="loja-desconto">Até 50%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #f68b1f;">KaBuM!</div>
-                    <p class="loja-nome">KaBuM!</p>
-                    <p class="loja-desconto">0.5%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #e6334a;">LG</div>
-                    <p class="loja-nome">Loja Online LG</p>
-                    <p class="loja-desconto">0.5%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #0d2a52;">Electrolux</div>
-                    <p class="loja-nome">Electrolux</p>
-                    <p class="loja-desconto">Até 50%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #007db8;">DELL</div>
-                    <p class="loja-nome">Dell</p>
-                    <p class="loja-desconto">20%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #7b2ff7;">N</div>
-                    <p class="loja-nome">Netshoes</p>
-                    <p class="loja-desconto">Até 60%</p>
-                </div>
-                <div class="loja">
-                    <div class="loja-icone" style="background-color: #444444;">AVON</div>
-                    <p class="loja-nome">Avon</p>
-                    <p class="loja-desconto">14%</p>
-                    <p class="loja-antes">era 1%</p>
+                <div class="lojas-faixa">
+                    <a class="loja" href="https://www.magazineluiza.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/magalu.png" alt="Magazine Luiza"></div>
+                        <p class="loja-nome">Magazine Luiza</p>
+                        <p class="loja-desconto">6%</p>
+                        <p class="loja-antes">era 1%</p>
+                    </a>
+                    <a class="loja" href="https://www.brastemp.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/brastemp.png" alt="Brastemp"></div>
+                        <p class="loja-nome">Brastemp</p>
+                        <p class="loja-desconto">8%</p>
+                        <p class="loja-antes">era 0.5%</p>
+                    </a>
+                    <a class="loja" href="https://www.consul.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/consul.png" alt="Consul"></div>
+                        <p class="loja-nome">Consul</p>
+                        <p class="loja-desconto">8%</p>
+                        <p class="loja-antes">era 0.5%</p>
+                    </a>
+                    <a class="loja" href="https://www.fastshop.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/fastshop.png" alt="Fast Shop"></div>
+                        <p class="loja-nome">Fast Shop</p>
+                        <p class="loja-desconto">até 6%</p>
+                    </a>
+                    <a class="loja" href="https://www.webcontinental.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/webcontinental.png" alt="Webcontinental"></div>
+                        <p class="loja-nome">Webcontinental</p>
+                        <p class="loja-desconto">0.5%</p>
+                    </a>
+                    <a class="loja" href="https://www.amazon.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/amazon.png" alt="Amazon"></div>
+                        <p class="loja-nome">Amazon</p>
+                        <p class="loja-desconto">Até 50%</p>
+                    </a>
+                    <a class="loja" href="https://www.kabum.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/kabum.png" alt="KaBuM!"></div>
+                        <p class="loja-nome">KaBuM!</p>
+                        <p class="loja-desconto">0.5%</p>
+                    </a>
+                    <a class="loja" href="https://www.lg.com/br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/lg.png" alt="Loja Online LG"></div>
+                        <p class="loja-nome">Loja Online LG</p>
+                        <p class="loja-desconto">0.5%</p>
+                    </a>
+                    <a class="loja" href="https://loja.electrolux.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/electrolux.png" alt="Electrolux"></div>
+                        <p class="loja-nome">Electrolux</p>
+                        <p class="loja-desconto">Até 50%</p>
+                    </a>
+                    <a class="loja" href="https://www.dell.com/pt-br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/dell.png" alt="Dell"></div>
+                        <p class="loja-nome">Dell</p>
+                        <p class="loja-desconto">20%</p>
+                    </a>
+                    <a class="loja" href="https://www.netshoes.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/netshoes.png" alt="Netshoes"></div>
+                        <p class="loja-nome">Netshoes</p>
+                        <p class="loja-desconto">Até 60%</p>
+                    </a>
+                    <a class="loja" href="https://www.avon.com.br" target="_blank" rel="noopener">
+                        <div class="loja-icone"><img src="img/lojas/avon.png" alt="Avon"></div>
+                        <p class="loja-nome">Avon</p>
+                        <p class="loja-desconto">14%</p>
+                        <p class="loja-antes">era 1%</p>
+                    </a>
                 </div>
             </div>
 
@@ -134,19 +136,27 @@
                 <div class="grupo">
                     <h2>Celulares</h2>
                     <div class="card">
-                        <div class="produto">
-                            <div class="foto">iPhone 11 Pro</div>
+                        <div class="produto" data-nome="iPhone 11 Pro">
+                            <a class="foto" href="https://www.amazon.com.br/dp/B0G45F9ZQC" target="_blank" rel="noopener">
+                                <img src="img/produtos/iphone-11-pro.png" alt="iPhone 11 Pro">
+                                <span class="foto-nome">iPhone 11 Pro</span>
+                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver na loja</span>
+                            </a>
                             <div class="preco">
                                 <p class="preco-antigo">R$ 1.299,00</p>
                                 <p class="preco-atual">R$ 899,90</p>
                             </div>
                         </div>
-                        <div class="produto">
+                        <div class="produto" data-nome="Galaxy S23">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 620,00</p>
                                 <p class="preco-atual">R$ 459,00</p>
                             </div>
-                            <div class="foto">Galaxy S23</div>
+                            <a class="foto" href="https://www.magazineluiza.com.br/busca/galaxy+s23/" target="_blank" rel="noopener">
+                                <img src="img/produtos/galaxy-s23.png" alt="Galaxy S23">
+                                <span class="foto-nome">Galaxy S23</span>
+                                <span class="foto-loja"><img src="img/lojas/magalu.png" alt="Magalu"> Ver na loja</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -155,19 +165,27 @@
                 <div class="grupo">
                     <h2>TVs</h2>
                     <div class="card">
-                        <div class="produto">
-                            <div class="foto">TV Samsung</div>
+                        <div class="produto" data-nome="TV Samsung">
+                            <a class="foto" href="https://www.amazon.com.br/s?k=tv+samsung" target="_blank" rel="noopener">
+                                <img src="img/produtos/tv-samsung.jpg" alt="TV Samsung">
+                                <span class="foto-nome">TV Samsung</span>
+                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver na loja</span>
+                            </a>
                             <div class="preco">
                                 <p class="preco-antigo">R$ 3.200,00</p>
                                 <p class="preco-atual">R$ 1.000,90</p>
                             </div>
                         </div>
-                        <div class="produto">
+                        <div class="produto" data-nome="TV LG 43&quot;">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 2.000,00</p>
                                 <p class="preco-atual">R$ 860,99</p>
                             </div>
-                            <div class="foto">TV LG 43"</div>
+                            <a class="foto" href="https://www.kabum.com.br/busca/tv-lg-43" target="_blank" rel="noopener">
+                                <img src="img/produtos/tv-lg.png" alt="TV LG 43&quot;">
+                                <span class="foto-nome">TV LG 43"</span>
+                                <span class="foto-loja"><img src="img/lojas/kabum.png" alt="KaBuM!"> Ver na loja</span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -176,29 +194,42 @@
                 <div class="grupo">
                     <h2>Consoles</h2>
                     <div class="card">
-                        <div class="produto">
-                            <div class="foto">PlayStation 5</div>
+                        <div class="produto" data-nome="PlayStation 5">
+                            <a class="foto" href="https://www.kabum.com.br/busca/playstation-5" target="_blank" rel="noopener">
+                                <img src="img/produtos/playstation-5.png" alt="PlayStation 5">
+                                <span class="foto-nome">PlayStation 5</span>
+                                <span class="foto-loja"><img src="img/lojas/kabum.png" alt="KaBuM!"> Ver na loja</span>
+                            </a>
                             <div class="preco">
                                 <p class="preco-antigo">R$ 4.200,00</p>
                                 <p class="preco-atual">R$ 3.400,99</p>
                             </div>
                         </div>
-                        <div class="produto">
+                        <div class="produto" data-nome="Xbox Series X">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 4.000,00</p>
                                 <p class="preco-atual">R$ 3.600,99</p>
                             </div>
-                            <div class="foto">Xbox Series X</div>
+                            <a class="foto" href="https://www.amazon.com.br/s?k=xbox+series+x" target="_blank" rel="noopener">
+                                <img src="img/produtos/xbox-series-x.jpg" alt="Xbox Series X">
+                                <span class="foto-nome">Xbox Series X</span>
+                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver na loja</span>
+                            </a>
                         </div>
                     </div>
                 </div>
 
             </div>
+
+            <!-- aviso quando a busca não encontra nada -->
+            <p class="sem-resultado" hidden>Nenhum produto encontrado para "<span></span>".</p>
         </section>
     </main>
 
     <!-- rodapé -->
     <footer class="rodape"></footer>
+
+    <script src="home-page.js"></script>
 
 </body>
 </html>
