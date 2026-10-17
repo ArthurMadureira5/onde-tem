@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 17/10/2026 16:29
+**Última atualização:** 17/10/2026 16:41
 
 ---
 
@@ -9,15 +9,15 @@
 | Aluno               |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
 |---------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva         |        28 |       286 |       102 |         19 |             28 |               3 |
-| ArthurMadureira5    |        11 |      1065 |       198 |         49 |              0 |               0 |
+| ArthurMadureira5    |        13 |      1699 |       522 |         52 |              0 |               0 |
 | Kleber Souza        |         1 |       774 |         0 |         19 |              1 |               3 |
-| Sara Goncalves      |        18 |      1934 |       234 |         18 |              0 |               0 |
-| github-actions[bot] |        42 |       223 |       168 |          3 |             42 |               1 |
+| Sara Goncalves      |        20 |      1934 |       234 |         20 |              0 |               0 |
+| github-actions[bot] |        43 |       229 |       174 |          3 |             43 |               1 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-10-10**: ArthurMadureira5: 9, Sara Goncalves: 18, github-actions[bot]: 16
+**2026-10-10**: ArthurMadureira5: 11, Sara Goncalves: 20, github-actions[bot]: 17
 
 **2026-10-03**: ArthurMadureira5: 2, github-actions[bot]: 2
 
