@@ -740,10 +740,13 @@
                     });
                 }
 
-                localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
-} catch (erro) {
-    alert('Não foi possível salvar o produto no carrinho neste navegador.');
-}
+                  localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
+            } catch (erro) {
+                alert('Não foi possível salvar o produto no carrinho neste navegador.');
+            }
+        }
+
+        function criarProduto(produto) {
 
         function criarProduto(produto) {
             const card = document.createElement('article');
