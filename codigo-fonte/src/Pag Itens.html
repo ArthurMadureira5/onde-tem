@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="busca.css">
 
     <style>
         * {
@@ -31,94 +32,96 @@
         }
 
         button,
-        input {
+        input,
+        select {
             font: inherit;
         }
 
-.cabecalho {
-    min-height: 45px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 6px 5%;
-}
+        .cabecalho {
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px 5%;
+        }
 
-.cabecalho-conteudo {
-    width: min(790px, 100%);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
+        .cabecalho-conteudo {
+            width: min(1100px, 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
 
-.logo img {
-    display: block;
-    width: 100px;
-    height: auto;
-}
+        .logo img {
+            display: block;
+            width: 100px;
+            height: auto;
+        }
 
-.busca {
-    flex: 1;
-    max-width: 430px;
-    display: flex;
-    overflow: hidden;
-    border: 1px solid #d5e0e5;
-    border-radius: 8px;
-    background: #f1f3f4;
-}
+        .busca {
+            position: relative;
+            flex: 1;
+            max-width: 430px;
+            display: flex;
+            overflow: visible;
+            border: 1px solid #d5e0e5;
+            border-radius: 8px;
+            background: #f1f3f4;
+        }
 
-.busca input {
-    width: 100%;
-    padding: 8px 11px;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #1b2a3a;
-    font: inherit;
-    font-size: 10px;
-}
+        .busca input {
+            width: 100%;
+            padding: 8px 11px;
+            border: 0;
+            border-radius: 8px;
+            outline: 0;
+            background: transparent;
+            color: #1b2a3a;
+            font-size: 10px;
+        }
 
-.busca button,
-.botao-tema {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    background: transparent;
-    cursor: pointer;
-}
+        .busca button {
+            flex: none;
+            padding: 0 10px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+        }
 
-.busca button {
-    padding: 0 10px;
-}
+        .busca button img {
+            display: block;
+            width: 15px;
+            height: 15px;
+        }
 
-.busca button img {
-    display: block;
-    width: 15px;
-    height: 15px;
-}
+        .menu-usuario {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: #52636b;
+            font-size: 10px;
+            white-space: nowrap;
+        }
 
-.menu-usuario {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    color: #52636b;
-    font-size: 10px;
-    white-space: nowrap;
-}
+        .menu-usuario a,
+        .botao-tema {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
 
-.menu-usuario a,
-.botao-tema {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-}
+        .menu-usuario img,
+        .botao-tema img {
+            width: 14px;
+            height: 14px;
+        }
 
-.menu-usuario img,
-.botao-tema img {
-    width: 14px;
-    height: 14px;
-}
+        .botao-tema {
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
         }
 
         .categorias {
@@ -131,6 +134,10 @@
             background: #8eae18;
             color: #ffffff;
             font-size: 8px;
+        }
+
+        .categorias a:hover {
+            text-decoration: underline;
         }
 
         .pagina {
@@ -175,8 +182,11 @@
 
         .categoria-filtro {
             padding: 6px 8px;
+            border: 0;
             border-radius: 5px;
+            background: transparent;
             color: #52636b;
+            text-align: left;
             cursor: pointer;
         }
 
@@ -238,51 +248,55 @@
             background: #f7f8f8;
         }
 
-        .imagem-produto img {
+        .foto-produto {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
 
-        .imagem-produto img[hidden] {
-            display: none;
-        }
-
-        .selo {
-            position: absolute;
-            z-index: 1;
-            top: 7px;
-            left: 7px;
-            padding: 3px 6px;
-            border-radius: 10px;
-            background: #8eae18;
-            color: #ffffff;
-            font-size: 8px;
-            font-weight: 600;
-        }
-
+        .selo,
         .frete {
             position: absolute;
             z-index: 1;
-            top: 23px;
             left: 7px;
             padding: 3px 6px;
             border-radius: 10px;
-            background: #477d32;
             color: #ffffff;
             font-size: 8px;
             font-weight: 600;
         }
 
+        .selo {
+            top: 7px;
+            background: #8eae18;
+        }
+
+        .frete {
+            top: 23px;
+            background: #477d32;
+        }
+
+        .favorito {
+            position: absolute;
+            z-index: 1;
+            top: 7px;
+            right: 7px;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #d5e0e5;
+            border-radius: 50%;
+            background: #d9eef4;
+            cursor: pointer;
+        }
+
         .favorito img {
-    display: block;
-    width: 14px;
-    height: 14px;
-    margin: auto;
-    object-fit: contain;
-}
-        .favorito.marcado {
-            color: #d9485f;
+            display: block;
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
         }
 
         .detalhes-produto {
@@ -463,43 +477,44 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="busca.css">
 </head>
 <body>
-<header class="cabecalho">
-    <div class="cabecalho-conteudo">
-        <a class="logo" href="home-page.html">
-            <img src="img/logo-colorida.png" alt="Onde Tem">
-        </a>
-
-        <form class="busca">
-            <input
-                type="search"
-                placeholder="Buscar produtos, marcas e categorias..."
-                aria-label="Buscar produtos, marcas e categorias"
-            >
-            <button type="submit" aria-label="Buscar">
-                <img src="img/lupa.svg" alt="">
-            </button>
-        </form>
-
-        <nav class="menu-usuario" aria-label="Menu do usuário">
-            <button class="botao-tema" type="button" aria-label="Modo noturno">
-                <img src="img/lua.svg" alt="">
-            </button>
-
-            <a href="#">
-                <img src="img/usuario.svg" alt="">
-                Entrar
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a class="logo" href="home-page.html">
+                <img src="img/logo-colorida.png" alt="Onde Tem">
             </a>
 
-            <a href="carrinho.html">
-                <img src="img/carrinho.svg" alt="">
-                Carrinho
-            </a>
-        </nav>
-    </div>
-</header>
+            <form class="busca" role="search" action="Pag%20Itens.html">
+                <input
+                    id="campoBusca"
+                    type="search"
+                    name="busca"
+                    placeholder="Buscar produtos, marcas e categorias..."
+                    aria-label="Buscar produtos, marcas e categorias"
+                >
+                <button type="submit" aria-label="Buscar">
+                    <img src="img/lupa.svg" alt="">
+                </button>
+            </form>
+
+            <nav class="menu-usuario" aria-label="Menu do usuário">
+                <button class="botao-tema" type="button" aria-label="Modo noturno">
+                    <img src="img/lua.svg" alt="">
+                </button>
+
+                <a href="#">
+                    <img src="img/usuario.svg" alt="">
+                    Entrar
+                </a>
+
+                <a href="Carrinho.html">
+                    <img src="img/carrinho.svg" alt="">
+                    Carrinho
+                </a>
+            </nav>
+        </div>
+    </header>
 
     <nav class="categorias" aria-label="Categorias">
         <a href="Pag%20Itens.html">Todos</a>
@@ -512,8 +527,9 @@
     </nav>
 
     <main class="pagina">
-        <aside class="filtros" aria-label="Filtros dos produtos">
-            <select class="ordenacao" id="ordenacao" aria-label="Ordenar produtos">
+        <aside class="filtros" aria-label="Filtros de produtos">
+            <label class="sr-only" for="ordenacao">Ordenar produtos</label>
+            <select class="ordenacao" id="ordenacao">
                 <option value="relevancia">Relevância</option>
                 <option value="menor-preco">Menor preço</option>
                 <option value="maior-preco">Maior preço</option>
@@ -523,7 +539,7 @@
             <section class="filtro-grupo">
                 <h2>Categorias</h2>
                 <div class="categorias-filtro" id="filtroCategorias">
-                    <button class="categoria-filtro ativa" type="button" data-categoria="Todas">Todas</button>
+                    <button class="categoria-filtro" type="button" data-categoria="Todas">Todas</button>
                     <button class="categoria-filtro" type="button" data-categoria="Esportes">Esportes</button>
                     <button class="categoria-filtro" type="button" data-categoria="Eletrônicos">Eletrônicos</button>
                     <button class="categoria-filtro" type="button" data-categoria="Moda">Moda</button>
@@ -579,7 +595,7 @@
             </label>
         </aside>
 
-        <section class="vitrine" id="produtos">
+        <section class="vitrine" aria-label="Lista de produtos">
             <p class="mensagem" id="mensagem" aria-live="polite"></p>
             <div class="grade-produtos" id="gradeProdutos"></div>
         </section>
@@ -597,9 +613,9 @@
             <section>
                 <h2>Navegação</h2>
                 <a href="Pag%20Itens.html">Produtos</a>
-                <a href="#produtos">Categorias</a>
-                <a href="#produtos">Promoções</a>
-                <a href="#produtos">Mais vendidos</a>
+                <a href="Pag%20Itens.html">Categorias</a>
+                <a href="Pag%20Itens.html">Promoções</a>
+                <a href="Pag%20Itens.html">Mais vendidos</a>
             </section>
 
             <section>
@@ -625,22 +641,29 @@
 
     <script src="produtos.js"></script>
     <script>
-        // a lista de produtos fica em produtos.js
-
-        const grade = document.querySelector('#gradeProdutos');
+        const gradeProdutos = document.querySelector('#gradeProdutos');
         const mensagem = document.querySelector('#mensagem');
         const campoBusca = document.querySelector('#campoBusca');
+        const parametros = new URLSearchParams(window.location.search);
 
-        let categoriaSelecionada = 'Todas';
+        let categoriaSelecionada = parametros.get('categoria') || 'Todas';
+
+        function normalizar(texto) {
+            return texto
+                .toLocaleLowerCase('pt-BR')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .trim();
+        }
 
         function formatarPreco(valor) {
-            return valor.toLocaleString('pt-BR', {
+            return Number(valor).toLocaleString('pt-BR', {
                 style: 'currency',
                 currency: 'BRL'
             });
         }
 
-        function produtoCorrespondeAoPreco(produto) {
+        function correspondeFaixaPreco(produto) {
             const faixa = document.querySelector('input[name="preco"]:checked').value;
 
             if (faixa === '0-200') return produto.price <= 200;
@@ -652,21 +675,21 @@
         }
 
         function obterProdutosFiltrados() {
-            const busca = campoBusca.value.trim().toLocaleLowerCase('pt-BR');
+            const termo = normalizar(campoBusca.value);
             const avaliacaoMinima = Number(
                 document.querySelector('input[name="avaliacao"]:checked').value
             );
 
-            const filtrados = produtos.filter(produto => {
+            const lista = produtos.filter(produto => {
+                const textoProduto = normalizar(
+                    `${produto.name} ${produto.store} ${produto.category}`
+                );
+
                 const correspondeCategoria =
                     categoriaSelecionada === 'Todas' ||
                     produto.category === categoriaSelecionada;
 
-                const correspondeBusca =
-                    `${produto.name} ${produto.store} ${produto.category}`
-                        .toLocaleLowerCase('pt-BR')
-                        .includes(busca);
-
+                const correspondeBusca = textoProduto.includes(termo);
                 const correspondeAvaliacao = produto.rating >= avaliacaoMinima;
                 const correspondeFrete =
                     !document.querySelector('#filtroFrete').checked ||
@@ -676,29 +699,29 @@
                     correspondeBusca &&
                     correspondeAvaliacao &&
                     correspondeFrete &&
-                    produtoCorrespondeAoPreco(produto);
+                    correspondeFaixaPreco(produto);
             });
 
             const ordenacao = document.querySelector('#ordenacao').value;
 
             if (ordenacao === 'menor-preco') {
-                filtrados.sort((a, b) => a.price - b.price);
+                lista.sort((a, b) => a.price - b.price);
             } else if (ordenacao === 'maior-preco') {
-                filtrados.sort((a, b) => b.price - a.price);
+                lista.sort((a, b) => b.price - a.price);
             } else if (ordenacao === 'avaliacao') {
-                filtrados.sort((a, b) => b.rating - a.rating);
+                lista.sort((a, b) => b.rating - a.rating);
             }
 
-            return filtrados;
+            return lista;
         }
 
         function adicionarAoCarrinho(produto) {
             try {
-                const dados = localStorage.getItem('ondeTemCarrinho');
-                const carrinho = dados ? JSON.parse(dados) : [];
+                const dadosSalvos = localStorage.getItem('ondeTemCarrinho');
+                const carrinho = dadosSalvos ? JSON.parse(dadosSalvos) : [];
 
                 if (!Array.isArray(carrinho)) {
-                    throw new Error('O conteúdo salvo no carrinho não é uma lista.');
+                    throw new Error('Os dados salvos do carrinho não são uma lista.');
                 }
 
                 const itemExistente = carrinho.find(
@@ -720,102 +743,132 @@
                 localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
                 mensagem.textContent = `${produto.name} foi adicionado ao carrinho.`;
             } catch (erro) {
-                mensagem.textContent = 'Não foi possível salvar o produto no carrinho.';
+                mensagem.textContent = 'Não foi possível salvar o produto no carrinho neste navegador.';
             }
         }
 
-        function renderizarProdutos() {
-            const filtrados = obterProdutosFiltrados();
-            grade.replaceChildren();
+        function criarProduto(produto) {
+            const card = document.createElement('article');
+            card.className = 'produto';
 
-            if (filtrados.length === 0) {
-                const aviso = document.createElement('p');
-                aviso.className = 'sem-resultados';
-                aviso.textContent = 'Nenhum produto encontrado com esses filtros.';
-                grade.appendChild(aviso);
+            const areaImagem = document.createElement('div');
+            areaImagem.className = 'imagem-produto';
+
+            if (produto.badge) {
+                const selo = document.createElement('span');
+                selo.className = 'selo';
+                selo.textContent = produto.badge;
+                areaImagem.appendChild(selo);
+            }
+
+            if (produto.freeShipping) {
+                const frete = document.createElement('span');
+                frete.className = 'frete';
+                frete.textContent = 'Frete grátis';
+                areaImagem.appendChild(frete);
+            }
+
+            const imagem = document.createElement('img');
+            imagem.className = 'foto-produto';
+            imagem.src = produto.image;
+            imagem.alt = produto.name;
+            areaImagem.appendChild(imagem);
+
+            imagem.addEventListener('error', () => {
+                imagem.hidden = true;
+            }, { once: true });
+
+            const favorito = document.createElement('button');
+            favorito.type = 'button';
+            favorito.className = 'favorito';
+            favorito.setAttribute('aria-label', `Favoritar ${produto.name}`);
+            favorito.setAttribute('aria-pressed', 'false');
+
+            const iconeFavorito = document.createElement('img');
+            iconeFavorito.src = 'img/Curtida-Vazia.png';
+            iconeFavorito.alt = '';
+            favorito.appendChild(iconeFavorito);
+
+            favorito.addEventListener('click', () => {
+                const marcado = favorito.getAttribute('aria-pressed') !== 'true';
+                favorito.setAttribute('aria-pressed', String(marcado));
+                iconeFavorito.src = marcado
+                    ? 'img/Curtida-Preenchida.png'
+                    : 'img/Curtida-Vazia.png';
+                favorito.setAttribute(
+                    'aria-label',
+                    `${marcado ? 'Remover dos favoritos' : 'Favoritar'} ${produto.name}`
+                );
+            });
+
+            areaImagem.appendChild(favorito);
+
+            const detalhes = document.createElement('div');
+            detalhes.className = 'detalhes-produto';
+
+            const loja = document.createElement('p');
+            loja.className = 'loja-produto';
+            loja.textContent = produto.store;
+
+            const nome = document.createElement('p');
+            nome.className = 'nome-produto';
+            nome.textContent = produto.name;
+
+            const avaliacao = document.createElement('p');
+            avaliacao.className = 'avaliacao';
+
+            const estrelas = document.createElement('span');
+            estrelas.className = 'estrelas';
+            estrelas.textContent = '★★★★★';
+
+            const totalAvaliacoes = document.createTextNode(
+                ` (${produto.reviews})`
+            );
+
+            avaliacao.append(estrelas, totalAvaliacoes);
+
+            const preco = document.createElement('p');
+            preco.className = 'preco-produto';
+            preco.textContent = formatarPreco(produto.price);
+
+            detalhes.append(loja, nome, avaliacao, preco);
+
+            const botaoCarrinho = document.createElement('button');
+            botaoCarrinho.type = 'button';
+            botaoCarrinho.className = 'botao-carrinho';
+            botaoCarrinho.textContent = '+ Carrinho';
+            botaoCarrinho.addEventListener('click', () => {
+                adicionarAoCarrinho(produto);
+            });
+
+            card.append(areaImagem, detalhes, botaoCarrinho);
+            return card;
+        }
+
+        function renderizarProdutos() {
+            gradeProdutos.replaceChildren();
+
+            const lista = obterProdutosFiltrados();
+
+            if (lista.length === 0) {
+                const vazio = document.createElement('p');
+                vazio.className = 'sem-resultados';
+                vazio.textContent = 'Nenhum produto encontrado com esses filtros.';
+                gradeProdutos.appendChild(vazio);
                 return;
             }
 
-            filtrados.forEach(produto => {
-                const card = document.createElement('article');
-                card.className = 'produto';
-
-                const imagemContainer = document.createElement('div');
-                imagemContainer.className = 'imagem-produto';
-
-                if (produto.badge) {
-                    const selo = document.createElement('span');
-                    selo.className = 'selo';
-                    selo.textContent = produto.badge;
-                    imagemContainer.appendChild(selo);
-                }
-
-                if (produto.freeShipping) {
-                    const frete = document.createElement('span');
-                    frete.className = 'frete';
-                    frete.textContent = 'Frete grátis';
-                    imagemContainer.appendChild(frete);
-                }
-
-                const imagem = document.createElement('img');
-                imagem.src = produto.image;
-                imagem.alt = produto.name;
-                imagem.addEventListener('error', () => {
-                    imagem.hidden = true;
-                }, { once: true });
-                imagemContainer.appendChild(imagem);
-
-               const iconeFavorito = document.createElement('img');
-iconeFavorito.src = 'img/Curtida-Vazia.png';
-iconeFavorito.alt = '';
-
-favorito.appendChild(iconeFavorito);
-
-favorito.addEventListener('click', () => {
-    const marcado = favorito.classList.toggle('marcado');
-
-    iconeFavorito.src = marcado
-        ? 'img/Curtida-Preenchida.png'
-        : 'img/Curtida-Vazia.png';
-                });
-                imagemContainer.appendChild(favorito);
-
-                const detalhes = document.createElement('div');
-                detalhes.className = 'detalhes-produto';
-
-                const loja = document.createElement('p');
-                loja.className = 'loja-produto';
-                loja.textContent = produto.store;
-
-                const nome = document.createElement('a');
-                nome.className = 'nome-produto';
-                nome.href = '#';
-                nome.textContent = produto.name;
-
-                const avaliacao = document.createElement('p');
-                avaliacao.className = 'avaliacao';
-                avaliacao.innerHTML =
-                    `<span class="estrelas">★★★★★</span> (${produto.reviews})`;
-
-                const preco = document.createElement('p');
-                preco.className = 'preco-produto';
-                preco.textContent = formatarPreco(produto.price);
-
-                const botao = document.createElement('button');
-                botao.type = 'button';
-                botao.className = 'botao-carrinho';
-                botao.textContent = '+ Carrinho';
-                botao.addEventListener('click', () => adicionarAoCarrinho(produto));
-
-                detalhes.append(loja, nome, avaliacao, preco);
-                card.append(imagemContainer, detalhes, botao);
-                grade.appendChild(card);
+            lista.forEach(produto => {
+                gradeProdutos.appendChild(criarProduto(produto));
             });
         }
 
         document.querySelector('#filtroCategorias').addEventListener('click', evento => {
             const botao = evento.target.closest('[data-categoria]');
-            if (!botao) return;
+
+            if (!botao) {
+                return;
+            }
 
             categoriaSelecionada = botao.dataset.categoria;
 
@@ -832,33 +885,21 @@ favorito.addEventListener('click', () => {
             controle.addEventListener('change', renderizarProdutos);
         });
 
-        document.querySelector('#formBusca').addEventListener('submit', evento => {
-            evento.preventDefault();
-            renderizarProdutos();
-        });
-
         campoBusca.addEventListener('input', renderizarProdutos);
 
-        // aplica a busca e a categoria vindas de outra página (ex.: home)
-        const parametros = new URLSearchParams(window.location.search);
-        const buscaRecebida = parametros.get('busca');
-        const categoriaRecebida = parametros.get('categoria');
+        campoBusca.value = parametros.get('busca') || '';
 
-        if (buscaRecebida) {
-            campoBusca.value = buscaRecebida;
-        }
+        const categoriaInicial = document.querySelector(
+            `.categoria-filtro[data-categoria="${CSS.escape(categoriaSelecionada)}"]`
+        );
 
-        if (categoriaRecebida) {
-            const botaoCategoria = document.querySelector(
-                `.categoria-filtro[data-categoria="${CSS.escape(categoriaRecebida)}"]`
-            );
-
-            if (botaoCategoria) {
-                categoriaSelecionada = categoriaRecebida;
-                document.querySelectorAll('.categoria-filtro').forEach(categoria => {
-                    categoria.classList.toggle('ativa', categoria === botaoCategoria);
-                });
-            }
+        if (categoriaInicial) {
+            document.querySelectorAll('.categoria-filtro').forEach(categoria => {
+                categoria.classList.toggle('ativa', categoria === categoriaInicial);
+            });
+        } else {
+            categoriaSelecionada = 'Todas';
+            document.querySelector('[data-categoria="Todas"]').classList.add('ativa');
         }
 
         renderizarProdutos();
