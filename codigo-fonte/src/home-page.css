@@ -30,9 +30,14 @@ a {
 }
 
 .logo {
-    font-size: 26px;
-    font-weight: 700;
-    color: #2e7d32;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo img {
+    display: block;
+    width: 150px;
+    height: auto;
 }
 
 /* barra de busca do topo */
@@ -190,11 +195,15 @@ a {
 /* lado direito */
 .conteudo {
     width: 65%;
-    padding: 40px 3%;
+    padding: 25px 3% 40px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     gap: 40px;
+}
+
+/* cards centralizados no espaço abaixo das logos */
+.vitrine {
+    margin: auto 0;
 }
 
 /* lojas parceiras (faixa com movimento) */
