@@ -35,72 +35,90 @@
             font: inherit;
         }
 
-        .cabecalho {
-            min-height: 45px;
-            display: flex;
-            justify-content: center;
-            padding: 6px 5%;
-        }
+.cabecalho {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 5%;
+}
 
-        .cabecalho-conteudo {
-            width: min(1100px, 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
+.cabecalho-conteudo {
+    width: min(790px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
 
-        .logo img {
-            display: block;
-            width: 100px;
-            height: auto;
-        }
+.logo img {
+    display: block;
+    width: 100px;
+    height: auto;
+}
 
-        .busca {
-            flex: 1;
-            max-width: 430px;
-            display: flex;
-            overflow: hidden;
-            border: 1px solid #d5e0e5;
-            border-radius: 8px;
-            background: #f1f3f4;
-        }
+.busca {
+    flex: 1;
+    max-width: 430px;
+    display: flex;
+    overflow: hidden;
+    border: 1px solid #d5e0e5;
+    border-radius: 8px;
+    background: #f1f3f4;
+}
 
-        .busca input {
-            width: 100%;
-            padding: 8px 11px;
-            border: 0;
-            outline: 0;
-            background: transparent;
-            font-size: 10px;
-        }
+.busca input {
+    width: 100%;
+    padding: 8px 11px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #1b2a3a;
+    font: inherit;
+    font-size: 10px;
+}
 
-        .busca button {
-            padding: 0 10px;
-            border: 0;
-            background: transparent;
-            color: #176b8a;
-            cursor: pointer;
-        }
+.busca button,
+.botao-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
 
-        .menu-usuario {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            color: #52636b;
-            font-size: 10px;
-            white-space: nowrap;
-        }
+.busca button {
+    padding: 0 10px;
+}
 
-        .menu-usuario a {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
+.busca button img {
+    display: block;
+    width: 15px;
+    height: 15px;
+}
 
-        .menu-usuario img {
-            width: 14px;
-            height: 14px;
+.menu-usuario {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    color: #52636b;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.menu-usuario a,
+.botao-tema {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.menu-usuario img,
+.botao-tema img {
+    width: 14px;
+    height: 14px;
+}
         }
 
         .categorias {
@@ -256,20 +274,13 @@
             font-weight: 600;
         }
 
-        .favorito {
-            position: absolute;
-            z-index: 1;
-            top: 7px;
-            right: 7px;
-            width: 22px;
-            height: 22px;
-            border: 1px solid #d5e0e5;
-            border-radius: 50%;
-            background: #d9eef4;
-            color: #176b8a;
-            cursor: pointer;
-        }
-
+        .favorito img {
+    display: block;
+    width: 14px;
+    height: 14px;
+    margin: auto;
+    object-fit: contain;
+}
         .favorito.marcado {
             color: #d9485f;
         }
@@ -455,32 +466,40 @@
     <link rel="stylesheet" href="busca.css">
 </head>
 <body>
-    <header class="cabecalho">
-        <div class="cabecalho-conteudo">
-            <a class="logo" href="home-page.html">
-                <img src="img/logo-colorida.png" alt="Onde Tem">
+<header class="cabecalho">
+    <div class="cabecalho-conteudo">
+        <a class="logo" href="home-page.html">
+            <img src="img/logo-colorida.png" alt="Onde Tem">
+        </a>
+
+        <form class="busca">
+            <input
+                type="search"
+                placeholder="Buscar produtos, marcas e categorias..."
+                aria-label="Buscar produtos, marcas e categorias"
+            >
+            <button type="submit" aria-label="Buscar">
+                <img src="img/lupa.svg" alt="">
+            </button>
+        </form>
+
+        <nav class="menu-usuario" aria-label="Menu do usuário">
+            <button class="botao-tema" type="button" aria-label="Modo noturno">
+                <img src="img/lua.svg" alt="">
+            </button>
+
+            <a href="#">
+                <img src="img/usuario.svg" alt="">
+                Entrar
             </a>
 
-            <form class="busca" id="formBusca">
-                <input
-                    id="campoBusca"
-                    type="search"
-                    name="busca"
-                    placeholder="Buscar produtos, marcas e categorias..."
-                    aria-label="Buscar produtos"
-                >
-                <button type="submit" aria-label="Buscar">⌕</button>
-            </form>
-
-            <nav class="menu-usuario" aria-label="Menu do usuário">
-                <a href="#">☾</a>
-                <a href="#"><img src="img/usuario.svg" alt="">Entrar</a>
-                <a href="Carrinho.html">
-                    <img src="img/carrinho.svg" alt="">Carrinho
-                </a>
-            </nav>
-        </div>
-    </header>
+            <a href="carrinho.html">
+                <img src="img/carrinho.svg" alt="">
+                Carrinho
+            </a>
+        </nav>
+    </div>
+</header>
 
     <nav class="categorias" aria-label="Categorias">
         <a href="Pag%20Itens.html">Todos</a>
@@ -746,13 +765,18 @@
                 }, { once: true });
                 imagemContainer.appendChild(imagem);
 
-                const favorito = document.createElement('button');
-                favorito.type = 'button';
-                favorito.className = 'favorito';
-                favorito.textContent = '♥';
-                favorito.setAttribute('aria-label', `Favoritar ${produto.name}`);
-                favorito.addEventListener('click', () => {
-                    favorito.classList.toggle('marcado');
+               const iconeFavorito = document.createElement('img');
+iconeFavorito.src = 'img/Curtida-Vazia.png';
+iconeFavorito.alt = '';
+
+favorito.appendChild(iconeFavorito);
+
+favorito.addEventListener('click', () => {
+    const marcado = favorito.classList.toggle('marcado');
+
+    iconeFavorito.src = marcado
+        ? 'img/Curtida-Preenchida.png'
+        : 'img/Curtida-Vazia.png';
                 });
                 imagemContainer.appendChild(favorito);
 
