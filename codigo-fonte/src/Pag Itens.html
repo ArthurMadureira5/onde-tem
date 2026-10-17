@@ -214,17 +214,6 @@
             letter-spacing: 1px;
         }
 
-        .vitrine {
-            min-width: 0;
-        }
-
-        .mensagem {
-            min-height: 18px;
-            margin-bottom: 8px;
-            color: #176b8a;
-            font-size: 11px;
-        }
-
         .grade-produtos {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -252,6 +241,10 @@
             width: 100%;
             height: 100%;
             object-fit: contain;
+        }
+
+        .foto-produto[hidden] {
+            display: none;
         }
 
         .selo,
@@ -405,6 +398,16 @@
             background: #2c7d98;
             color: #d4e5eb;
             font-size: 8px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            clip-path: inset(50%);
         }
 
         @media (max-width: 760px) {
@@ -595,8 +598,7 @@
             </label>
         </aside>
 
-        <section class="vitrine" aria-label="Lista de produtos">
-            <p class="mensagem" id="mensagem" aria-live="polite"></p>
+        <section aria-label="Lista de produtos">
             <div class="grade-produtos" id="gradeProdutos"></div>
         </section>
     </main>
@@ -642,7 +644,6 @@
     <script src="produtos.js"></script>
     <script>
         const gradeProdutos = document.querySelector('#gradeProdutos');
-        const mensagem = document.querySelector('#mensagem');
         const campoBusca = document.querySelector('#campoBusca');
         const parametros = new URLSearchParams(window.location.search);
 
@@ -672,6 +673,14 @@
             if (faixa === '1000+') return produto.price > 1000;
 
             return true;
+        }
+
+        function obterImagemProduto(produto) {
+            if (produto.id === 'camiseta-f7') {
+                return 'img/Meias.png';
+            }
+
+            return produto.image;
         }
 
         function obterProdutosFiltrados() {
@@ -736,17 +745,15 @@
                         name: produto.name,
                         price: produto.price,
                         quantity: 1,
-                        image: produto.image
+                        image: obterImagemProduto(produto)
                     });
                 }
 
-                  localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
+                localStorage.setItem('ondeTemCarrinho', JSON.stringify(carrinho));
             } catch (erro) {
                 alert('Não foi possível salvar o produto no carrinho neste navegador.');
             }
         }
-
-        function criarProduto(produto) {
 
         function criarProduto(produto) {
             const card = document.createElement('article');
@@ -771,13 +778,12 @@
 
             const imagem = document.createElement('img');
             imagem.className = 'foto-produto';
-            imagem.src = produto.image;
+            imagem.src = obterImagemProduto(produto);
             imagem.alt = produto.name;
-            areaImagem.appendChild(imagem);
-
             imagem.addEventListener('error', () => {
                 imagem.hidden = true;
             }, { once: true });
+            areaImagem.appendChild(imagem);
 
             const favorito = document.createElement('button');
             favorito.type = 'button';
@@ -792,10 +798,12 @@
 
             favorito.addEventListener('click', () => {
                 const marcado = favorito.getAttribute('aria-pressed') !== 'true';
+
                 favorito.setAttribute('aria-pressed', String(marcado));
                 iconeFavorito.src = marcado
                     ? 'img/Curtida-Preenchida.png'
                     : 'img/Curtida-Vazia.png';
+
                 favorito.setAttribute(
                     'aria-label',
                     `${marcado ? 'Remover dos favoritos' : 'Favoritar'} ${produto.name}`
@@ -887,17 +895,14 @@
         });
 
         campoBusca.addEventListener('input', renderizarProdutos);
-
         campoBusca.value = parametros.get('busca') || '';
 
-        const categoriaInicial = document.querySelector(
-            `.categoria-filtro[data-categoria="${CSS.escape(categoriaSelecionada)}"]`
-        );
+        const categoriaInicial = Array.from(
+            document.querySelectorAll('.categoria-filtro')
+        ).find(botao => botao.dataset.categoria === categoriaSelecionada);
 
         if (categoriaInicial) {
-            document.querySelectorAll('.categoria-filtro').forEach(categoria => {
-                categoria.classList.toggle('ativa', categoria === categoriaInicial);
-            });
+            categoriaInicial.classList.add('ativa');
         } else {
             categoriaSelecionada = 'Todas';
             document.querySelector('[data-categoria="Todas"]').classList.add('ativa');
