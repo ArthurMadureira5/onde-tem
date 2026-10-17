@@ -74,3 +74,70 @@ if (faixa && !reduzirMovimento) {
         faixa.appendChild(copia);
     });
 }
+
+// carrinho (mesma chave usada no Carrinho.html)
+const CHAVE_CARRINHO = 'ondeTemCarrinho';
+const contadorCarrinho = document.querySelector('.contador-carrinho');
+
+function lerCarrinho() {
+    try {
+        const itens = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
+        return Array.isArray(itens) ? itens : [];
+    } catch (erro) {
+        return [];
+    }
+}
+
+// mostra quantos itens tem no carrinho
+function atualizarContador() {
+    const total = lerCarrinho().reduce(function (soma, item) {
+        return soma + Number(item.quantity || 0);
+    }, 0);
+    contadorCarrinho.textContent = total;
+    contadorCarrinho.hidden = total === 0;
+}
+
+function adicionarAoCarrinho(botao) {
+    const itens = lerCarrinho();
+    const nome = botao.closest('.produto').dataset.nome;
+    const item = itens.find(function (produto) {
+        return String(produto.id) === botao.dataset.id;
+    });
+
+    if (item) {
+        item.quantity = Number(item.quantity) + 1;
+    } else {
+        itens.push({
+            id: botao.dataset.id,
+            name: nome,
+            price: Number(botao.dataset.preco),
+            quantity: 1,
+            image: botao.dataset.imagem
+        });
+    }
+
+    try {
+        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
+    } catch (erro) {
+        alert('Não foi possível salvar o carrinho neste navegador.');
+        return;
+    }
+
+    atualizarContador();
+
+    // aviso rápido no botão
+    botao.textContent = 'Adicionado!';
+    botao.classList.add('adicionado');
+    setTimeout(function () {
+        botao.textContent = '+ Carrinho';
+        botao.classList.remove('adicionado');
+    }, 1200);
+}
+
+document.querySelectorAll('.botao-carrinho').forEach(function (botao) {
+    botao.addEventListener('click', function () {
+        adicionarAoCarrinho(botao);
+    });
+});
+
+atualizarContador();

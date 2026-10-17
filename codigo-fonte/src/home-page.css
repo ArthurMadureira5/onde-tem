@@ -371,6 +371,46 @@ a {
     font-weight: 700;
 }
 
+/* botão de adicionar ao carrinho */
+.botao-carrinho {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px solid #1e6a8d;
+    border-radius: 8px;
+    background-color: #1e6a8d;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.botao-carrinho:hover {
+    background-color: #2f7b9c;
+}
+
+.botao-carrinho.adicionado {
+    background-color: #9db523;
+    border-color: #9db523;
+}
+
+/* contador do carrinho no topo */
+.contador-carrinho {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 10px;
+    background-color: #9db523;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
 /* aviso da busca */
 .sem-resultado {
     text-align: center;
