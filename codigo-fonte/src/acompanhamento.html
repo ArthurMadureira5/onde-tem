@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acompanhamento | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-page.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+        <a href="home-page.html" class="logo">
+            <img src="img/logo-colorida.svg" alt="Onde Tem">
+        </a>
+
+        <form class="busca-topo" role="search" action="Pag%20Itens.html">
+            <input
+                type="search"
+                name="busca"
+                placeholder="Buscar produtos, marcas e categorias..."
+                aria-label="Buscar produtos"
+            >
+            <button type="submit" aria-label="Buscar">
+                <img src="img/lupa.svg" alt="">
+            </button>
+        </form>
+
+        <div class="menu-usuario">
+            <button type="button" class="botao-tema" aria-label="Alternar tema">
+                <img src="img/lua.svg" alt="">
+            </button>
+
+            <a href="#">
+                <img src="img/usuario.svg" alt="">
+                Entrar
+            </a>
+
+            <a href="Carrinho.html">
+                <img src="img/carrinho.svg" alt="">
+                Carrinho
+                <span class="contador-carrinho" hidden>0</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Categorias iguais às da home -->
+    <nav class="categorias" aria-label="Categorias">
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
+    </nav>
+
+    <main class="conteudo-acompanhamento">
+
+        <p class="migalhas">
+            <a href="home-page.html">Início</a> /
+            Pedido / Acompanhamento
+        </p>
+
+        <h1 class="titulo-pagina">Acompanhe seu pedido</h1>
+
+        <section class="painel">
+
+            <div class="cabecalho-pedido">
+                <div>
+                    <h2 class="subtitulo">Pedido #OT-2026-001</h2>
+                    <p class="texto-suave">Resumo da compra</p>
+                </div>
+
+                <span class="etiqueta">
+                    Aguardando atualização logística
+                </span>
+            </div>
+
+            <div class="timeline" aria-label="Etapas de entrega">
+
+                <div class="etapa ativa">
+                    <div class="etapa-icone">1</div>
+                    <strong>Está sendo preparado</strong>
+                    <p>Etapa inicial do exemplo</p>
+                </div>
+
+                <div class="etapa">
+                    <div class="etapa-icone">2</div>
+                    <strong>Em rota</strong>
+                    <p>Aguardando atualização</p>
+                </div>
+
+                <div class="etapa">
+                    <div class="etapa-icone">3</div>
+                    <strong>Entregue</strong>
+                    <p>Confirme somente após receber</p>
+                </div>
+
+            </div>
+
+            <hr class="separador">
+
+            <div class="detalhes-pedido">
+
+                <div class="detalhe">
+                    <small>Produto</small>
+                    <strong>Tênis casual esportivo preto e branco</strong>
+                </div>
+
+                <div class="detalhe">
+                    <small>Valor do pedido</small>
+                    <strong>R$ 769,50</strong>
+                </div>
+
+                <div class="detalhe">
+                    <small>Forma de pagamento</small>
+                    <strong>Selecionada na etapa anterior</strong>
+                </div>
+
+                <div class="detalhe">
+                    <small>Entrega</small>
+                    <strong>Prazo a confirmar pela loja</strong>
+                </div>
+
+            </div>
+
+            <div class="acoes-acompanhamento">
+                <a class="botao" href="avaliacao.html">
+                    Recebi o produto
+                </a>
+
+                <a class="botao botao-secundario" href="home-page.html">
+                    Continuar comprando
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape"></footer>
+
+    <script src="dados.js"></script>
+    <script src="acompanhamento.js"></script>
+
+</body>
+</html>

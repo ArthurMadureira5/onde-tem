@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produto | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="cabecalho">
+
+        <a href="home-page.html" class="logo">
+            <img src="img/logo-colorida.svg" alt="Onde Tem">
+        </a>
+
+        <form class="busca-topo" action="home-page.html" role="search">
+            <input
+                type="search"
+                name="busca"
+                placeholder="Buscar produtos, marcas e categorias..."
+                aria-label="Buscar produtos"
+            >
+
+            <button type="submit" aria-label="Buscar">
+                <img src="img/lupa.svg" alt="">
+            </button>
+        </form>
+
+        <nav class="menu-usuario" aria-label="Menu do usuário">
+
+            <button
+                class="botao-tema"
+                type="button"
+                aria-label="Alternar tema"
+            >
+                <img src="img/lua.svg" alt="">
+            </button>
+
+            <a href="#">
+                <img src="img/usuario.svg" alt="">
+                Entrar
+            </a>
+
+            <a href="carrinho.html">
+                <img src="img/carrinho.svg" alt="">
+                Carrinho
+            </a>
+
+        </nav>
+
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="home-page.html">Todos</a>
+        <a href="home-page.html">Esportes</a>
+        <a href="home-page.html">Acessórios</a>
+        <a href="home-page.html">Beleza</a>
+        <a href="home-page.html">Casa</a>
+        <a href="home-page.html">Eletrônicos</a>
+        <a href="home-page.html">Moda</a>
+    </nav>
+
+    <main>
+
+        <p class="migalhas">
+            <a href="home-page.html">Início</a>
+            <span id="categoria-produto">/ Categoria</span>
+            <span id="nome-migalha">/ Produto</span>
+        </p>
+
+        <section class="grade-produto">
+
+            <div class="galeria-produto">
+
+                <div class="imagem-principal">
+                    <img
+                        id="imagem-produto"
+                        src="img/iphone11.jpg"
+                        alt="Imagem do produto"
+                    >
+                </div>
+
+                <div class="miniaturas">
+                    <div class="miniatura">Produto</div>
+                    <div class="miniatura">Detalhes</div>
+                    <div class="miniatura">Características</div>
+                </div>
+
+            </div>
+
+            <article class="informacoes-produto">
+
+                <span class="etiqueta">Oferta em destaque</span>
+
+                <h1 class="produto-titulo">
+                    Carregando produto...
+                </h1>
+
+                <p class="avaliacoes">
+                    <span id="estrelas">★★★★★</span>
+                    <strong id="nota-avaliacao">4,8/5</strong>
+                    <span id="total-avaliacoes">· 126 avaliações</span>
+                </p>
+
+                <p class="preco-antigo" id="preco-antigo">
+                    R$ 0,00
+                </p>
+
+                <p class="preco" id="preco-atual">
+                    R$ 0,00
+                </p>
+
+                <p class="preco-info">
+                    Preço ilustrativo. Consulte as condições da loja.
+                </p>
+
+                <p class="texto-suave" id="descricao-produto">
+                    Carregando descrição...
+                </p>
+
+                <!-- Quantidade -->
+                <div class="quantidade-campo">
+                    <label for="quantidade">Quantidade</label>
+
+                    <input
+                        id="quantidade"
+                        type="number"
+                        min="1"
+                        max="10"
+                        value="1"
+                    >
+                </div>
+
+                <div class="acoes-produto">
+
+                    <a
+                        class="botao"
+                        id="comprar-agora"
+                        href="pagamento.html"
+                    >
+                        Comprar agora
+                    </a>
+
+                    <a
+                        class="botao botao-secundario"
+                        id="adicionar-carrinho"
+                        href="carrinho.html"
+                    >
+                        Adicionar ao carrinho
+                    </a>
+
+                </div>
+
+                <hr class="separador">
+
+                <h2 class="subtitulo">Informações do produto</h2>
+
+                <ul
+                    class="lista-beneficios"
+                    id="lista-informacoes"
+                ></ul>
+
+            </article>
+
+        </section>
+
+        <!-- Avaliações -->
+        <section class="painel painel-avaliacoes">
+
+            <h2 class="subtitulo">Avaliações de clientes</h2>
+
+            <p class="texto-suave">
+                As avaliações apresentadas nesta versão são demonstrativas.
+            </p>
+
+            <hr class="separador">
+
+            <p><strong>Mariana S.</strong> · ★★★★★</p>
+
+            <p class="texto-suave">
+                Produto interessante. Consulte avaliações verificadas da loja.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <section>
+                <a href="home-page.html" class="rodape-logo">
+                    ONDE TEM
+                </a>
+                <p>O marketplace com produtos e avaliações.</p>
+            </section>
+
+            <section>
+                <h2>Navegação</h2>
+                <a href="home-page.html">Produtos</a>
+                <a href="home-page.html">Categorias</a>
+                <a href="home-page.html">Promoções</a>
+            </section>
+
+            <section>
+                <h2>Suporte</h2>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Política de devolução</a>
+                <a href="#">Fale conosco</a>
+            </section>
+
+            <section>
+                <h2>Formas de pagamento</h2>
+
+                <div class="pagamentos">
+                    <span>PIX</span>
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>Boleto</span>
+                </div>
+            </section>
+
+        </div>
+
+    </footer>
+
+    <script src="produtos.js"></script>
+    <script src="dados.js"></script>
+    <script src="produto.js"></script>
+
+</body>
+</html>

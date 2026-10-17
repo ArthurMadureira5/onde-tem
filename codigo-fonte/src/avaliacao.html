@@ -1,0 +1,158 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a href="home-page.html" class="logo">
+                <img src="img/logo-colorida.svg" alt="Onde Tem">
+            </a>
+
+            <form class="busca-topo" role="search" action="Pag%20Itens.html">
+                <input type="search" name="busca"
+                    placeholder="Buscar produtos, marcas e categorias..."
+                    aria-label="Buscar produtos">
+                <button type="submit" aria-label="Buscar">
+                    <img src="img/lupa.svg" alt="">
+                </button>
+            </form>
+
+            <div class="menu-usuario">
+                <button type="button" class="botao-tema" aria-label="Alternar tema">
+                    <img src="img/lua.svg" alt="">
+                </button>
+                <a href="#">
+                    <img src="img/usuario.svg" alt="">
+                    Entrar
+                </a>
+                <a href="Carrinho.html">
+                    <img src="img/carrinho.svg" alt="">
+                    Carrinho
+                    <span class="contador-carrinho" hidden>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
+    </nav>
+
+    <main>
+        <p class="migalhas">
+            <a href="home-page.html">Início</a> /
+            Pedido / Avaliação
+        </p>
+
+        <section class="painel painel-avaliacao">
+            <h1 class="titulo-pagina">Avalie sua experiência</h1>
+
+            <p class="texto-suave">
+                Você informou que recebeu o produto. Esta página representa
+                o estado final visual, sem registrar a confirmação em um sistema.
+            </p>
+
+            <hr class="separador">
+
+            <h2 class="subtitulo">
+                Tênis casual esportivo preto e branco
+            </h2>
+
+            <form action="home-page.html" method="get">
+                <fieldset class="campo-estrelas">
+                    <legend class="subtitulo">
+                        Como você avalia o produto?
+                    </legend>
+
+                    <div class="avaliacao-estrelas">
+                        <input type="radio" name="nota" id="nota5" value="5" required>
+                        <label for="nota5" title="5 estrelas" aria-label="5 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota4" value="4">
+                        <label for="nota4" title="4 estrelas" aria-label="4 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota3" value="3">
+                        <label for="nota3" title="3 estrelas" aria-label="3 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota2" value="2">
+                        <label for="nota2" title="2 estrelas" aria-label="2 estrelas">★</label>
+
+                        <input type="radio" name="nota" id="nota1" value="1">
+                        <label for="nota1" title="1 estrela" aria-label="1 estrela">★</label>
+                    </div>
+                </fieldset>
+
+                <div class="campo">
+                    <label for="comentario">Comentário (opcional)</label>
+                    <textarea id="comentario" name="comentario"
+                        rows="4"
+                        placeholder="Conte como foi sua experiência"></textarea>
+                </div>
+
+                <div class="acoes-avaliacao">
+                    <button class="botao" type="submit">
+                        Concluir e voltar à loja
+                    </button>
+
+                    <a class="botao botao-secundario" href="home-page.html">
+                        Continuar comprando
+                    </a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <section>
+                <a href="home-page.html" class="rodape-logo">ONDE TEM</a>
+                <p>O marketplace com produtos e avaliações.</p>
+            </section>
+
+            <section>
+                <h2>Navegação</h2>
+                <a href="Pag%20Itens.html">Produtos</a>
+                <a href="Pag%20Itens.html">Categorias</a>
+                <a href="Pag%20Itens.html">Promoções</a>
+            </section>
+
+            <section>
+                <h2>Suporte</h2>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Política de devolução</a>
+                <a href="#">Fale conosco</a>
+            </section>
+
+            <section>
+                <h2>Formas de pagamento</h2>
+                <div class="pagamentos">
+                    <span>PIX</span>
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>Boleto</span>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="avaliacao.js"></script>
+</body>
+</html>

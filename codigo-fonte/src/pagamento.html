@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a href="home-page.html" class="logo">
+                <img src="img/logo-colorida.svg" alt="Onde Tem">
+            </a>
+
+            <form class="busca-topo" role="search" action="Pag%20Itens.html">
+                <input type="search" name="busca"
+                    placeholder="Buscar produtos, marcas e categorias..."
+                    aria-label="Buscar produtos">
+                <button type="submit" aria-label="Buscar">
+                    <img src="img/lupa.svg" alt="">
+                </button>
+            </form>
+
+            <div class="menu-usuario">
+                <button type="button" class="botao-tema" aria-label="Alternar tema">
+                    <img src="img/lua.svg" alt="">
+                </button>
+                <a href="#">
+                    <img src="img/usuario.svg" alt="">
+                    Entrar
+                </a>
+                <a href="Carrinho.html">
+                    <img src="img/carrinho.svg" alt="">
+                    Carrinho
+                    <span class="contador-carrinho" hidden>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
+    </nav>
+
+    <main>
+        <p class="migalhas">
+            <a href="home-page.html">Início</a> /
+            <a href="Pag%20Itens.html">Produtos</a> /
+            Pagamento
+        </p>
+
+        <h1 class="titulo-pagina">Finalizar compra</h1>
+
+        <div class="layout-checkout">
+
+            <section class="painel">
+                <h2 class="subtitulo">Endereço de entrega</h2>
+
+                <form action="#pagamento-selecionado" method="get">
+                    <div class="campo">
+                        <label for="nome">Nome completo</label>
+                        <input id="nome" name="nome"
+                            autocomplete="name"
+                            required
+                            placeholder="Digite seu nome">
+                    </div>
+
+                    <div class="campo">
+                        <label for="cep">CEP</label>
+                        <input id="cep" name="cep"
+                            inputmode="numeric"
+                            autocomplete="postal-code"
+                            required
+                            placeholder="00000-000">
+                    </div>
+
+                    <div class="campo">
+                        <label for="endereco">Endereço</label>
+                        <input id="endereco" name="endereco"
+                            autocomplete="street-address"
+                            required
+                            placeholder="Rua, número e complemento">
+                    </div>
+
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" name="cidade"
+                            autocomplete="address-level2"
+                            required
+                            placeholder="Cidade / UF">
+                    </div>
+
+                    <hr class="separador">
+
+                    <h2 class="subtitulo">Forma de pagamento</h2>
+
+                    <p class="texto-suave">
+                        Selecione uma opção para consultar as instruções.
+                    </p>
+
+                    <div class="metodos">
+                        <div class="metodo">
+                            <input type="radio" name="metodo" id="pix" value="pix" required>
+                            <label for="pix">
+                                PIX
+                                <span>Aprovação após confirmação</span>
+                            </label>
+                        </div>
+
+                        <div class="metodo">
+                            <input type="radio" name="metodo" id="cartao" value="cartao">
+                            <label for="cartao">
+                                Cartão
+                                <span>Crédito ou débito</span>
+                            </label>
+                        </div>
+
+                        <div class="metodo">
+                            <input type="radio" name="metodo" id="boleto" value="boleto">
+                            <label for="boleto">
+                                Boleto
+                                <span>Compensação bancária</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="modal-acoes">
+                        <a class="botao botao-secundario" href="#detalhes-pix">
+                            Instruções PIX
+                        </a>
+                        <a class="botao botao-secundario" href="#detalhes-cartao">
+                            Instruções cartão
+                        </a>
+                        <a class="botao botao-secundario" href="#detalhes-boleto">
+                            Instruções boleto
+                        </a>
+                    </div>
+
+                    <div class="campo campo-cupom">
+                        <label for="cupom">Cupom de desconto</label>
+
+                        <div class="cupom">
+                            <input id="cupom" name="cupom"
+                                placeholder="Digite seu cupom">
+
+                            <button class="botao" type="button">
+                                Aplicar cupom
+                            </button>
+                        </div>
+
+                        <small class="texto-suave">
+                            O botão é visual; validar e calcular descontos exige programação.
+                        </small>
+                    </div>
+                </form>
+            </section>
+
+            <section class="painel resumo-compra">
+                <h2 class="subtitulo">Seus produtos</h2>
+
+                <div id="pagamento-produtos"></div>
+
+                <div class="resumo-linha">
+                    <span>Subtotal</span>
+                    <strong id="pagamento-subtotal">R$ 0,00</strong>
+                </div>
+
+                <div class="resumo-linha resumo-total">
+                    <span>Total</span>
+                    <strong id="pagamento-total">R$ 0,00</strong>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <section id="detalhes-pix" class="modal">
+        <div class="modal-caixa">
+            <h2>Pagamento via PIX</h2>
+            <p>
+                Em uma loja integrada, aqui seria exibido o QR Code
+                ou o código PIX gerado pelo sistema de pagamento.
+            </p>
+
+            <div class="modal-acoes">
+                <a class="botao" href="acompanhamento.html">Já paguei</a>
+                <a class="botao botao-secundario" href="pagamento.html">Ainda não paguei</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="detalhes-cartao" class="modal">
+        <div class="modal-caixa">
+            <h2>Pagamento com cartão</h2>
+            <p>
+                Em uma integração real, os dados do cartão seriam informados
+                em ambiente seguro de um provedor de pagamentos.
+            </p>
+
+            <div class="modal-acoes">
+                <a class="botao" href="acompanhamento.html">Já paguei</a>
+                <a class="botao botao-secundario" href="pagamento.html">Ainda não paguei</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="detalhes-boleto" class="modal">
+        <div class="modal-caixa">
+            <h2>Pagamento via boleto</h2>
+            <p>
+                Em uma integração real, o boleto e sua linha digitável
+                seriam gerados pelo sistema de pagamento.
+            </p>
+
+            <div class="modal-acoes">
+                <a class="botao" href="acompanhamento.html">Já paguei</a>
+                <a class="botao botao-secundario" href="pagamento.html">Ainda não paguei</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <section>
+                <a href="home-page.html" class="rodape-logo">ONDE TEM</a>
+                <p>O marketplace com produtos e avaliações.</p>
+            </section>
+
+            <section>
+                <h2>Navegação</h2>
+                <a href="Pag%20Itens.html">Produtos</a>
+                <a href="Pag%20Itens.html">Categorias</a>
+                <a href="Pag%20Itens.html">Promoções</a>
+            </section>
+
+            <section>
+                <h2>Suporte</h2>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Política de devolução</a>
+                <a href="#">Fale conosco</a>
+            </section>
+
+            <section>
+                <h2>Formas de pagamento</h2>
+                <div class="pagamentos">
+                    <span>PIX</span>
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>Boleto</span>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="pagamento.js"></script>
+</body>
+</html>
