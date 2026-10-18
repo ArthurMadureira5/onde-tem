@@ -178,17 +178,18 @@
 
             <h2 class="subtitulo">Avaliações de clientes</h2>
 
-            <p class="texto-suave">
-                As avaliações apresentadas nesta versão são demonstrativas.
+            <p class="texto-suave" id="resumo-avaliacoes-produto">
+                Carregando avaliações...
             </p>
 
             <hr class="separador">
 
-            <p><strong>Mariana S.</strong> · ★★★★★</p>
+            <!-- últimas avaliações (preenchidas pelo produto.js) -->
+            <div id="ultimas-avaliacoes"></div>
 
-            <p class="texto-suave">
-                Produto interessante. Consulte avaliações verificadas da loja.
-            </p>
+            <a class="botao botao-secundario" id="link-todas-avaliacoes" href="avaliacoes.html">
+                Ver todas as avaliações
+            </a>
 
         </section>
 
@@ -236,6 +237,7 @@
 
     <script src="produtos.js"></script>
     <script src="dados.js"></script>
+    <script src="avaliacoes-dados.js"></script>
     <script src="produto.js"></script>
 
 </body>

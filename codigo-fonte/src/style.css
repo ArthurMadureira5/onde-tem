@@ -144,4 +144,5 @@ main{width:92%;padding:22px 0 32px}
 .rodape{padding:25px 6%}
 .rodape-conteudo{grid-template-columns:1fr;gap:18px}
 .modal-caixa{padding:20px}
-}
+}.avaliacao-resumida{margin-bottom:14px}
+#link-todas-avaliacoes{margin-top:6px}

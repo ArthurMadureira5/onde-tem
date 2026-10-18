@@ -255,4 +255,55 @@ document.addEventListener("DOMContentLoaded", function () {
             campoQuantidade.value = quantidade;
         });
     }
+    // Avaliações do produto (avaliacoes-dados.js)
+    const ultimasAvaliacoes = document.getElementById("ultimas-avaliacoes");
+    const resumoAvaliacoes = document.getElementById("resumo-avaliacoes-produto");
+    const linkTodasAvaliacoes = document.getElementById("link-todas-avaliacoes");
+
+    if (produto && window.OndeTemAvaliacoes && ultimasAvaliacoes) {
+        const lista = window.OndeTemAvaliacoes.listar(produto.id);
+        const resumo = window.OndeTemAvaliacoes.resumo(lista);
+
+        linkTodasAvaliacoes.href =
+            `avaliacoes.html?id=${encodeURIComponent(produto.id)}`;
+
+        if (resumo.total === 0) {
+            resumoAvaliacoes.textContent =
+                "Este produto ainda não tem avaliações no Onde Tem.";
+        } else {
+            resumoAvaliacoes.textContent =
+                `Nota média ${resumo.media.toFixed(1)} de ${resumo.total} ` +
+                `${resumo.total === 1 ? "avaliação" : "avaliações"} no Onde Tem.`;
+        }
+
+        // mostra as 2 mais recentes
+        lista
+            .sort(function (a, b) {
+                return new Date(b.data) - new Date(a.data);
+            })
+            .slice(0, 2)
+            .forEach(function (avaliacao) {
+                const item = document.createElement("div");
+                item.className = "avaliacao-resumida";
+
+                const autor = document.createElement("p");
+                const nome = document.createElement("strong");
+                nome.textContent = avaliacao.nome;
+                autor.append(nome, ` · ${"★".repeat(avaliacao.nota)}`);
+
+                if (avaliacao.verificada) {
+                    const selo = document.createElement("span");
+                    selo.className = "etiqueta";
+                    selo.textContent = "Compra verificada";
+                    autor.append(" ", selo);
+                }
+
+                const texto = document.createElement("p");
+                texto.className = "texto-suave";
+                texto.textContent = avaliacao.titulo || avaliacao.texto;
+
+                item.append(autor, texto);
+                ultimasAvaliacoes.appendChild(item);
+            });
+    }
 });
