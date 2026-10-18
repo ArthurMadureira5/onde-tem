@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 18/10/2026 14:13
+**Última atualização:** 18/10/2026 14:44
 
 ---
 
@@ -9,17 +9,17 @@
 | Aluno                         |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
 |-------------------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva                   |        28 |       286 |       102 |         19 |             28 |               3 |
-| ArthurMadureira5              |        15 |      1699 |       522 |         52 |              0 |               0 |
+| ArthurMadureira5              |        18 |      2869 |       615 |         64 |              0 |               0 |
 | José Augusto Freitas de Sousa |         1 |      2017 |       534 |         15 |              0 |               0 |
 | Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
 | Sara Goncalves                |        53 |      2454 |       665 |         40 |              0 |               0 |
-| github-actions[bot]           |        71 |       350 |       294 |          3 |             71 |               1 |
-| narayaneferreira27            |         1 |        30 |         0 |          6 |              0 |               0 |
+| github-actions[bot]           |        72 |       358 |       301 |          3 |             72 |               1 |
+| narayaneferreira27            |         2 |        31 |         1 |          7 |              0 |               0 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-10-11**: ArthurMadureira5: 13, José Augusto Freitas de Sousa: 1, Sara Goncalves: 53, github-actions[bot]: 45, narayaneferreira27: 1
+**2026-10-11**: ArthurMadureira5: 16, José Augusto Freitas de Sousa: 1, Sara Goncalves: 53, github-actions[bot]: 46, narayaneferreira27: 2
 
 **2026-10-04**: ArthurMadureira5: 2, github-actions[bot]: 2
 
