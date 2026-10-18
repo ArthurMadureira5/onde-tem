@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliações | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="busca.css">
+    <link rel="stylesheet" href="avaliacoes.css">
+</head>
+<body>
+
+    <header class="cabecalho">
+        <div class="cabecalho-conteudo">
+            <a href="home-page.html" class="logo">
+                <img src="img/logo-colorida.svg" alt="Onde Tem">
+            </a>
+
+            <form class="busca-topo" role="search" action="Pag%20Itens.html">
+                <input type="search" name="busca"
+                    placeholder="Buscar produtos, marcas e categorias..."
+                    aria-label="Buscar produtos">
+                <button type="submit" aria-label="Buscar">
+                    <img src="img/lupa.svg" alt="">
+                </button>
+            </form>
+
+            <div class="menu-usuario">
+                <button type="button" class="botao-tema" aria-label="Alternar tema">
+                    <img src="img/lua.svg" alt="">
+                </button>
+                <a href="#">
+                    <img src="img/usuario.svg" alt="">
+                    Entrar
+                </a>
+                <a href="Carrinho.html">
+                    <img src="img/carrinho.svg" alt="">
+                    Carrinho
+                    <span class="contador-carrinho" hidden>0</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
+    </nav>
+
+    <main class="pagina-avaliacoes">
+        <a class="voltar" id="link-voltar" href="Pag%20Itens.html">&lsaquo; Voltar</a>
+
+        <!-- mensagem depois que o cliente publica uma avaliação -->
+        <p class="aviso-publicada" id="aviso-publicada" hidden>
+            Obrigado! Sua avaliação foi publicada.
+        </p>
+
+        <!-- resumo do produto e das notas -->
+        <section class="resumo-avaliacoes">
+            <div class="resumo-produto">
+                <div class="resumo-foto">
+                    <img id="foto-produto" src="" alt="">
+                </div>
+                <div>
+                    <p class="resumo-loja" id="loja-produto"></p>
+                    <h1 class="resumo-nome" id="nome-produto">Produto</h1>
+                    <div class="resumo-nota">
+                        <strong id="media-avaliacoes">0.0</strong>
+                        <div>
+                            <span class="estrelas" id="estrelas-media"></span>
+                            <span class="texto-suave" id="total-avaliacoes">0 avaliações</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="barras-notas" id="barras-notas"></ul>
+        </section>
+
+        <!-- filtros -->
+        <section class="filtros-avaliacoes" aria-label="Filtrar avaliações">
+            <div class="filtros-notas">
+                <span class="filtros-titulo">Filtrar por:</span>
+                <button type="button" class="filtro-nota ativo" data-nota="todas">Todas</button>
+                <button type="button" class="filtro-nota" data-nota="5">5 ★</button>
+                <button type="button" class="filtro-nota" data-nota="4">4 ★</button>
+                <button type="button" class="filtro-nota" data-nota="3">3 ★</button>
+                <button type="button" class="filtro-nota" data-nota="2">2 ★</button>
+                <button type="button" class="filtro-nota" data-nota="1">1 ★</button>
+                <label class="filtro-verificadas">
+                    <input type="checkbox" id="so-verificadas">
+                    Verificadas
+                </label>
+            </div>
+
+            <select id="ordenar-avaliacoes" aria-label="Ordenar avaliações">
+                <option value="recentes">Mais recentes</option>
+                <option value="antigas">Mais antigas</option>
+                <option value="maior-nota">Maior nota</option>
+                <option value="menor-nota">Menor nota</option>
+                <option value="uteis">Mais úteis</option>
+            </select>
+        </section>
+
+        <p class="texto-suave" id="quantidade-filtrada">0 avaliações</p>
+
+        <!-- lista de avaliações -->
+        <div class="lista-avaliacoes" id="lista-avaliacoes"></div>
+
+        <a class="voltar-produto" id="link-voltar-produto" href="Pag%20Itens.html">&larr; Voltar ao produto</a>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-conteudo">
+            <section>
+                <a href="home-page.html" class="rodape-logo">ONDE TEM</a>
+                <p>O marketplace com produtos e avaliações.</p>
+            </section>
+
+            <section>
+                <h2>Navegação</h2>
+                <a href="Pag%20Itens.html">Produtos</a>
+                <a href="Pag%20Itens.html">Categorias</a>
+                <a href="Pag%20Itens.html">Promoções</a>
+            </section>
+
+            <section>
+                <h2>Suporte</h2>
+                <a href="#">Central de ajuda</a>
+                <a href="#">Política de devolução</a>
+                <a href="#">Fale conosco</a>
+            </section>
+
+            <section>
+                <h2>Formas de pagamento</h2>
+                <div class="pagamentos">
+                    <span>PIX</span>
+                    <span>Visa</span>
+                    <span>Mastercard</span>
+                    <span>Boleto</span>
+                </div>
+            </section>
+        </div>
+    </footer>
+
+    <script src="produtos.js"></script>
+    <script src="dados.js"></script>
+    <script src="avaliacoes-dados.js"></script>
+    <script src="avaliacoes.js"></script>
+    <script src="busca.js"></script>
+</body>
+</html>

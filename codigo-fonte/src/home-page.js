@@ -52,7 +52,7 @@ formsBusca.forEach(function (form) {
         filtrarProdutos(campo.value);
     });
 
-    // ao enviar, o formulário abre o catálogo de itens com a busca (?busca=...)
+    // ao enviar abre a página de itens com o que foi digitado
     form.addEventListener('submit', function () {
         campo.value = campo.value.trim();
     });
@@ -71,7 +71,7 @@ if (faixa && !reduzirMovimento) {
     });
 }
 
-// carrinho (mesma chave usada no Carrinho.html)
+// carrinho, usa a mesma chave do Carrinho.html
 const CHAVE_CARRINHO = 'ondeTemCarrinho';
 const contadorCarrinho = document.querySelector('.contador-carrinho');
 

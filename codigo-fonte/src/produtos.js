@@ -1,4 +1,4 @@
-// lista de produtos usada pela home, pela página de itens e pelas sugestões da busca
+// lista de produtos usada no site
 const produtos = [
     {
         id: 'nike-dunk-low',

@@ -71,10 +71,12 @@
 
     <main>
 
+        <a class="voltar" id="botao-voltar" href="Pag%20Itens.html">&lsaquo; Voltar</a>
+
         <p class="migalhas">
-            <a href="home-page.html">Início</a>
-            <span id="categoria-produto">/ Categoria</span>
-            <span id="nome-migalha">/ Produto</span>
+            <a href="home-page.html">Início</a> /
+            <a id="categoria-produto" href="Pag%20Itens.html">Categoria</a> /
+            <span id="nome-migalha">Produto</span>
         </p>
 
         <section class="grade-produto">
@@ -89,10 +91,37 @@
                     >
                 </div>
 
-                <div class="miniaturas">
-                    <div class="miniatura">Produto</div>
-                    <div class="miniatura">Detalhes</div>
-                    <div class="miniatura">Características</div>
+                <!-- abas do produto -->
+                <div class="miniaturas abas-produto">
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-produto">
+                        Produto
+                    </button>
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-detalhes">
+                        Detalhes
+                    </button>
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-caracteristicas">
+                        Características
+                    </button>
+                </div>
+
+                <div class="painel-aba" id="painel-produto" hidden>
+                    <h2 class="subtitulo">Sobre o produto</h2>
+                    <p class="texto-suave" id="texto-aba-produto"></p>
+                </div>
+
+                <div class="painel-aba" id="painel-detalhes" hidden>
+                    <h2 class="subtitulo">Detalhes</h2>
+                    <ul class="lista-beneficios" id="lista-detalhes"></ul>
+                </div>
+
+                <div class="painel-aba" id="painel-caracteristicas" hidden>
+                    <h2 class="subtitulo">Características</h2>
+                    <table class="tabela-caracteristicas">
+                        <tbody id="tabela-caracteristicas"></tbody>
+                    </table>
                 </div>
 
             </div>
@@ -105,11 +134,11 @@
                     Carregando produto...
                 </h1>
 
-                <p class="avaliacoes">
+                <a class="avaliacoes" href="#avaliacoes-clientes" title="Ver avaliações">
                     <span id="estrelas">★★★★★</span>
-                    <strong id="nota-avaliacao">4,8/5</strong>
-                    <span id="total-avaliacoes">· 126 avaliações</span>
-                </p>
+                    <strong id="nota-avaliacao">0.0</strong>
+                    <span id="total-avaliacoes">(0 avaliações)</span>
+                </a>
 
                 <p class="preco-antigo" id="preco-antigo">
                     R$ 0,00
@@ -174,21 +203,22 @@
         </section>
 
         <!-- Avaliações -->
-        <section class="painel painel-avaliacoes">
+        <section class="painel painel-avaliacoes" id="avaliacoes-clientes">
 
             <h2 class="subtitulo">Avaliações de clientes</h2>
 
-            <p class="texto-suave">
-                As avaliações apresentadas nesta versão são demonstrativas.
+            <p class="texto-suave" id="resumo-avaliacoes-produto">
+                Carregando avaliações...
             </p>
 
             <hr class="separador">
 
-            <p><strong>Mariana S.</strong> · ★★★★★</p>
+            <!-- últimas avaliações -->
+            <div id="ultimas-avaliacoes"></div>
 
-            <p class="texto-suave">
-                Produto interessante. Consulte avaliações verificadas da loja.
-            </p>
+            <a class="botao botao-secundario" id="link-todas-avaliacoes" href="avaliacoes.html">
+                Ver todas as avaliações
+            </a>
 
         </section>
 
@@ -236,6 +266,7 @@
 
     <script src="produtos.js"></script>
     <script src="dados.js"></script>
+    <script src="avaliacoes-dados.js"></script>
     <script src="produto.js"></script>
 
 </body>

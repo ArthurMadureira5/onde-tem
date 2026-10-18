@@ -51,28 +51,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const etiqueta = document.querySelector(".etiqueta");
   if (etiqueta) etiqueta.textContent = ["Está sendo preparado", "Em rota", "Entregue"][atual];
 
-  const acoes = document.querySelector(".modal-acoes");
-  if (acoes) {
-    const linkAvaliar = acoes.querySelector('a[href="avaliacao.html"]');
-    if (linkAvaliar) {
-      if (pedido.status !== "entregue") {
-        linkAvaliar.textContent = "Marcar como entregue";
-        linkAvaliar.href = "#";
-        linkAvaliar.addEventListener("click", event => {
-          event.preventDefault();
-          pedido.status = pedido.status === "preparado" ? "rota" : "entregue";
-          OT.salvarPedido(pedido);
-          if (pedido.status === "entregue") {
-            linkAvaliar.textContent = "Avaliar produto";
-            linkAvaliar.href = "avaliacao.html";
-            location.reload();
-          } else {
-            location.reload();
-          }
-        });
-      } else {
-        linkAvaliar.textContent = "Avaliar produto";
-      }
-    }
+  // botão recebi o produto marca o pedido como entregue
+  const acoes = document.querySelector(".acoes-acompanhamento, .modal-acoes");
+  const linkAvaliar = acoes?.querySelector('a[href="avaliacao.html"]');
+  if (linkAvaliar) {
+    if (pedido.status === "entregue") linkAvaliar.textContent = "Avaliar produto";
+    linkAvaliar.addEventListener("click", () => {
+      pedido.status = "entregue";
+      pedido.entregueEm = pedido.entregueEm || new Date().toISOString();
+      OT.salvarPedido(pedido);
+    });
   }
 });
