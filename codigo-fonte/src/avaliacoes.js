@@ -29,7 +29,21 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("link-voltar-produto").href = paginaProduto;
 
   if (parametros.get("nova") === "1") {
-    document.getElementById("aviso-publicada").hidden = false;
+    const aviso = document.getElementById("aviso-publicada");
+    aviso.hidden = false;
+
+    // se o pedido tem outro produto sem avaliação, mostra o link para avaliar
+    const pedido = window.OndeTem?.obterPedido();
+    const salvas = window.OndeTem?.ler(AV.CHAVE_AVALIACOES, []) || [];
+    const faltando = (pedido?.itens || []).find(i =>
+      !salvas.some(s => s.pedido === pedido.codigo && s.produtos.includes(i.id))
+    );
+    if (faltando) {
+      const link = document.createElement("a");
+      link.href = `avaliacao.html?produto=${encodeURIComponent(faltando.id)}`;
+      link.textContent = " Avaliar o próximo produto do pedido";
+      aviso.appendChild(link);
+    }
   }
 
   function estrelas(nota) {

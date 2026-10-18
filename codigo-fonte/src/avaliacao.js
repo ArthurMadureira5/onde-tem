@@ -8,9 +8,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }).filter(Boolean);
 
   const titulo = document.querySelector(".painel .subtitulo");
-  if (titulo && produtos.length) {
-    titulo.textContent = produtos.map(p => p.name).join(", ");
-  }
 
   const form = document.querySelector(".painel form");
   if (!form) return;
@@ -20,26 +17,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const entregue = pedido?.status === "entregue";
   if (!pedido || !produtos.length) {
     status.innerHTML = 'Você ainda não tem um pedido para avaliar. <a href="Pag%20Itens.html">Ver produtos</a>';
-    form.querySelectorAll("input, textarea, button").forEach(campo => campo.disabled = true);
+    form.querySelectorAll("input, textarea, button, select").forEach(campo => campo.disabled = true);
     return;
   }
   if (!entregue) {
     status.innerHTML = 'Seu pedido ainda não foi entregue. Você poderá avaliar assim que receber o produto. <a href="acompanhamento.html">Acompanhar pedido</a>';
-    form.querySelectorAll("input, textarea, button").forEach(campo => campo.disabled = true);
+    form.querySelectorAll("input, textarea, button, select").forEach(campo => campo.disabled = true);
     return;
   }
 
-  // se já avaliou este pedido, preenche o formulário para editar
+  // cada produto do pedido é avaliado separado
   const avaliacoes = OT.ler(OT.CHAVES.avaliacao, []);
-  const anterior = avaliacoes.find(a => a.pedido === pedido.codigo);
-  if (anterior) {
-    const nota = form.querySelector(`input[name="nota"][value="${anterior.nota}"]`);
-    if (nota) nota.checked = true;
-    form.querySelector("#nome-cliente").value = anterior.nome || "";
-    form.querySelector("#titulo-avaliacao").value = anterior.titulo || "";
-    form.querySelector("#comentario").value = anterior.comentario || "";
-    status.textContent = "Você já avaliou este pedido. Pode alterar sua avaliação abaixo.";
+  const seletor = document.getElementById("produto-avaliado");
+  produtos.forEach(p => seletor.add(new Option(p.name, p.id)));
+  document.getElementById("campo-produto").hidden = produtos.length < 2;
+
+  const escolhido = new URLSearchParams(location.search).get("produto");
+  if (produtos.some(p => p.id === escolhido)) seletor.value = escolhido;
+
+  function avaliacaoDoProduto(id) {
+    return avaliacoes.find(a => a.pedido === pedido.codigo && a.produtos.length === 1 && a.produtos[0] === id);
   }
+
+  // mostra o produto escolhido e, se já foi avaliado, preenche para editar
+  function carregarProduto() {
+    const produto = produtos.find(p => p.id === seletor.value);
+    const anterior = avaliacaoDoProduto(produto.id);
+    titulo.textContent = produto.name;
+
+    form.querySelectorAll('input[name="nota"]').forEach(n => n.checked = anterior?.nota === Number(n.value));
+    form.querySelector("#titulo-avaliacao").value = anterior?.titulo || "";
+    form.querySelector("#comentario").value = anterior?.comentario || "";
+    if (anterior) form.querySelector("#nome-cliente").value = anterior.nome || "";
+
+    status.textContent = anterior
+      ? "Você já avaliou este produto. Pode alterar sua avaliação abaixo."
+      : "Você informou que recebeu o produto. Conte como foi a sua experiência.";
+  }
+
+  seletor.addEventListener("change", carregarProduto);
+  carregarProduto();
 
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -49,10 +66,11 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    const idProduto = seletor.value;
     const avaliacao = {
-      id: `cliente-${pedido.codigo}`,
+      id: `cliente-${pedido.codigo}-${idProduto}`,
       pedido: pedido.codigo,
-      produtos: produtos.map(p => p.id),
+      produtos: [idProduto],
       nota: Number(nota),
       nome: form.querySelector("#nome-cliente").value.trim() || "Cliente Onde Tem",
       titulo: form.querySelector("#titulo-avaliacao").value.trim(),
@@ -62,10 +80,10 @@ document.addEventListener("DOMContentLoaded", () => {
       data: new Date().toISOString()
     };
 
-    const outras = avaliacoes.filter(a => a.pedido !== pedido.codigo);
+    // troca a avaliação antiga deste produto, se tiver
+    const outras = avaliacoes.filter(a => !(a.pedido === pedido.codigo && a.produtos.includes(idProduto)));
     OT.salvar(OT.CHAVES.avaliacao, [...outras, avaliacao]);
 
-    // mostra a avaliação publicada na lista do produto
-    location.href = `avaliacoes.html?id=${encodeURIComponent(produtos[0].id)}&nova=1`;
+    location.href = `avaliacoes.html?id=${encodeURIComponent(idProduto)}&nova=1`;
   });
 });

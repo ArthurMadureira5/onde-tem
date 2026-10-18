@@ -166,3 +166,5 @@ a.avaliacoes:hover #total-avaliacoes{text-decoration:underline}
 .avaliacao-resumida p{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 @media(max-width:600px){.painel-avaliacoes .botao{width:100%}.avaliacao-resumida{padding-bottom:12px;border-bottom:1px solid var(--borda)}}
 .estrelas-avaliacao{color:var(--verde);letter-spacing:1px}
+.campo[hidden]{display:none}
+.campo-estrelas{margin:12px 0;padding:0;border:0}.campo-estrelas legend{font-size:12px;font-weight:600}

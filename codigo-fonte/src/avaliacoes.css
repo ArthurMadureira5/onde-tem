@@ -330,3 +330,4 @@
         flex-wrap: wrap;
     }
 }
+.aviso-publicada a{margin-left:6px;color:var(--azul);text-decoration:underline}
