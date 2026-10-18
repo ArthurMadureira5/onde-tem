@@ -146,3 +146,17 @@ main{width:92%;padding:22px 0 32px}
 .modal-caixa{padding:20px}
 }.avaliacao-resumida{margin-bottom:14px}
 #link-todas-avaliacoes{margin-top:6px}
+.voltar{display:inline-block;margin-bottom:12px;color:var(--azul);font-size:13px;font-weight:600}
+.voltar:hover{text-decoration:underline}
+.aba-produto{width:100%;border:1px solid var(--borda);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.aba-produto:hover{border-color:var(--azul);color:var(--azul)}
+.aba-produto.ativa{border-color:var(--azul);background:var(--azul);color:#fff;font-weight:600}
+.painel-aba{margin-top:12px;padding:18px;border:1px solid var(--borda);border-radius:10px;background:#fff;animation:abrir-aba .25s ease}
+.painel-aba .subtitulo{margin-bottom:8px;font-size:15px}
+.tabela-caracteristicas{width:100%;border-collapse:collapse;font-size:13px}
+.tabela-caracteristicas th,.tabela-caracteristicas td{padding:8px 4px;border-bottom:1px solid var(--borda);text-align:left;vertical-align:top}
+.tabela-caracteristicas th{width:40%;color:var(--texto-suave);font-weight:500}
+.tabela-caracteristicas tr:last-child th,.tabela-caracteristicas tr:last-child td{border-bottom:0}
+@keyframes abrir-aba{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.painel-aba{animation:none}}
+@media(max-width:600px){.painel-aba{padding:14px}.tabela-caracteristicas th{width:45%}}

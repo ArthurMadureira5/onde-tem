@@ -1,6 +1,20 @@
 document.addEventListener("DOMContentLoaded", function () {
     const CHAVE_CARRINHO = "ondeTemCarrinho";
 
+    // Botão voltar
+    const botaoVoltar = document.getElementById("botao-voltar");
+    if (botaoVoltar) {
+        botaoVoltar.addEventListener("click", function (evento) {
+            const veioDoSite = document.referrer &&
+                new URL(document.referrer).origin === window.location.origin;
+
+            if (veioDoSite && window.history.length > 1) {
+                evento.preventDefault();
+                window.history.back();
+            }
+        });
+    }
+
     // Obtém o ID do produto pela URL
     const parametros = new URLSearchParams(window.location.search);
     const idProduto = parametros.get("id");
@@ -24,6 +38,17 @@ document.addEventListener("DOMContentLoaded", function () {
         produto = produtos.find(function (item) {
             return String(item.id) === String(idProduto);
         });
+    }
+
+    // Completa com dados do catálogo (loja, frete) quando o produto veio do dados.js
+    if (produto && typeof produtos !== "undefined" && Array.isArray(produtos)) {
+        const doCatalogo = produtos.find(function (item) {
+            return String(item.id) === String(produto.id);
+        });
+
+        if (doCatalogo) {
+            produto = { ...doCatalogo, ...produto };
+        }
     }
 
     // Elementos da página
@@ -80,6 +105,8 @@ document.addEventListener("DOMContentLoaded", function () {
     // Preenche as informações do produto
     if (categoriaElemento) {
         categoriaElemento.textContent = categoria;
+        categoriaElemento.href =
+            `Pag%20Itens.html?categoria=${encodeURIComponent(categoria)}`;
     }
 
     if (migalhaElemento) {
@@ -156,6 +183,87 @@ document.addEventListener("DOMContentLoaded", function () {
             informacoesElemento.appendChild(item);
         });
     }
+
+    // Abas Produto / Detalhes / Características
+    const loja = produto.store || produto.loja || "Não informada";
+    const precoAntigo = Number(produto.oldPrice ?? produto.precoAntigo ?? 0);
+    const freteGratis = Boolean(produto.freeShipping || produto.freteGratis);
+
+    const textoAbaProduto = document.getElementById("texto-aba-produto");
+    if (textoAbaProduto) {
+        textoAbaProduto.textContent = descricao ||
+            `${nome}, da categoria ${categoria}, vendido por ${loja}. ` +
+            "Confira as condições e a disponibilidade na loja.";
+    }
+
+    const listaDetalhes = document.getElementById("lista-detalhes");
+    if (listaDetalhes) {
+        const detalhes = Array.isArray(produto.details) && produto.details.length
+            ? produto.details
+            : [
+                `Produto da categoria ${categoria}.`,
+                `Vendido e entregue por ${loja}.`,
+                freteGratis ? "Frete grátis para todo o Brasil." : "Frete calculado de acordo com o endereço.",
+                `Nota ${nota.toFixed(1)} com base em ${totalAvaliacoes} avaliações.`
+            ];
+
+        detalhes.forEach(function (texto) {
+            const item = document.createElement("li");
+            item.textContent = texto;
+            listaDetalhes.appendChild(item);
+        });
+    }
+
+    const tabelaCaracteristicas = document.getElementById("tabela-caracteristicas");
+    if (tabelaCaracteristicas) {
+        const caracteristicas = [
+            ["Categoria", categoria],
+            ["Loja", loja],
+            ["Preço", formatarPreco(preco)],
+            ["Frete", freteGratis ? "Grátis" : "Consulte as condições"],
+            ["Avaliação", `${nota.toFixed(1)} de 5 (${totalAvaliacoes} avaliações)`]
+        ];
+
+        if (precoAntigo > preco) {
+            const desconto = Math.round((1 - preco / precoAntigo) * 100);
+            caracteristicas.splice(3, 0,
+                ["Preço anterior", formatarPreco(precoAntigo)],
+                ["Desconto", `${desconto}%`]
+            );
+        }
+
+        caracteristicas.forEach(function ([rotulo, valor]) {
+            const linha = document.createElement("tr");
+            const titulo = document.createElement("th");
+            const dado = document.createElement("td");
+            titulo.textContent = rotulo;
+            dado.textContent = valor;
+            linha.append(titulo, dado);
+            tabelaCaracteristicas.appendChild(linha);
+        });
+    }
+
+    // clicar abre o painel da aba; clicar de novo fecha
+    const abas = document.querySelectorAll(".aba-produto");
+    abas.forEach(function (aba) {
+        aba.addEventListener("click", function () {
+            const abrir = aba.getAttribute("aria-expanded") !== "true";
+
+            abas.forEach(function (outra) {
+                outra.setAttribute("aria-expanded", "false");
+                outra.classList.remove("ativa");
+                document.getElementById(outra.getAttribute("aria-controls")).hidden = true;
+            });
+
+            if (abrir) {
+                const painel = document.getElementById(aba.getAttribute("aria-controls"));
+                aba.setAttribute("aria-expanded", "true");
+                aba.classList.add("ativa");
+                painel.hidden = false;
+                painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        });
+    });
 
     // Recupera os itens salvos no carrinho
     function obterCarrinho() {

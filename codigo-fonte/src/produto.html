@@ -71,10 +71,12 @@
 
     <main>
 
+        <a class="voltar" id="botao-voltar" href="Pag%20Itens.html">&lsaquo; Voltar</a>
+
         <p class="migalhas">
-            <a href="home-page.html">Início</a>
-            <span id="categoria-produto">/ Categoria</span>
-            <span id="nome-migalha">/ Produto</span>
+            <a href="home-page.html">Início</a> /
+            <a id="categoria-produto" href="Pag%20Itens.html">Categoria</a> /
+            <span id="nome-migalha">Produto</span>
         </p>
 
         <section class="grade-produto">
@@ -89,10 +91,37 @@
                     >
                 </div>
 
-                <div class="miniaturas">
-                    <div class="miniatura">Produto</div>
-                    <div class="miniatura">Detalhes</div>
-                    <div class="miniatura">Características</div>
+                <!-- abas: clicar abre o painel embaixo, clicar de novo fecha -->
+                <div class="miniaturas abas-produto">
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-produto">
+                        Produto
+                    </button>
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-detalhes">
+                        Detalhes
+                    </button>
+                    <button type="button" class="miniatura aba-produto"
+                        aria-expanded="false" aria-controls="painel-caracteristicas">
+                        Características
+                    </button>
+                </div>
+
+                <div class="painel-aba" id="painel-produto" hidden>
+                    <h2 class="subtitulo">Sobre o produto</h2>
+                    <p class="texto-suave" id="texto-aba-produto"></p>
+                </div>
+
+                <div class="painel-aba" id="painel-detalhes" hidden>
+                    <h2 class="subtitulo">Detalhes</h2>
+                    <ul class="lista-beneficios" id="lista-detalhes"></ul>
+                </div>
+
+                <div class="painel-aba" id="painel-caracteristicas" hidden>
+                    <h2 class="subtitulo">Características</h2>
+                    <table class="tabela-caracteristicas">
+                        <tbody id="tabela-caracteristicas"></tbody>
+                    </table>
                 </div>
 
             </div>
