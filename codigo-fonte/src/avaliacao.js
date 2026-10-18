@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", () => {
       nome: form.querySelector("#nome-cliente").value.trim() || "Cliente Onde Tem",
       titulo: form.querySelector("#titulo-avaliacao").value.trim(),
       comentario: form.querySelector("#comentario")?.value.trim() || "",
-      // o pedido foi entregue, então a compra é verificada
+      // pedido entregue conta como compra verificada
       verificada: entregue,
       data: new Date().toISOString()
     };

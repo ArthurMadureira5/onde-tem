@@ -1,4 +1,4 @@
-/* Avaliações dos produtos: exemplos fixos + avaliações feitas pelos clientes (localStorage). */
+/* avaliações dos produtos e funções para ler e salvar */
 (() => {
   const CHAVE_AVALIACOES = "ondeTemAvaliacoes";
   const CHAVE_VOTOS = "ondeTemVotosAvaliacoes";
@@ -91,11 +91,11 @@
     try {
       localStorage.setItem(chave, JSON.stringify(valor));
     } catch {
-      // navegador sem permissão para salvar: segue sem guardar
+      // se não conseguir salvar, só ignora
     }
   }
 
-  // avaliações que os clientes fizeram pela tela avaliacao.html
+  // avaliações feitas pelos clientes na tela de avaliar
   function avaliacoesDosClientes(idProduto) {
     const salvas = ler(CHAVE_AVALIACOES, []);
     if (!Array.isArray(salvas)) return [];
@@ -115,7 +115,7 @@
       }));
   }
 
-  // junta exemplos + clientes e soma os votos de "útil" dados neste navegador
+  // junta as avaliações de exemplo com as dos clientes
   function listar(idProduto) {
     const votos = ler(CHAVE_VOTOS, {});
     return [...(exemplos[idProduto] || []), ...avaliacoesDosClientes(idProduto)].map(a => ({
@@ -125,7 +125,7 @@
     }));
   }
 
-  // média e quantidade de cada nota (5 a 1)
+  // calcula a média e quantas avaliações tem cada nota
   function resumo(lista) {
     const contagem = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
     let soma = 0;
@@ -140,7 +140,7 @@
     };
   }
 
-  // marca "sim" ou "não" para uma avaliação; clicar de novo desfaz
+  // marca sim ou não, se clicar de novo desmarca
   function votar(idAvaliacao, voto) {
     const votos = ler(CHAVE_VOTOS, {});
     if (votos[idAvaliacao] === voto) delete votos[idAvaliacao];

@@ -1,10 +1,10 @@
-/* Página de avaliações de um produto (avaliacoes.html?id=...). */
+/* página de avaliações do produto */
 document.addEventListener("DOMContentLoaded", () => {
   const AV = window.OndeTemAvaliacoes;
   const parametros = new URLSearchParams(location.search);
   const idProduto = parametros.get("id") || "";
 
-  // procura o produto em dados.js e, se não achar, no catálogo produtos.js
+  // procura o produto no dados.js e depois no produtos.js
   let produto = window.OndeTem ? window.OndeTem.produtoPorId(idProduto) : null;
   if (!produto && typeof produtos !== "undefined") {
     produto = produtos.find(p => p.id === idProduto) || null;
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  // links de voltar levam para a página do produto
+  // os links de voltar vão para a página do produto
   const paginaProduto = `produto.html?id=${encodeURIComponent(produto.id)}`;
   document.getElementById("link-voltar").href = paginaProduto;
   document.getElementById("link-voltar-produto").href = paginaProduto;
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
   }
 
-  // iniciais e cor do avatar a partir do nome
+  // pega as iniciais do nome e escolhe uma cor
   function avatar(nome) {
     const cores = ["#176b8a", "#9db523", "#e07a2f", "#7b2ff7", "#2e7d32", "#c2185b"];
     const partes = nome.trim().split(" ");
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <span class="estrelas">${estrelas(a.nota)}</span>
       </div>
       <time class="card-data" datetime="${a.data}">${dataPorExtenso(a.data)}</time>`;
-    // nome e textos com textContent para não interpretar HTML digitado pelo cliente
+    // textContent para o nome digitado não virar html
     cabecalho.querySelector("strong").textContent = a.nome;
 
     card.appendChild(cabecalho);

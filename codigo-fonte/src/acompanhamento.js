@@ -51,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const etiqueta = document.querySelector(".etiqueta");
   if (etiqueta) etiqueta.textContent = ["Está sendo preparado", "Em rota", "Entregue"][atual];
 
-  // "Recebi o produto": marca o pedido como entregue e abre a avaliação
+  // botão recebi o produto marca o pedido como entregue
   const acoes = document.querySelector(".acoes-acompanhamento, .modal-acoes");
   const linkAvaliar = acoes?.querySelector('a[href="avaliacao.html"]');
   if (linkAvaliar) {

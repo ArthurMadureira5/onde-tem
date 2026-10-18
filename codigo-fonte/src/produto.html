@@ -91,7 +91,7 @@
                     >
                 </div>
 
-                <!-- abas: clicar abre o painel embaixo, clicar de novo fecha -->
+                <!-- abas do produto -->
                 <div class="miniaturas abas-produto">
                     <button type="button" class="miniatura aba-produto"
                         aria-expanded="false" aria-controls="painel-produto">
@@ -134,11 +134,11 @@
                     Carregando produto...
                 </h1>
 
-                <p class="avaliacoes">
+                <a class="avaliacoes" href="#avaliacoes-clientes" title="Ver avaliações">
                     <span id="estrelas">★★★★★</span>
-                    <strong id="nota-avaliacao">4,8/5</strong>
-                    <span id="total-avaliacoes">· 126 avaliações</span>
-                </p>
+                    <strong id="nota-avaliacao">0.0</strong>
+                    <span id="total-avaliacoes">(0 avaliações)</span>
+                </a>
 
                 <p class="preco-antigo" id="preco-antigo">
                     R$ 0,00
@@ -203,7 +203,7 @@
         </section>
 
         <!-- Avaliações -->
-        <section class="painel painel-avaliacoes">
+        <section class="painel painel-avaliacoes" id="avaliacoes-clientes">
 
             <h2 class="subtitulo">Avaliações de clientes</h2>
 
@@ -213,7 +213,7 @@
 
             <hr class="separador">
 
-            <!-- últimas avaliações (preenchidas pelo produto.js) -->
+            <!-- últimas avaliações -->
             <div id="ultimas-avaliacoes"></div>
 
             <a class="botao botao-secundario" id="link-todas-avaliacoes" href="avaliacoes.html">

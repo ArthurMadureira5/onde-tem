@@ -160,3 +160,9 @@ main{width:92%;padding:22px 0 32px}
 @keyframes abrir-aba{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.painel-aba{animation:none}}
 @media(max-width:600px){.painel-aba{padding:14px}.tabela-caracteristicas th{width:45%}}
+a.avaliacoes{width:fit-content;border-radius:6px;cursor:pointer}
+a.avaliacoes:hover #total-avaliacoes{text-decoration:underline}
+.painel-avaliacoes{scroll-margin-top:20px}
+.avaliacao-resumida p{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+@media(max-width:600px){.painel-avaliacoes .botao{width:100%}.avaliacao-resumida{padding-bottom:12px;border-bottom:1px solid var(--borda)}}
+.estrelas-avaliacao{color:var(--verde);letter-spacing:1px}

@@ -1,4 +1,4 @@
-// sugestões da busca, usadas em todas as páginas (precisa do produtos.js)
+// sugestões da busca usadas em todas as páginas
 (function () {
     const PAGINA_ITENS = 'Pag%20Itens.html';
     const LIMITE_SUGESTOES = 5;
@@ -118,7 +118,7 @@
         campo.addEventListener('input', mostrarSugestoes);
         campo.addEventListener('focus', mostrarSugestoes);
 
-        // setas para navegar, enter para abrir, esc para fechar
+        // setas escolhem, enter abre e esc fecha
         campo.addEventListener('keydown', function (evento) {
             const itens = lista.querySelectorAll('a');
             if (lista.hidden || itens.length === 0) return;

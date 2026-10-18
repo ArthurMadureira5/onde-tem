@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Completa com dados do catálogo (loja, frete) quando o produto veio do dados.js
+    // Pega loja e frete do produtos.js quando faltar
     if (produto && typeof produtos !== "undefined" && Array.isArray(produtos)) {
         const doCatalogo = produtos.find(function (item) {
             return String(item.id) === String(produto.id);
@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Abas Produto / Detalhes / Características
+    // Abas do produto
     const loja = produto.store || produto.loja || "Não informada";
     const precoAntigo = Number(produto.oldPrice ?? produto.precoAntigo ?? 0);
     const freteGratis = Boolean(produto.freeShipping || produto.freteGratis);
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // clicar abre o painel da aba; clicar de novo fecha
+    // abre o painel da aba clicada e fecha os outros
     const abas = document.querySelectorAll(".aba-produto");
     abas.forEach(function (aba) {
         aba.addEventListener("click", function () {
@@ -363,7 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
             campoQuantidade.value = quantidade;
         });
     }
-    // Avaliações do produto (avaliacoes-dados.js)
+    // Avaliações do produto
     const ultimasAvaliacoes = document.getElementById("ultimas-avaliacoes");
     const resumoAvaliacoes = document.getElementById("resumo-avaliacoes-produto");
     const linkTodasAvaliacoes = document.getElementById("link-todas-avaliacoes");
@@ -374,6 +374,15 @@ document.addEventListener("DOMContentLoaded", function () {
 
         linkTodasAvaliacoes.href =
             `avaliacoes.html?id=${encodeURIComponent(produto.id)}`;
+
+        // a nota do topo usa as mesmas avaliações da seção de baixo
+        if (resumo.total > 0) {
+            const cheias = Math.round(resumo.media);
+            estrelasElemento.textContent = "★".repeat(cheias) + "☆".repeat(5 - cheias);
+            notaElemento.textContent = resumo.media.toFixed(1);
+            avaliacoesElemento.textContent =
+                `(${resumo.total} ${resumo.total === 1 ? "avaliação" : "avaliações"})`;
+        }
 
         if (resumo.total === 0) {
             resumoAvaliacoes.textContent =
@@ -397,13 +406,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 const autor = document.createElement("p");
                 const nome = document.createElement("strong");
                 nome.textContent = avaliacao.nome;
-                autor.append(nome, ` · ${"★".repeat(avaliacao.nota)}`);
+                const estrelasAutor = document.createElement("span");
+                estrelasAutor.className = "estrelas-avaliacao";
+                estrelasAutor.textContent =
+                    "★".repeat(avaliacao.nota) + "☆".repeat(5 - avaliacao.nota);
+                autor.append(nome, estrelasAutor);
 
                 if (avaliacao.verificada) {
                     const selo = document.createElement("span");
                     selo.className = "etiqueta";
                     selo.textContent = "Compra verificada";
-                    autor.append(" ", selo);
+                    autor.append(selo);
                 }
 
                 const texto = document.createElement("p");
