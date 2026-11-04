@@ -7,11 +7,13 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
     <header class="cabecalho">
         <div class="cabecalho-conteudo">
             <a href="home-page.html" class="logo">
@@ -19,9 +21,12 @@
             </a>
 
             <form class="busca-topo" role="search" action="Pag%20Itens.html">
-                <input type="search" name="busca"
+                <input
+                    type="search"
+                    name="busca"
                     placeholder="Buscar produtos, marcas e categorias..."
-                    aria-label="Buscar produtos">
+                    aria-label="Buscar produtos"
+                >
                 <button type="submit" aria-label="Buscar">
                     <img src="img/lupa.svg" alt="">
                 </button>
@@ -31,10 +36,12 @@
                 <button type="button" class="botao-tema" aria-label="Alternar tema">
                     <img src="img/lua.svg" alt="">
                 </button>
+
                 <a href="#">
                     <img src="img/usuario.svg" alt="">
                     Entrar
                 </a>
+
                 <a href="Carrinho.html">
                     <img src="img/carrinho.svg" alt="">
                     Carrinho
@@ -64,42 +71,53 @@
         <h1 class="titulo-pagina">Finalizar compra</h1>
 
         <div class="layout-checkout">
-
             <section class="painel">
                 <h2 class="subtitulo">Endereço de entrega</h2>
 
                 <form action="#pagamento-selecionado" method="get">
                     <div class="campo">
                         <label for="nome">Nome completo</label>
-                        <input id="nome" name="nome"
+                        <input
+                            id="nome"
+                            name="nome"
                             autocomplete="name"
                             required
-                            placeholder="Digite seu nome">
+                            placeholder="Digite seu nome"
+                        >
                     </div>
 
                     <div class="campo">
                         <label for="cep">CEP</label>
-                        <input id="cep" name="cep"
+                        <input
+                            id="cep"
+                            name="cep"
                             inputmode="numeric"
                             autocomplete="postal-code"
                             required
-                            placeholder="00000-000">
+                            placeholder="00000-000"
+                        >
                     </div>
 
                     <div class="campo">
                         <label for="endereco">Endereço</label>
-                        <input id="endereco" name="endereco"
+                        <input
+                            id="endereco"
+                            name="endereco"
                             autocomplete="street-address"
                             required
-                            placeholder="Rua, número e complemento">
+                            placeholder="Rua, número e complemento"
+                        >
                     </div>
 
                     <div class="campo">
                         <label for="cidade">Cidade</label>
-                        <input id="cidade" name="cidade"
+                        <input
+                            id="cidade"
+                            name="cidade"
                             autocomplete="address-level2"
                             required
-                            placeholder="Cidade / UF">
+                            placeholder="Cidade / UF"
+                        >
                     </div>
 
                     <hr class="separador">
@@ -112,7 +130,13 @@
 
                     <div class="metodos">
                         <div class="metodo">
-                            <input type="radio" name="metodo" id="pix" value="pix" required>
+                            <input
+                                type="radio"
+                                name="metodo"
+                                id="pix"
+                                value="pix"
+                                required
+                            >
                             <label for="pix">
                                 PIX
                                 <span>Aprovação após confirmação</span>
@@ -120,7 +144,12 @@
                         </div>
 
                         <div class="metodo">
-                            <input type="radio" name="metodo" id="cartao" value="cartao">
+                            <input
+                                type="radio"
+                                name="metodo"
+                                id="cartao"
+                                value="cartao"
+                            >
                             <label for="cartao">
                                 Cartão
                                 <span>Crédito ou débito</span>
@@ -128,7 +157,12 @@
                         </div>
 
                         <div class="metodo">
-                            <input type="radio" name="metodo" id="boleto" value="boleto">
+                            <input
+                                type="radio"
+                                name="metodo"
+                                id="boleto"
+                                value="boleto"
+                            >
                             <label for="boleto">
                                 Boleto
                                 <span>Compensação bancária</span>
@@ -140,9 +174,11 @@
                         <a class="botao botao-secundario" href="#detalhes-pix">
                             Instruções PIX
                         </a>
+
                         <a class="botao botao-secundario" href="#detalhes-cartao">
                             Instruções cartão
                         </a>
+
                         <a class="botao botao-secundario" href="#detalhes-boleto">
                             Instruções boleto
                         </a>
@@ -152,8 +188,11 @@
                         <label for="cupom">Cupom de desconto</label>
 
                         <div class="cupom">
-                            <input id="cupom" name="cupom"
-                                placeholder="Digite seu cupom">
+                            <input
+                                id="cupom"
+                                name="cupom"
+                                placeholder="Digite seu cupom"
+                            >
 
                             <button class="botao" type="button">
                                 Aplicar cupom
@@ -182,13 +221,13 @@
                     <strong id="pagamento-total">R$ 0,00</strong>
                 </div>
             </section>
-
         </div>
     </main>
 
     <section id="detalhes-pix" class="modal">
         <div class="modal-caixa">
             <h2>Pagamento via PIX</h2>
+
             <p>
                 Em uma loja integrada, aqui seria exibido o QR Code
                 ou o código PIX gerado pelo sistema de pagamento.
@@ -204,6 +243,7 @@
     <section id="detalhes-cartao" class="modal">
         <div class="modal-caixa">
             <h2>Pagamento com cartão</h2>
+
             <p>
                 Em uma integração real, os dados do cartão seriam informados
                 em ambiente seguro de um provedor de pagamentos.
@@ -219,6 +259,7 @@
     <section id="detalhes-boleto" class="modal">
         <div class="modal-caixa">
             <h2>Pagamento via boleto</h2>
+
             <p>
                 Em uma integração real, o boleto e sua linha digitável
                 seriam gerados pelo sistema de pagamento.
@@ -254,6 +295,7 @@
 
             <section>
                 <h2>Formas de pagamento</h2>
+
                 <div class="pagamentos">
                     <span>PIX</span>
                     <span>Visa</span>

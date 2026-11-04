@@ -11,26 +11,32 @@
     <link rel="stylesheet" href="busca.css">
 </head>
 <body>
-
-    <!-- cabeçalho -->
     <header class="cabecalho">
-        <a href="home-page.html" class="logo"><img src="img/logo-colorida.svg" alt="Onde Tem"></a>
+        <a href="home-page.html" class="logo">
+            <img src="img/logo-colorida.svg" alt="Onde Tem">
+        </a>
 
-        <!-- barra de busca do topo -->
         <form class="busca-topo" role="search" action="Pag%20Itens.html">
             <input type="search" name="busca" placeholder="Buscar produtos, marcas e categorias...">
-            <button type="submit"><img src="img/lupa.svg" alt="buscar"></button>
+            <button type="submit">
+                <img src="img/lupa.svg" alt="buscar">
+            </button>
         </form>
 
-        <!-- botões do topo -->
         <div class="menu-usuario">
-            <button class="botao-tema"><img src="img/lua.svg" alt="tema"></button>
-            <a href="login.html"><img src="img/usuario.svg" alt="usuario"> Entrar</a>
-            <a href="Carrinho.html"><img src="img/carrinho.svg" alt="carrinho"> Carrinho <span class="contador-carrinho" hidden>0</span></a>
+            <button class="botao-tema">
+                <img src="img/lua.svg" alt="tema">
+            </button>
+            <a href="login.html">
+                <img src="img/usuario.svg" alt="usuario"> Entrar
+            </a>
+            <a href="Carrinho.html">
+                <img src="img/carrinho.svg" alt="carrinho"> Carrinho
+                <span class="contador-carrinho" hidden>0</span>
+            </a>
         </div>
     </header>
 
-    <!-- menu de categorias -->
     <nav class="categorias">
         <a href="Pag%20Itens.html">Todos</a>
         <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
@@ -42,13 +48,10 @@
     </nav>
 
     <main class="principal">
-
-        <!-- lado esquerdo azul -->
         <section class="destaque">
             <p class="boas-vindas">BEM-VINDO AO ONDE TEM</p>
             <h1>Descubra o <span>melhor</span> de tudo.</h1>
 
-            <!-- busca do destaque -->
             <form class="busca-destaque" role="search" action="Pag%20Itens.html">
                 <input type="search" name="busca" placeholder="O que você procura?">
                 <button type="submit">Buscar</button>
@@ -57,72 +60,104 @@
             <p class="texto-destaque">Milhares de produtos com avaliações reais e entrega garantida em todo o Brasil.</p>
         </section>
 
-        <!-- lado direito -->
         <section class="conteudo">
-
-            <!-- lojas parceiras -->
             <div class="lojas">
                 <div class="lojas-faixa">
                     <a class="loja" href="https://www.magazineluiza.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/magazine_luiza.png" alt="Magazine Luiza"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/magazine_luiza.png" alt="Magazine Luiza">
+                        </div>
                         <p class="loja-nome">Magazine Luiza</p>
                         <p class="loja-desconto">6%</p>
                         <p class="loja-antes">era 1%</p>
                     </a>
+
                     <a class="loja" href="https://www.brastemp.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/brastemp.png" alt="Brastemp"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/brastemp.png" alt="Brastemp">
+                        </div>
                         <p class="loja-nome">Brastemp</p>
                         <p class="loja-desconto">8%</p>
                         <p class="loja-antes">era 0.5%</p>
                     </a>
+
                     <a class="loja" href="https://www.consul.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/consul.png" alt="Consul"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/consul.png" alt="Consul">
+                        </div>
                         <p class="loja-nome">Consul</p>
                         <p class="loja-desconto">8%</p>
                         <p class="loja-antes">era 0.5%</p>
                     </a>
+
                     <a class="loja" href="https://www.fastshop.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/fast_shop.png" alt="Fast Shop"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/fast_shop.png" alt="Fast Shop">
+                        </div>
                         <p class="loja-nome">Fast Shop</p>
                         <p class="loja-desconto">até 6%</p>
                     </a>
+
                     <a class="loja" href="https://www.webcontinental.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone loja-icone-borda"><img src="img/lojas/webcontinental.png" alt="Webcontinental"></div>
+                        <div class="loja-icone loja-icone-borda">
+                            <img src="img/lojas/webcontinental.png" alt="Webcontinental">
+                        </div>
                         <p class="loja-nome">Webcontinental</p>
                         <p class="loja-desconto">0.5%</p>
                     </a>
+
                     <a class="loja" href="https://www.amazon.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/amazon.png" alt="Amazon"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/amazon.png" alt="Amazon">
+                        </div>
                         <p class="loja-nome">Amazon</p>
                         <p class="loja-desconto">Até 50%</p>
                     </a>
+
                     <a class="loja" href="https://www.kabum.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/kabum.png" alt="KaBuM!"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/kabum.png" alt="KaBuM!">
+                        </div>
                         <p class="loja-nome">KaBuM!</p>
                         <p class="loja-desconto">0.5%</p>
                     </a>
+
                     <a class="loja" href="https://www.lg.com/br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/lg.png" alt="Loja Online LG"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/lg.png" alt="Loja Online LG">
+                        </div>
                         <p class="loja-nome">Loja Online LG</p>
                         <p class="loja-desconto">0.5%</p>
                     </a>
+
                     <a class="loja" href="https://loja.electrolux.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/electrolux.png" alt="Electrolux"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/electrolux.png" alt="Electrolux">
+                        </div>
                         <p class="loja-nome">Electrolux</p>
                         <p class="loja-desconto">Até 50%</p>
                     </a>
+
                     <a class="loja" href="https://www.dell.com/pt-br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/dell.png" alt="Dell"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/dell.png" alt="Dell">
+                        </div>
                         <p class="loja-nome">Dell</p>
                         <p class="loja-desconto">20%</p>
                     </a>
+
                     <a class="loja" href="https://www.netshoes.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/netshoes.png" alt="Netshoes"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/netshoes.png" alt="Netshoes">
+                        </div>
                         <p class="loja-nome">Netshoes</p>
                         <p class="loja-desconto">Até 60%</p>
                     </a>
+
                     <a class="loja" href="https://www.avon.com.br" target="_blank" rel="noopener">
-                        <div class="loja-icone"><img src="img/lojas/avon.png" alt="Avon"></div>
+                        <div class="loja-icone">
+                            <img src="img/lojas/avon.png" alt="Avon">
+                        </div>
                         <p class="loja-nome">Avon</p>
                         <p class="loja-desconto">14%</p>
                         <p class="loja-antes">era 1%</p>
@@ -130,10 +165,7 @@
                 </div>
             </div>
 
-            <!-- cards de produtos -->
             <div class="vitrine">
-
-                <!-- card de celulares -->
                 <div class="grupo">
                     <h2>Celulares</h2>
                     <div class="card">
@@ -141,30 +173,36 @@
                             <a class="foto" href="produto.html?id=iphone-11-pro">
                                 <img src="img/produtos/iphone-11-pro.png" alt="iPhone 11 Pro">
                                 <span class="foto-nome">iPhone 11 Pro</span>
-                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes
+                                </span>
                             </a>
+
                             <div class="preco">
                                 <p class="preco-antigo">R$ 1.299,00</p>
                                 <p class="preco-atual">R$ 899,90</p>
                                 <button type="button" class="botao-carrinho" data-id="iphone-11-pro" data-preco="899.90" data-imagem="img/produtos/iphone-11-pro.png" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
                         </div>
+
                         <div class="produto" data-nome="Galaxy S23">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 620,00</p>
                                 <p class="preco-atual">R$ 459,00</p>
                                 <button type="button" class="botao-carrinho" data-id="galaxy-s23" data-preco="459.00" data-imagem="img/produtos/galaxy-s23.png" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
+
                             <a class="foto" href="produto.html?id=galaxy-s23">
                                 <img src="img/produtos/galaxy-s23.png" alt="Galaxy S23">
                                 <span class="foto-nome">Galaxy S23</span>
-                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- card de tvs -->
                 <div class="grupo">
                     <h2>TVs</h2>
                     <div class="card">
@@ -172,30 +210,36 @@
                             <a class="foto" href="produto.html?id=tv-samsung">
                                 <img src="img/produtos/tv-samsung.jpg" alt="TV Samsung">
                                 <span class="foto-nome">TV Samsung</span>
-                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes
+                                </span>
                             </a>
+
                             <div class="preco">
                                 <p class="preco-antigo">R$ 3.200,00</p>
                                 <p class="preco-atual">R$ 1.000,90</p>
                                 <button type="button" class="botao-carrinho" data-id="tv-samsung" data-preco="1000.90" data-imagem="img/produtos/tv-samsung.jpg" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
                         </div>
+
                         <div class="produto" data-nome="TV LG 43&quot;">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 2.000,00</p>
                                 <p class="preco-atual">R$ 860,99</p>
                                 <button type="button" class="botao-carrinho" data-id="tv-lg-43" data-preco="860.99" data-imagem="img/produtos/tv-lg.png" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
+
                             <a class="foto" href="produto.html?id=tv-lg-43">
                                 <img src="img/produtos/tv-lg.png" alt="TV LG 43&quot;">
                                 <span class="foto-nome">TV LG 43"</span>
-                                <span class="foto-loja"><img src="img/lojas/kabum.png" alt="KaBuM!"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/kabum.png" alt="KaBuM!"> Ver detalhes
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- card de consoles -->
                 <div class="grupo">
                     <h2>Consoles</h2>
                     <div class="card">
@@ -203,42 +247,45 @@
                             <a class="foto" href="produto.html?id=playstation-5">
                                 <img src="img/produtos/playstation-5.png" alt="PlayStation 5">
                                 <span class="foto-nome">PlayStation 5</span>
-                                <span class="foto-loja"><img src="img/lojas/kabum.png" alt="KaBuM!"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/kabum.png" alt="KaBuM!"> Ver detalhes
+                                </span>
                             </a>
+
                             <div class="preco">
                                 <p class="preco-antigo">R$ 4.200,00</p>
                                 <p class="preco-atual">R$ 3.400,99</p>
                                 <button type="button" class="botao-carrinho" data-id="playstation-5" data-preco="3400.99" data-imagem="img/produtos/playstation-5.png" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
                         </div>
+
                         <div class="produto" data-nome="Xbox Series X">
                             <div class="preco">
                                 <p class="preco-antigo">R$ 4.000,00</p>
                                 <p class="preco-atual">R$ 3.600,99</p>
                                 <button type="button" class="botao-carrinho" data-id="xbox-series-x" data-preco="3600.99" data-imagem="img/produtos/xbox-series-x.jpg" aria-label="Adicionar ao carrinho">+ Carrinho</button>
                             </div>
+
                             <a class="foto" href="produto.html?id=xbox-series-x">
                                 <img src="img/produtos/xbox-series-x.jpg" alt="Xbox Series X">
                                 <span class="foto-nome">Xbox Series X</span>
-                                <span class="foto-loja"><img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes</span>
+                                <span class="foto-loja">
+                                    <img src="img/lojas/amazon.png" alt="Amazon"> Ver detalhes
+                                </span>
                             </a>
                         </div>
                     </div>
                 </div>
-
             </div>
 
-            <!-- aviso quando a busca não encontra nada -->
             <p class="sem-resultado" hidden>Nenhum produto encontrado para "<span></span>".</p>
         </section>
     </main>
 
-    <!-- rodapé -->
     <footer class="rodape"></footer>
 
     <script src="produtos.js"></script>
     <script src="home-page.js"></script>
     <script src="busca.js"></script>
-
 </body>
 </html>

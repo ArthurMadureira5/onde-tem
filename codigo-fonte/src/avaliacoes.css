@@ -1,4 +1,3 @@
-/* página de avaliações */
 .pagina-avaliacoes {
     width: min(720px, 90%);
 }
@@ -21,7 +20,6 @@
     font-weight: 600;
 }
 
-/* resumo do produto e das notas */
 .resumo-avaliacoes {
     display: flex;
     justify-content: space-between;
@@ -90,7 +88,6 @@
     letter-spacing: 2px;
 }
 
-/* barras com a quantidade de cada nota */
 .barras-notas {
     min-width: 200px;
     display: flex;
@@ -132,7 +129,6 @@
     text-align: right;
 }
 
-/* filtros */
 .filtros-avaliacoes {
     display: flex;
     justify-content: space-between;
@@ -192,7 +188,6 @@
     font-size: 13px;
 }
 
-/* cards de avaliação */
 .lista-avaliacoes {
     display: flex;
     flex-direction: column;
@@ -316,7 +311,6 @@
     text-align: center;
 }
 
-/* celular */
 @media (max-width: 640px) {
     .resumo-avaliacoes {
         flex-direction: column;
@@ -330,4 +324,9 @@
         flex-wrap: wrap;
     }
 }
-.aviso-publicada a{margin-left:6px;color:var(--azul);text-decoration:underline}
+
+.aviso-publicada a {
+    margin-left: 6px;
+    color: var(--azul);
+    text-decoration: underline;
+}

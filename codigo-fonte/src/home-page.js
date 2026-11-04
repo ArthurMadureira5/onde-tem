@@ -1,15 +1,12 @@
-// elementos da pagina
 const formsBusca = document.querySelectorAll('.busca-topo, .busca-destaque');
 const camposBusca = document.querySelectorAll('input[name="busca"]');
 const grupos = document.querySelectorAll('.grupo');
 const semResultado = document.querySelector('.sem-resultado');
 
-// deixa o texto minusculo e sem acento
 function normalizar(texto) {
     return texto.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
 }
 
-// busca dos produtos
 function filtrarProdutos(termo) {
     const busca = normalizar(termo);
     let encontrou = false;
@@ -22,21 +19,21 @@ function filtrarProdutos(termo) {
         produtos.forEach(function (produto) {
             const nome = normalizar(produto.dataset.nome || '');
             const mostrar = nome.includes(busca) || categoria.includes(busca);
+
             produto.hidden = !mostrar;
+
             if (mostrar) visiveis++;
         });
 
-        // esconde o grupo se nenhum produto aparecer
         grupo.hidden = visiveis === 0;
+
         if (visiveis > 0) encontrou = true;
     });
 
-    // mensagem de nenhum resultado
     semResultado.hidden = encontrou;
     semResultado.querySelector('span').textContent = termo.trim();
 }
 
-// mantem os dois campos com o mesmo texto
 function sincronizarCampos(valor) {
     camposBusca.forEach(function (campo) {
         if (campo.value !== valor) campo.value = valor;
@@ -46,49 +43,48 @@ function sincronizarCampos(valor) {
 formsBusca.forEach(function (form) {
     const campo = form.querySelector('input[name="busca"]');
 
-    // filtra enquanto digita
     campo.addEventListener('input', function () {
         sincronizarCampos(campo.value);
         filtrarProdutos(campo.value);
     });
 
-    // ao enviar abre a página de itens com o que foi digitado
     form.addEventListener('submit', function () {
         campo.value = campo.value.trim();
     });
 });
 
-// duplica as lojas para a faixa girar sem corte
 const faixa = document.querySelector('.lojas-faixa');
 const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (faixa && !reduzirMovimento) {
     faixa.querySelectorAll('.loja').forEach(function (loja) {
         const copia = loja.cloneNode(true);
+
         copia.setAttribute('aria-hidden', 'true');
         copia.setAttribute('tabindex', '-1');
+
         faixa.appendChild(copia);
     });
 }
 
-// carrinho, usa a mesma chave do Carrinho.html
 const CHAVE_CARRINHO = 'ondeTemCarrinho';
 const contadorCarrinho = document.querySelector('.contador-carrinho');
 
 function lerCarrinho() {
     try {
         const itens = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
+
         return Array.isArray(itens) ? itens : [];
     } catch (erro) {
         return [];
     }
 }
 
-// mostra quantos itens tem no carrinho
 function atualizarContador() {
     const total = lerCarrinho().reduce(function (soma, item) {
         return soma + Number(item.quantity || 0);
     }, 0);
+
     contadorCarrinho.textContent = total;
     contadorCarrinho.hidden = total === 0;
 }
@@ -96,6 +92,7 @@ function atualizarContador() {
 function adicionarAoCarrinho(botao) {
     const itens = lerCarrinho();
     const nome = botao.closest('.produto').dataset.nome;
+
     const item = itens.find(function (produto) {
         return String(produto.id) === botao.dataset.id;
     });
@@ -121,9 +118,9 @@ function adicionarAoCarrinho(botao) {
 
     atualizarContador();
 
-    // aviso rápido no botão
     botao.textContent = 'Adicionado!';
     botao.classList.add('adicionado');
+
     setTimeout(function () {
         botao.textContent = '+ Carrinho';
         botao.classList.remove('adicionado');
@@ -137,4 +134,3 @@ document.querySelectorAll('.botao-carrinho').forEach(function (botao) {
 });
 
 atualizarContador();
-

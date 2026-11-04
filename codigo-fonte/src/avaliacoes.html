@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="avaliacoes.css">
 </head>
 <body>
-
     <header class="cabecalho">
         <div class="cabecalho-conteudo">
             <a href="home-page.html" class="logo">
@@ -21,9 +20,12 @@
             </a>
 
             <form class="busca-topo" role="search" action="Pag%20Itens.html">
-                <input type="search" name="busca"
+                <input
+                    type="search"
+                    name="busca"
                     placeholder="Buscar produtos, marcas e categorias..."
-                    aria-label="Buscar produtos">
+                    aria-label="Buscar produtos"
+                >
                 <button type="submit" aria-label="Buscar">
                     <img src="img/lupa.svg" alt="">
                 </button>
@@ -59,12 +61,10 @@
     <main class="pagina-avaliacoes">
         <a class="voltar" id="link-voltar" href="Pag%20Itens.html">&lsaquo; Voltar</a>
 
-        <!-- mensagem depois que o cliente publica uma avaliação -->
         <p class="aviso-publicada" id="aviso-publicada" hidden>
             Obrigado! Sua avaliação foi publicada.
         </p>
 
-        <!-- resumo do produto e das notas -->
         <section class="resumo-avaliacoes">
             <div class="resumo-produto">
                 <div class="resumo-foto">
@@ -86,7 +86,6 @@
             <ul class="barras-notas" id="barras-notas"></ul>
         </section>
 
-        <!-- filtros -->
         <section class="filtros-avaliacoes" aria-label="Filtrar avaliações">
             <div class="filtros-notas">
                 <span class="filtros-titulo">Filtrar por:</span>
@@ -113,7 +112,6 @@
 
         <p class="texto-suave" id="quantidade-filtrada">0 avaliações</p>
 
-        <!-- lista de avaliações -->
         <div class="lista-avaliacoes" id="lista-avaliacoes"></div>
 
         <a class="voltar-produto" id="link-voltar-produto" href="Pag%20Itens.html">&larr; Voltar ao produto</a>

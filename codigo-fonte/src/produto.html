@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -13,11 +12,8 @@
 
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
     <header class="cabecalho">
-
         <a href="home-page.html" class="logo">
             <img src="img/logo-colorida.svg" alt="Onde Tem">
         </a>
@@ -36,7 +32,6 @@
         </form>
 
         <nav class="menu-usuario" aria-label="Menu do usuário">
-
             <button
                 class="botao-tema"
                 type="button"
@@ -54,9 +49,7 @@
                 <img src="img/carrinho.svg" alt="">
                 Carrinho
             </a>
-
         </nav>
-
     </header>
 
     <nav class="categorias" aria-label="Categorias">
@@ -70,8 +63,9 @@
     </nav>
 
     <main>
-
-        <a class="voltar" id="botao-voltar" href="Pag%20Itens.html">&lsaquo; Voltar</a>
+        <a class="voltar" id="botao-voltar" href="Pag%20Itens.html">
+            &lsaquo; Voltar
+        </a>
 
         <p class="migalhas">
             <a href="home-page.html">Início</a> /
@@ -80,9 +74,7 @@
         </p>
 
         <section class="grade-produto">
-
             <div class="galeria-produto">
-
                 <div class="imagem-principal">
                     <img
                         id="imagem-produto"
@@ -91,18 +83,31 @@
                     >
                 </div>
 
-                <!-- abas do produto -->
                 <div class="miniaturas abas-produto">
-                    <button type="button" class="miniatura aba-produto"
-                        aria-expanded="false" aria-controls="painel-produto">
+                    <button
+                        type="button"
+                        class="miniatura aba-produto"
+                        aria-expanded="false"
+                        aria-controls="painel-produto"
+                    >
                         Produto
                     </button>
-                    <button type="button" class="miniatura aba-produto"
-                        aria-expanded="false" aria-controls="painel-detalhes">
+
+                    <button
+                        type="button"
+                        class="miniatura aba-produto"
+                        aria-expanded="false"
+                        aria-controls="painel-detalhes"
+                    >
                         Detalhes
                     </button>
-                    <button type="button" class="miniatura aba-produto"
-                        aria-expanded="false" aria-controls="painel-caracteristicas">
+
+                    <button
+                        type="button"
+                        class="miniatura aba-produto"
+                        aria-expanded="false"
+                        aria-controls="painel-caracteristicas"
+                    >
                         Características
                     </button>
                 </div>
@@ -119,22 +124,25 @@
 
                 <div class="painel-aba" id="painel-caracteristicas" hidden>
                     <h2 class="subtitulo">Características</h2>
+
                     <table class="tabela-caracteristicas">
                         <tbody id="tabela-caracteristicas"></tbody>
                     </table>
                 </div>
-
             </div>
 
             <article class="informacoes-produto">
-
                 <span class="etiqueta">Oferta em destaque</span>
 
                 <h1 class="produto-titulo">
                     Carregando produto...
                 </h1>
 
-                <a class="avaliacoes" href="#avaliacoes-clientes" title="Ver avaliações">
+                <a
+                    class="avaliacoes"
+                    href="#avaliacoes-clientes"
+                    title="Ver avaliações"
+                >
                     <span id="estrelas">★★★★★</span>
                     <strong id="nota-avaliacao">0.0</strong>
                     <span id="total-avaliacoes">(0 avaliações)</span>
@@ -156,7 +164,6 @@
                     Carregando descrição...
                 </p>
 
-                <!-- Quantidade -->
                 <div class="quantidade-campo">
                     <label for="quantidade">Quantidade</label>
 
@@ -170,7 +177,6 @@
                 </div>
 
                 <div class="acoes-produto">
-
                     <a
                         class="botao"
                         id="comprar-agora"
@@ -186,7 +192,6 @@
                     >
                         Adicionar ao carrinho
                     </a>
-
                 </div>
 
                 <hr class="separador">
@@ -197,14 +202,10 @@
                     class="lista-beneficios"
                     id="lista-informacoes"
                 ></ul>
-
             </article>
-
         </section>
 
-        <!-- Avaliações -->
         <section class="painel painel-avaliacoes" id="avaliacoes-clientes">
-
             <h2 class="subtitulo">Avaliações de clientes</h2>
 
             <p class="texto-suave" id="resumo-avaliacoes-produto">
@@ -213,25 +214,25 @@
 
             <hr class="separador">
 
-            <!-- últimas avaliações -->
             <div id="ultimas-avaliacoes"></div>
 
-            <a class="botao botao-secundario" id="link-todas-avaliacoes" href="avaliacoes.html">
+            <a
+                class="botao botao-secundario"
+                id="link-todas-avaliacoes"
+                href="avaliacoes.html"
+            >
                 Ver todas as avaliações
             </a>
-
         </section>
-
     </main>
 
     <footer class="rodape">
-
         <div class="rodape-conteudo">
-
             <section>
                 <a href="home-page.html" class="rodape-logo">
                     ONDE TEM
                 </a>
+
                 <p>O marketplace com produtos e avaliações.</p>
             </section>
 
@@ -259,15 +260,12 @@
                     <span>Boleto</span>
                 </div>
             </section>
-
         </div>
-
     </footer>
 
     <script src="produtos.js"></script>
     <script src="dados.js"></script>
     <script src="avaliacoes-dados.js"></script>
     <script src="produto.js"></script>
-
 </body>
 </html>

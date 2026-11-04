@@ -1,8 +1,8 @@
 document.addEventListener("DOMContentLoaded", function () {
     const CHAVE_CARRINHO = "ondeTemCarrinho";
 
-    // Botão voltar
     const botaoVoltar = document.getElementById("botao-voltar");
+
     if (botaoVoltar) {
         botaoVoltar.addEventListener("click", function (evento) {
             const veioDoSite = document.referrer &&
@@ -15,32 +15,27 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Obtém o ID do produto pela URL
     const parametros = new URLSearchParams(window.location.search);
     const idProduto = parametros.get("id");
 
     let produto = null;
 
-    // Tenta localizar o produto pelo sistema de dados
     if (window.OndeTem && typeof window.OndeTem.produtoPorId === "function") {
         produto = window.OndeTem.produtoPorId(idProduto);
     }
 
-    // Tenta localizar o produto no catálogo produtos.js
     if (!produto && Array.isArray(window.produtos)) {
         produto = window.produtos.find(function (item) {
             return String(item.id) === String(idProduto);
         });
     }
 
-    // Tenta localizar o produto em uma variável global chamada produtos
     if (!produto && typeof produtos !== "undefined" && Array.isArray(produtos)) {
         produto = produtos.find(function (item) {
             return String(item.id) === String(idProduto);
         });
     }
 
-    // Pega loja e frete do produtos.js quando faltar
     if (produto && typeof produtos !== "undefined" && Array.isArray(produtos)) {
         const doCatalogo = produtos.find(function (item) {
             return String(item.id) === String(produto.id);
@@ -51,7 +46,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Elementos da página
     const categoriaElemento = document.getElementById("categoria-produto");
     const migalhaElemento = document.getElementById("nome-migalha");
     const tituloElemento = document.querySelector(".produto-titulo");
@@ -64,7 +58,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const imagemElemento = document.getElementById("imagem-produto");
     const informacoesElemento = document.getElementById("lista-informacoes");
 
-    // Se não encontrar o produto
     if (!produto) {
         console.error("Produto não encontrado. ID:", idProduto);
 
@@ -80,21 +73,21 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-    // Compatibilidade entre os nomes das propriedades
     const nome = produto.name || produto.nome || "Produto";
     const categoria = produto.category || produto.categoria || "Produtos";
     const descricao = produto.description || produto.descricao || "";
     const imagem = produto.image || produto.imagem || produto.img || "";
+
     const preco = Number(
         produto.price ?? produto.preco ?? produto.valor ?? 0
     );
 
     const nota = Number(produto.rating ?? produto.nota ?? 0);
+
     const totalAvaliacoes = Number(
         produto.reviews ?? produto.avaliacoes ?? 0
     );
 
-    // Formata o preço
     function formatarPreco(valor) {
         return Number(valor).toLocaleString("pt-BR", {
             style: "currency",
@@ -102,7 +95,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Preenche as informações do produto
     if (categoriaElemento) {
         categoriaElemento.textContent = categoria;
         categoriaElemento.href =
@@ -184,12 +176,12 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Abas do produto
     const loja = produto.store || produto.loja || "Não informada";
     const precoAntigo = Number(produto.oldPrice ?? produto.precoAntigo ?? 0);
     const freteGratis = Boolean(produto.freeShipping || produto.freteGratis);
 
     const textoAbaProduto = document.getElementById("texto-aba-produto");
+
     if (textoAbaProduto) {
         textoAbaProduto.textContent = descricao ||
             `${nome}, da categoria ${categoria}, vendido por ${loja}. ` +
@@ -197,13 +189,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const listaDetalhes = document.getElementById("lista-detalhes");
+
     if (listaDetalhes) {
         const detalhes = Array.isArray(produto.details) && produto.details.length
             ? produto.details
             : [
                 `Produto da categoria ${categoria}.`,
                 `Vendido e entregue por ${loja}.`,
-                freteGratis ? "Frete grátis para todo o Brasil." : "Frete calculado de acordo com o endereço.",
+                freteGratis
+                    ? "Frete grátis para todo o Brasil."
+                    : "Frete calculado de acordo com o endereço.",
                 `Nota ${nota.toFixed(1)} com base em ${totalAvaliacoes} avaliações.`
             ];
 
@@ -215,6 +210,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const tabelaCaracteristicas = document.getElementById("tabela-caracteristicas");
+
     if (tabelaCaracteristicas) {
         const caracteristicas = [
             ["Categoria", categoria],
@@ -226,7 +222,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (precoAntigo > preco) {
             const desconto = Math.round((1 - preco / precoAntigo) * 100);
-            caracteristicas.splice(3, 0,
+
+            caracteristicas.splice(
+                3,
+                0,
                 ["Preço anterior", formatarPreco(precoAntigo)],
                 ["Desconto", `${desconto}%`]
             );
@@ -236,15 +235,17 @@ document.addEventListener("DOMContentLoaded", function () {
             const linha = document.createElement("tr");
             const titulo = document.createElement("th");
             const dado = document.createElement("td");
+
             titulo.textContent = rotulo;
             dado.textContent = valor;
+
             linha.append(titulo, dado);
             tabelaCaracteristicas.appendChild(linha);
         });
     }
 
-    // abre o painel da aba clicada e fecha os outros
     const abas = document.querySelectorAll(".aba-produto");
+
     abas.forEach(function (aba) {
         aba.addEventListener("click", function () {
             const abrir = aba.getAttribute("aria-expanded") !== "true";
@@ -252,20 +253,29 @@ document.addEventListener("DOMContentLoaded", function () {
             abas.forEach(function (outra) {
                 outra.setAttribute("aria-expanded", "false");
                 outra.classList.remove("ativa");
-                document.getElementById(outra.getAttribute("aria-controls")).hidden = true;
+
+                document.getElementById(
+                    outra.getAttribute("aria-controls")
+                ).hidden = true;
             });
 
             if (abrir) {
-                const painel = document.getElementById(aba.getAttribute("aria-controls"));
+                const painel = document.getElementById(
+                    aba.getAttribute("aria-controls")
+                );
+
                 aba.setAttribute("aria-expanded", "true");
                 aba.classList.add("ativa");
                 painel.hidden = false;
-                painel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+                painel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "nearest"
+                });
             }
         });
     });
 
-    // Recupera os itens salvos no carrinho
     function obterCarrinho() {
         try {
             const carrinho = JSON.parse(
@@ -279,7 +289,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Adiciona o produto ao carrinho
     function adicionarAoCarrinho(irParaCarrinho) {
         const campoQuantidade = document.getElementById("quantidade");
         let quantidade = Number(campoQuantidade?.value || 1);
@@ -314,7 +323,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Botão Adicionar ao carrinho
     const botaoCarrinho = document.getElementById("adicionar-carrinho");
 
     if (botaoCarrinho) {
@@ -324,7 +332,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Botão Comprar agora
     const botaoComprar = document.getElementById("comprar-agora");
 
     if (botaoComprar) {
@@ -332,6 +339,7 @@ document.addEventListener("DOMContentLoaded", function () {
             evento.preventDefault();
 
             const campoQuantidade = document.getElementById("quantidade");
+
             const quantidade = Math.max(
                 1,
                 Math.min(10, Number(campoQuantidade?.value || 1))
@@ -352,7 +360,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Limita a quantidade entre 1 e 10
     const campoQuantidade = document.getElementById("quantidade");
 
     if (campoQuantidade) {
@@ -363,7 +370,7 @@ document.addEventListener("DOMContentLoaded", function () {
             campoQuantidade.value = quantidade;
         });
     }
-    // Avaliações do produto
+
     const ultimasAvaliacoes = document.getElementById("ultimas-avaliacoes");
     const resumoAvaliacoes = document.getElementById("resumo-avaliacoes-produto");
     const linkTodasAvaliacoes = document.getElementById("link-todas-avaliacoes");
@@ -375,11 +382,14 @@ document.addEventListener("DOMContentLoaded", function () {
         linkTodasAvaliacoes.href =
             `avaliacoes.html?id=${encodeURIComponent(produto.id)}`;
 
-        // a nota do topo usa as mesmas avaliações da seção de baixo
         if (resumo.total > 0) {
             const cheias = Math.round(resumo.media);
-            estrelasElemento.textContent = "★".repeat(cheias) + "☆".repeat(5 - cheias);
+
+            estrelasElemento.textContent =
+                "★".repeat(cheias) + "☆".repeat(5 - cheias);
+
             notaElemento.textContent = resumo.media.toFixed(1);
+
             avaliacoesElemento.textContent =
                 `(${resumo.total} ${resumo.total === 1 ? "avaliação" : "avaliações"})`;
         }
@@ -393,7 +403,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 `${resumo.total === 1 ? "avaliação" : "avaliações"} no Onde Tem.`;
         }
 
-        // mostra as 2 mais recentes
         lista
             .sort(function (a, b) {
                 return new Date(b.data) - new Date(a.data);
@@ -405,11 +414,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const autor = document.createElement("p");
                 const nome = document.createElement("strong");
+
                 nome.textContent = avaliacao.nome;
+
                 const estrelasAutor = document.createElement("span");
                 estrelasAutor.className = "estrelas-avaliacao";
                 estrelasAutor.textContent =
                     "★".repeat(avaliacao.nota) + "☆".repeat(5 - avaliacao.nota);
+
                 autor.append(nome, estrelasAutor);
 
                 if (avaliacao.verificada) {
