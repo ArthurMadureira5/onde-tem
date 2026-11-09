@@ -255,7 +255,32 @@
             align-items: center;
             justify-content: center;
         }
+        .link-carrinho {
+            position: relative;
+        }
+        .contador-carrinho {
+    
+            position: absolute;
+            top: -8px;
+            left: 10px;
+            min-width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+            border-radius: 50%;
+            background: #176b8a;
+            color: #ffffff;
+            font-size: 9px;
+            line-height: 1;
+        }
 
+
+        .contador-carrinho[hidden] {
+            display: none;
+        }
+        
         .foto-produto {
             width: 100%;
             height: 100%;
@@ -519,9 +544,10 @@
                     Entrar
                 </a>
 
-                <a href="Carrinho.html">
+                <a href="Carrinho.html" class="link-carrinho">
                     <img src="img/carrinho.svg" alt="">
-                    Carrinho
+                    <span class="contador-carrinho" id="contadorCarrinho" aria-live="polite" hidden>0</span>
+                    <span>Carrinho</span>
                 </a>
             </nav>
         </div>
@@ -617,7 +643,6 @@
         </aside>
 
         <section class="vitrine" aria-label="Lista de produtos">
-            <p class="mensagem" id="mensagem" aria-live="polite"></p>
             <div class="grade-produtos" id="gradeProdutos"></div>
         </section>
     </main>
