@@ -1,0 +1,48 @@
+body.tema-escuro {
+    background-color: #121a22;
+    color: #e6edf3;
+}
+
+body.tema-escuro .busca-topo {
+    background-color: #1d2833;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .busca-topo input {
+    color: #e6edf3;
+}
+
+body.tema-escuro .busca-topo input::placeholder {
+    color: #8fa3b5;
+}
+
+body.tema-escuro .menu-usuario {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .grupo h2 {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .card {
+    border-color: #3a7fa0;
+}
+
+body.tema-escuro .foto {
+    background-color: #1d2833;
+    color: #c3cfda;
+}
+
+body.tema-escuro .foto-loja {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .preco-antigo {
+    color: #8fa3b5;
+}
+
+body.tema-escuro .loja-nome,
+body.tema-escuro .loja-antes,
+body.tema-escuro .sem-resultado {
+    color: #c3cfda;
+}
