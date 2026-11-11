@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 09/11/2026 13:29
+**Última atualização:** 11/11/2026 17:57
 
 ---
 
@@ -10,30 +10,30 @@
 |-------------------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva                   |        28 |       286 |       102 |         19 |             28 |               3 |
 | ArthurMadureira5              |        20 |      2929 |       635 |         64 |              0 |               0 |
-| José Augusto Freitas de Sousa |         9 |      5568 |      1944 |         27 |              0 |               0 |
+| José Augusto Freitas de Sousa |        10 |      5569 |      1945 |         27 |              0 |               0 |
 | Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
 | Sara Goncalves                |        59 |      2609 |       738 |         42 |              0 |               0 |
-| github-actions[bot]           |        85 |       426 |       363 |          3 |             85 |               1 |
-| narayaneferreira27            |         2 |        31 |         1 |          7 |              0 |               0 |
+| github-actions[bot]           |        86 |       433 |       370 |          3 |             86 |               1 |
+| narayaneferreira27            |        13 |       165 |         3 |         11 |              0 |               0 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-11-02**: José Augusto Freitas de Sousa: 8, Sara Goncalves: 6, github-actions[bot]: 8
+**2026-11-04**: José Augusto Freitas de Sousa: 2, Sara Goncalves: 6, github-actions[bot]: 2, narayaneferreira27: 11
 
-**2026-10-26**: github-actions[bot]: 1
+**2026-10-28**: José Augusto Freitas de Sousa: 7, github-actions[bot]: 8
 
-**2026-10-19**: github-actions[bot]: 1
+**2026-10-21**: github-actions[bot]: 1
 
-**2026-10-12**: ArthurMadureira5: 18, José Augusto Freitas de Sousa: 1, Sara Goncalves: 39, github-actions[bot]: 36, narayaneferreira27: 2
+**2026-10-14**: ArthurMadureira5: 18, José Augusto Freitas de Sousa: 1, Sara Goncalves: 39, github-actions[bot]: 36, narayaneferreira27: 2
 
-**2026-10-05**: ArthurMadureira5: 2, Sara Goncalves: 14, github-actions[bot]: 14
+**2026-10-07**: ArthurMadureira5: 2, Sara Goncalves: 14, github-actions[bot]: 14
 
-**2026-09-28**: github-actions[bot]: 1
+**2026-09-30**: github-actions[bot]: 1
 
-**2026-09-21**: Abner Paiva: 4, github-actions[bot]: 3
+**2026-09-23**: Abner Paiva: 4, github-actions[bot]: 3
 
-**2026-09-14**: Abner Paiva: 24, Kleber Souza: 1, github-actions[bot]: 21
+**2026-09-16**: Abner Paiva: 24, Kleber Souza: 1, github-actions[bot]: 21
 
 
 
