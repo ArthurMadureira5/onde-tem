@@ -1,0 +1,188 @@
+.conteudo-vendedor {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 6%;
+}
+
+.resumo-vendedor {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.resumo-item small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 13px;
+}
+
+.resumo-item strong {
+    color: var(--azul);
+    font-size: 24px;
+}
+
+.grade-vendedor {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.form-vendedor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.form-vendedor label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.form-vendedor input,
+.form-vendedor select,
+.form-vendedor textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.form-vendedor input:focus,
+.form-vendedor select:focus,
+.form-vendedor textarea:focus {
+    border-color: var(--azul);
+    outline: none;
+}
+
+.form-vendedor textarea {
+    resize: vertical;
+}
+
+.linha-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.acoes-vendedor {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mensagem-vendedor {
+    color: var(--sucesso);
+    font-size: 13px;
+}
+
+.tabela-rolagem {
+    overflow-x: auto;
+}
+
+.tabela-vendedor {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.tabela-vendedor th,
+.tabela-vendedor td {
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--borda);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabela-vendedor th {
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
+.produto-tabela {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.produto-tabela img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--branco);
+}
+
+.preco-antigo-tabela {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+.acoes-tabela {
+    display: flex;
+    gap: 6px;
+}
+
+.botao-tabela {
+    padding: 6px 10px;
+    border: 1px solid var(--azul);
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--azul);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.botao-tabela:hover {
+    background: var(--azul-claro);
+}
+
+.botao-excluir {
+    border-color: var(--erro);
+    color: var(--erro);
+}
+
+.botao-excluir:hover {
+    background: #f8eaea;
+}
+
+.painel-pedidos {
+    margin-top: 20px;
+}
+
+.status-pedido {
+    padding: 6px 8px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    background: var(--branco);
+    color: var(--texto);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .grade-vendedor {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .resumo-vendedor {
+        grid-template-columns: 1fr;
+    }
+
+    .linha-campos {
+        grid-template-columns: 1fr;
+    }
+}

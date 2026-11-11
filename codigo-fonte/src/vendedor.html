@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Vendedor | Onde Tem</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home-page.css">
+    <link rel="stylesheet" href="vendedor.css">
+</head>
+
+<body>
+    <header class="cabecalho">
+        <a href="home-page.html" class="logo">
+            <img src="img/logo-colorida.svg" alt="Onde Tem">
+        </a>
+
+        <form class="busca-topo" role="search" action="Pag%20Itens.html">
+            <input
+                type="search"
+                name="busca"
+                placeholder="Buscar produtos, marcas e categorias..."
+                aria-label="Buscar produtos"
+            >
+
+            <button type="submit" aria-label="Buscar">
+                <img src="img/lupa.svg" alt="">
+            </button>
+        </form>
+
+        <div class="menu-usuario">
+            <button type="button" class="botao-tema" aria-label="Alternar tema">
+                <img src="img/lua.svg" alt="">
+            </button>
+
+            <a href="login.html">
+                <img src="img/usuario.svg" alt="">
+                Entrar
+            </a>
+
+            <a href="Carrinho.html" class="link-carrinho">
+                <img src="img/carrinho.svg" alt="">
+                <span class="contador-carrinho" hidden>0</span>
+                <span>Carrinho</span>
+            </a>
+        </div>
+    </header>
+
+    <nav class="categorias" aria-label="Categorias">
+        <a href="Pag%20Itens.html">Todos</a>
+        <a href="Pag%20Itens.html?categoria=Esportes">Esportes</a>
+        <a href="Pag%20Itens.html?categoria=Acessórios">Acessórios</a>
+        <a href="Pag%20Itens.html?categoria=Beleza">Beleza</a>
+        <a href="Pag%20Itens.html?categoria=Casa">Casa</a>
+        <a href="Pag%20Itens.html?categoria=Eletrônicos">Eletrônicos</a>
+        <a href="Pag%20Itens.html?categoria=Moda">Moda</a>
+    </nav>
+
+    <main class="conteudo-vendedor">
+        <p class="migalhas">
+            <a href="home-page.html">Início</a> /
+            Área do vendedor
+        </p>
+
+        <h1 class="titulo-pagina">Painel do vendedor</h1>
+
+        <section class="resumo-vendedor" aria-label="Resumo">
+            <div class="painel resumo-item">
+                <small>Produtos anunciados</small>
+                <strong id="total-produtos">0</strong>
+            </div>
+
+            <div class="painel resumo-item">
+                <small>Pedidos recebidos</small>
+                <strong id="total-pedidos">0</strong>
+            </div>
+
+            <div class="painel resumo-item">
+                <small>Faturamento</small>
+                <strong id="total-faturamento">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <div class="grade-vendedor">
+            <section class="painel">
+                <h2 class="subtitulo" id="titulo-formulario">Anunciar produto</h2>
+
+                <form id="form-produto" class="form-vendedor">
+                    <input type="hidden" name="id">
+
+                    <label>
+                        Nome do produto
+                        <input type="text" name="nome" required>
+                    </label>
+
+                    <label>
+                        Categoria
+                        <select name="categoria" required>
+                            <option value="">Selecione</option>
+                            <option value="Celulares">Celulares</option>
+                            <option value="TVs">TVs</option>
+                            <option value="Consoles">Consoles</option>
+                            <option value="Esportes">Esportes</option>
+                            <option value="Acessórios">Acessórios</option>
+                            <option value="Beleza">Beleza</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Eletrônicos">Eletrônicos</option>
+                            <option value="Moda">Moda</option>
+                        </select>
+                    </label>
+
+                    <div class="linha-campos">
+                        <label>
+                            Preço antigo
+                            <input type="number" name="precoAntigo" min="0" step="0.01">
+                        </label>
+
+                        <label>
+                            Preço de venda
+                            <input type="number" name="preco" min="0.01" step="0.01" required>
+                        </label>
+                    </div>
+
+                    <label>
+                        Imagem (caminho ou link)
+                        <input type="text" name="imagem" placeholder="img/produtos/exemplo.png">
+                    </label>
+
+                    <label>
+                        Descrição
+                        <textarea name="descricao" rows="3"></textarea>
+                    </label>
+
+                    <p class="mensagem-vendedor" id="mensagem-produto" hidden></p>
+
+                    <div class="acoes-vendedor">
+                        <button type="submit" class="botao">Salvar produto</button>
+                        <button type="button" class="botao botao-secundario" id="cancelar-edicao" hidden>Cancelar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="painel">
+                <h2 class="subtitulo">Meus produtos</h2>
+
+                <div class="tabela-rolagem">
+                    <table class="tabela-vendedor">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista-produtos"></tbody>
+                    </table>
+                </div>
+
+                <p class="texto-suave" id="sem-produtos" hidden>Nenhum produto anunciado.</p>
+            </section>
+        </div>
+
+        <section class="painel painel-pedidos">
+            <h2 class="subtitulo">Pedidos dos compradores</h2>
+
+            <div class="tabela-rolagem">
+                <table class="tabela-vendedor">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Data</th>
+                            <th>Pagamento</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-pedidos"></tbody>
+                </table>
+            </div>
+
+            <p class="texto-suave" id="sem-pedidos" hidden>Nenhum pedido recebido até o momento.</p>
+        </section>
+    </main>
+
+    <footer class="rodape"></footer>
+
+    <script src="dados.js"></script>
+    <script src="vendedor.js"></script>
+</body>
+</html>
