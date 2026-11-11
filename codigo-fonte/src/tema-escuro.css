@@ -46,3 +46,24 @@ body.tema-escuro .loja-antes,
 body.tema-escuro .sem-resultado {
     color: #c3cfda;
 }
+
+body.tema-escuro header,
+body.tema-escuro header .head {
+    background-color: #121a22;
+}
+
+body.tema-escuro header .search {
+    background-color: #1d2833;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro header .search input {
+    background-color: transparent;
+    color: #e6edf3;
+}
+
+body.tema-escuro label {
+    color: #2c4a5e;
+}
+
+
