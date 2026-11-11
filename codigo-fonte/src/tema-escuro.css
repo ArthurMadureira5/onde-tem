@@ -93,4 +93,9 @@ body.tema-escuro .botao-tema-fixo {
     color: #5fb3d6;
 }
 
+body.tema-escuro header .account small,
+body.tema-escuro header .account strong {
+    color: #5fb3d6;
+}
+
 
