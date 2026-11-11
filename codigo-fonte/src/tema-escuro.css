@@ -99,3 +99,12 @@ body.tema-escuro header .account strong {
 }
 
 
+body.tema-escuro .botao-tema {
+    border: none;
+    background: none;
+}
+
+.botao-tema:focus:not(:focus-visible) {
+    outline: none;
+}
+
