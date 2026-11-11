@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 11/11/2026 17:57
+**Última atualização:** 11/11/2026 23:45
 
 ---
 
@@ -9,17 +9,17 @@
 | Aluno                         |   Commits |   Linhas+ |   Linhas- |   Arquivos |   Docs Commits |   Docs Arquivos |
 |-------------------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva                   |        28 |       286 |       102 |         19 |             28 |               3 |
-| ArthurMadureira5              |        20 |      2929 |       635 |         64 |              0 |               0 |
+| ArthurMadureira5              |        21 |      3593 |       635 |         67 |              0 |               0 |
 | José Augusto Freitas de Sousa |        10 |      5569 |      1945 |         27 |              0 |               0 |
 | Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
 | Sara Goncalves                |        59 |      2609 |       738 |         42 |              0 |               0 |
-| github-actions[bot]           |        86 |       433 |       370 |          3 |             86 |               1 |
-| narayaneferreira27            |        13 |       165 |         3 |         11 |              0 |               0 |
+| github-actions[bot]           |        87 |       445 |       382 |          3 |             87 |               1 |
+| narayaneferreira27            |        24 |       220 |        10 |         16 |              0 |               0 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-11-04**: José Augusto Freitas de Sousa: 2, Sara Goncalves: 6, github-actions[bot]: 2, narayaneferreira27: 11
+**2026-11-04**: ArthurMadureira5: 1, José Augusto Freitas de Sousa: 2, Sara Goncalves: 6, github-actions[bot]: 3, narayaneferreira27: 22
 
 **2026-10-28**: José Augusto Freitas de Sousa: 7, github-actions[bot]: 8
 
@@ -33,7 +33,9 @@
 
 **2026-09-23**: Abner Paiva: 4, github-actions[bot]: 3
 
-**2026-09-16**: Abner Paiva: 24, Kleber Souza: 1, github-actions[bot]: 21
+**2026-09-16**: Abner Paiva: 24, github-actions[bot]: 20
+
+**2026-09-09**: Kleber Souza: 1, github-actions[bot]: 1
 
 
 
