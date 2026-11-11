@@ -24,7 +24,7 @@ function formatarPreco(valor) {
 
 function obterCaminhoImagem(produto) {
     if (produto.id === 'camiseta-f7') {
-        return 'img/Meias.png';
+        return 'img/camiseta-f7.png';
     }
 
     return (produto.image || '').replace(/^elements\//, 'img/');
