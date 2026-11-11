@@ -66,4 +66,10 @@ body.tema-escuro label {
     color: #2c4a5e;
 }
 
+body.tema-escuro .botao-tema {
+    background-color: transparent;
+    border: none;
+    color: #5fb3d6;
+}
+
 
