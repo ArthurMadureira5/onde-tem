@@ -1,0 +1,110 @@
+body.tema-escuro {
+    background-color: #121a22;
+    color: #e6edf3;
+}
+
+body.tema-escuro .busca-topo {
+    background-color: #1d2833;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .busca-topo input {
+    color: #e6edf3;
+}
+
+body.tema-escuro .busca-topo input::placeholder {
+    color: #8fa3b5;
+}
+
+body.tema-escuro .menu-usuario {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .grupo h2 {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .card {
+    border-color: #3a7fa0;
+}
+
+body.tema-escuro .foto {
+    background-color: #1d2833;
+    color: #c3cfda;
+}
+
+body.tema-escuro .foto-loja {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .preco-antigo {
+    color: #8fa3b5;
+}
+
+body.tema-escuro .loja-nome,
+body.tema-escuro .loja-antes,
+body.tema-escuro .sem-resultado {
+    color: #c3cfda;
+}
+
+body.tema-escuro header,
+body.tema-escuro header .head {
+    background-color: #121a22;
+}
+
+body.tema-escuro header .search {
+    background-color: #1d2833;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro header .search input {
+    background-color: transparent;
+    color: #e6edf3;
+}
+
+body.tema-escuro label {
+    color: #2c4a5e;
+}
+
+body.tema-escuro .botao-tema {
+    background-color: transparent;
+    border: none;
+    color: #5fb3d6;
+}
+
+.botao-tema-fixo {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 2px solid #2c7a9b;
+    background-color: #ffffff;
+    color: #2c7a9b;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 999;
+}
+
+body.tema-escuro .botao-tema-fixo {
+    background-color: #1d2833;
+    border: 2px solid #5fb3d6;
+    color: #5fb3d6;
+}
+
+body.tema-escuro header .account small,
+body.tema-escuro header .account strong {
+    color: #5fb3d6;
+}
+
+
+body.tema-escuro .botao-tema {
+    border: none;
+    background: none;
+}
+
+.botao-tema:focus:not(:focus-visible) {
+    outline: none;
+}
+
