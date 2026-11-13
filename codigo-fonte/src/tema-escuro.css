@@ -70,10 +70,9 @@ body.tema-escuro .detalhe,
 body.tema-escuro .item-imagem,
 body.tema-escuro .resumo-foto,
 body.tema-escuro .imagem-produto {
-    background-color: #263541;
-    color: #c3cfda;
-    border-color: #3a4a5a;
-}
+    background-color: transparent;
+    border-radius: 12px;
+    overflow: hidden;
 
 
 body.tema-escuro .campo input,
