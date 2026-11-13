@@ -267,3 +267,24 @@ body.tema-escuro .botao-tabela {
 body.tema-escuro .botao-tabela:hover {
     background-color: #273746;
 }
+body.tema-escuro header,
+body.tema-escuro header .head {
+    background-color: #121a22 !important;
+    border-color: #3a4a5a;
+}
+
+/* Campos de e-mail e senha */
+body.tema-escuro .wrap {
+    background-color: #17212b;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .wrap input {
+    background: transparent !important;
+    color: #e6edf3;
+    color-scheme: dark;
+}
+
+body.tema-escuro .wrap input::placeholder {
+    color: #9aabba;
+}
