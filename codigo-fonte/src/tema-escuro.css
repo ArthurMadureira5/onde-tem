@@ -36,6 +36,113 @@ body.tema-escuro .foto {
 body.tema-escuro .foto-loja {
     color: #5fb3d6;
 }
+body.tema-escuro {
+    background-color: #121a22 !important;
+    color: #e6edf3 !important;
+
+    --texto: #e6edf3;
+    --texto-suave: #b8c6d1;
+    --borda: #3a4a5a;
+    --azul-claro: #1d3948;
+
+    
+    --line: #3a4a5a;
+    --muted: #b8c6d1;
+    --deep: #8bc9e0;
+}
+
+body.tema-escuro .painel,
+body.tema-escuro .painel-aba,
+body.tema-escuro .modal-caixa,
+body.tema-escuro .lista-itens,
+body.tema-escuro .resumo,
+body.tema-escuro .card-avaliacao,
+body.tema-escuro .panel {
+    background-color: #1d2833;
+    color: #e6edf3;
+    border-color: #3a4a5a;
+}
+
+
+body.tema-escuro .imagem-principal,
+body.tema-escuro .miniatura,
+body.tema-escuro .detalhe,
+body.tema-escuro .item-imagem,
+body.tema-escuro .resumo-foto {
+    background-color: #263541;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .imagem-produto {
+    background-color: transparent;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+body.tema-escuro .campo input,
+body.tema-escuro .campo select,
+body.tema-escuro .campo textarea,
+body.tema-escuro .ordenacao,
+body.tema-escuro .metodo label,
+body.tema-escuro .filtro-nota,
+body.tema-escuro #ordenar-avaliacoes,
+body.tema-escuro .card-util button,
+body.tema-escuro .cupom input,
+body.tema-escuro .wrap input {
+    background-color: #17212b;
+    color: #e6edf3;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro input::placeholder,
+body.tema-escuro textarea::placeholder {
+    color: #9aabba;
+}
+
+
+body.tema-escuro .campo label,
+body.tema-escuro .field label,
+body.tema-escuro .opcao-filtro,
+body.tema-escuro .quantidade-campo label {
+    color: #c3cfda;
+}
+
+
+body.tema-escuro .categoria-filtro,
+body.tema-escuro .opcao-filtro,
+body.tema-escuro .loja-produto,
+body.tema-escuro .avaliacao,
+body.tema-escuro .preco-unitario,
+body.tema-escuro .linha-resumo,
+body.tema-escuro .sem-resultados,
+body.tema-escuro .sem-avaliacoes,
+body.tema-escuro .card-texto,
+body.tema-escuro .card-data {
+    color: #b8c6d1;
+}
+
+body.tema-escuro .nome-produto,
+body.tema-escuro .voltar,
+body.tema-escuro .titulo-pagina,
+body.tema-escuro .conteudo-carrinho h1,
+body.tema-escuro .resumo h2,
+body.tema-escuro .resumo-nome,
+body.tema-escuro .card-autor a {
+    color: #75c4e3;
+}
+
+body.tema-escuro .linha-total,
+body.tema-escuro .preco,
+body.tema-escuro .preco-produto,
+body.tema-escuro .preco-atual {
+    color: #e6edf3;
+}
+
+body.tema-escuro .categoria-filtro:hover,
+body.tema-escuro .categoria-filtro.ativa {
+    background-color: #176b8a;
+    color: #ffffff;
+}
 
 body.tema-escuro .preco-antigo {
     color: #8fa3b5;
@@ -63,7 +170,7 @@ body.tema-escuro header .search input {
 }
 
 body.tema-escuro label {
-    color: #2c4a5e;
+    color: #e6edf3;
 }
 
 body.tema-escuro .botao-tema {
@@ -107,4 +214,79 @@ body.tema-escuro .botao-tema {
 .botao-tema:focus:not(:focus-visible) {
     outline: none;
 }
+body.tema-escuro .conteudo-vendedor {
+    background-color: #121a22;
+    color: #e6edf3;
+}
 
+body.tema-escuro .conteudo-vendedor .titulo-pagina,
+body.tema-escuro .conteudo-vendedor .migalhas {
+    color: #e6edf3;
+}
+
+body.tema-escuro .conteudo-vendedor .migalhas a {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .bloco-vendedor,
+body.tema-escuro .resumo-item {
+    border-color: #3a4a5a;
+    background-color: #1d2833;
+    color: #e6edf3;
+}
+
+body.tema-escuro .resumo-item small,
+body.tema-escuro .tabela-vazia {
+    color: #c3cfda;
+}
+
+body.tema-escuro .resumo-item strong,
+body.tema-escuro .tabela-vendedor td {
+    color: #e6edf3;
+}
+
+body.tema-escuro .form-vendedor input,
+body.tema-escuro .form-vendedor select,
+body.tema-escuro .form-vendedor textarea,
+body.tema-escuro .status-pedido {
+    border-color: #3a4a5a;
+    background-color: #121a22;
+    color: #e6edf3;
+}
+
+body.tema-escuro .tabela-vendedor th {
+    border-color: #3a4a5a;
+    background-color: #273746;
+    color: #e6edf3;
+}
+
+body.tema-escuro .tabela-vendedor td {
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .botao-tabela {
+    background-color: #1d2833;
+}
+
+body.tema-escuro .botao-tabela:hover {
+    background-color: #273746;
+}
+body.tema-escuro header,
+body.tema-escuro header .head {
+    background-color: #121a22 !important;
+    border-color: #3a4a5a;
+}
+body.tema-escuro .wrap {
+    background-color: #17212b;
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .wrap input {
+    background: transparent !important;
+    color: #e6edf3;
+    color-scheme: dark;
+}
+
+body.tema-escuro .wrap input::placeholder {
+    color: #9aabba;
+}
