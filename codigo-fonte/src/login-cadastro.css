@@ -114,14 +114,6 @@ body.tema-escuro .search button img {
     filter: brightness(0) invert(1);
 }
 
-@media (max-width: 800px) {
-    .head .search {
-        order: 3;
-        flex: 1 1 100%;
-        min-width: 100%;
-        max-width: none;
-    }
-}
 .account {
     white-space: nowrap;
     color: var(--brand);
@@ -263,8 +255,7 @@ p.subtitle {
     padding: 15px;
 }
 
-.submit:hover,
-.search button:hover {
+.submit:hover {
     background: #15566f;
 }
 
@@ -344,6 +335,7 @@ p.subtitle {
 
     .search {
         order: 3;
+        flex: 1 1 100%;
         min-width: 100%;
         max-width: none;
     }
