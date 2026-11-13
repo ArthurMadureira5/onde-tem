@@ -68,12 +68,16 @@ body.tema-escuro .imagem-principal,
 body.tema-escuro .miniatura,
 body.tema-escuro .detalhe,
 body.tema-escuro .item-imagem,
-body.tema-escuro .resumo-foto,
+body.tema-escuro .resumo-foto {
+    background-color: #263541;
+    border-color: #3a4a5a;
+}
+
 body.tema-escuro .imagem-produto {
     background-color: transparent;
     border-radius: 12px;
     overflow: hidden;
-
+}
 
 body.tema-escuro .campo input,
 body.tema-escuro .campo select,
@@ -272,8 +276,6 @@ body.tema-escuro header .head {
     background-color: #121a22 !important;
     border-color: #3a4a5a;
 }
-
-/* Campos de e-mail e senha */
 body.tema-escuro .wrap {
     background-color: #17212b;
     border-color: #3a4a5a;
