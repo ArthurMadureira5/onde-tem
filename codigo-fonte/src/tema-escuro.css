@@ -63,7 +63,7 @@ body.tema-escuro header .search input {
 }
 
 body.tema-escuro label {
-    color: #2c4a5e;
+    color: #e6edf3;
 }
 
 body.tema-escuro .botao-tema {
@@ -107,4 +107,60 @@ body.tema-escuro .botao-tema {
 .botao-tema:focus:not(:focus-visible) {
     outline: none;
 }
+body.tema-escuro .conteudo-vendedor {
+    background-color: #121a22;
+    color: #e6edf3;
+}
 
+body.tema-escuro .conteudo-vendedor .titulo-pagina,
+body.tema-escuro .conteudo-vendedor .migalhas {
+    color: #e6edf3;
+}
+
+body.tema-escuro .conteudo-vendedor .migalhas a {
+    color: #5fb3d6;
+}
+
+body.tema-escuro .bloco-vendedor,
+body.tema-escuro .resumo-item {
+    border-color: #3a4a5a;
+    background-color: #1d2833;
+    color: #e6edf3;
+}
+
+body.tema-escuro .resumo-item small,
+body.tema-escuro .tabela-vazia {
+    color: #c3cfda;
+}
+
+body.tema-escuro .resumo-item strong,
+body.tema-escuro .tabela-vendedor td {
+    color: #e6edf3;
+}
+
+body.tema-escuro .form-vendedor input,
+body.tema-escuro .form-vendedor select,
+body.tema-escuro .form-vendedor textarea,
+body.tema-escuro .status-pedido {
+    border-color: #3a4a5a;
+    background-color: #121a22;
+    color: #e6edf3;
+}
+
+body.tema-escuro .tabela-vendedor th {
+    border-color: #3a4a5a;
+    background-color: #273746;
+    color: #e6edf3;
+}
+
+body.tema-escuro .tabela-vendedor td {
+    border-color: #3a4a5a;
+}
+
+body.tema-escuro .botao-tabela {
+    background-color: #1d2833;
+}
+
+body.tema-escuro .botao-tabela:hover {
+    background-color: #273746;
+}
