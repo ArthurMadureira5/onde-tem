@@ -55,21 +55,36 @@ header {
 }
 
 .search {
+    display: flex;
+    align-items: center;
+    flex: 1 1 350px;
+    width: 100%;
+    min-width: 250px;
+    max-width: 650px;
     height: 44px;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 1px solid var(--line);
     border-radius: 10px;
     background: #f1f3f4;
-    overflow: hidden;
 }
 
 .search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
     height: 100%;
+    padding: 10px 15px;
+    border: 0;
+    outline: 0;
     background: transparent;
+    color: #173441;
 }
 
 .search button {
+    flex: 0 0 46px;
     width: 46px;
     height: 100%;
-    flex: 0 0 46px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -83,6 +98,7 @@ header {
 .search button img {
     width: 19px;
     height: 19px;
+    object-fit: contain;
 }
 
 body.tema-escuro .search {
@@ -91,18 +107,21 @@ body.tema-escuro .search {
 }
 
 body.tema-escuro .search input {
-    background: transparent;
     color: #e6edf3;
-}
-
-body.tema-escuro .search button {
-    background: transparent;
 }
 
 body.tema-escuro .search button img {
     filter: brightness(0) invert(1);
 }
 
+@media (max-width: 800px) {
+    .head .search {
+        order: 3;
+        flex: 1 1 100%;
+        min-width: 100%;
+        max-width: none;
+    }
+}
 .account {
     white-space: nowrap;
     color: var(--brand);
