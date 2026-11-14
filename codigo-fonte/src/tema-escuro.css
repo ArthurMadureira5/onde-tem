@@ -290,3 +290,14 @@ body.tema-escuro .wrap input {
 body.tema-escuro .wrap input::placeholder {
     color: #9aabba;
 }
+body.tema-escuro .produto {
+    padding: 12px 12px 48px;
+    border: 1px solid #3a4a5a;
+    border-radius: 14px;
+    background-color: #1d2833;
+}
+
+body.tema-escuro .produto .botao-carrinho {
+    right: 12px;
+    bottom: 12px;
+}
