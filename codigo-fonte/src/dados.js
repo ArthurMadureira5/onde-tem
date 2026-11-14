@@ -102,6 +102,8 @@
         carrinho: "ondeTemCarrinho",
         produto: "ondeTemProdutoSelecionado",
         pedido: "ondeTemPedidoAtual",
+        pedidos: "ondeTemPedidos",
+        produtosVendedor: "ondeTemProdutosVendedor",
         avaliacao: "ondeTemAvaliacoes"
     };
 
@@ -184,9 +186,67 @@
         return ler(CHAVES.pedido, null);
     }
 
+    function obterPedidos() {
+        const lista = ler(CHAVES.pedidos, []);
+        const pedidos = Array.isArray(lista) ? lista : [];
+        const atual = obterPedido();
+
+        if (atual && atual.codigo && !pedidos.some(p => p.codigo === atual.codigo)) {
+            pedidos.unshift(atual);
+        }
+
+        return pedidos;
+    }
+
+    function atualizarPedido(pedido) {
+        const pedidos = obterPedidos();
+        const posicao = pedidos.findIndex(p => p.codigo === pedido.codigo);
+
+        if (posicao >= 0) {
+            pedidos[posicao] = pedido;
+        } else {
+            pedidos.unshift(pedido);
+        }
+
+        salvar(CHAVES.pedidos, pedidos);
+
+        const atual = obterPedido();
+
+        if (atual && atual.codigo === pedido.codigo) {
+            salvar(CHAVES.pedido, pedido);
+        }
+    }
+
     function salvarPedido(pedido) {
         salvar(CHAVES.pedido, pedido);
+        atualizarPedido(pedido);
     }
+
+    function aplicarProdutosVendedor() {
+        const lista = ler(CHAVES.produtosVendedor, null);
+
+        if (!Array.isArray(lista)) return;
+
+        lista.forEach(item => {
+            const atual = produtos[item.id] || {};
+
+            produtos[item.id] = {
+                ...atual,
+                id: item.id,
+                name: item.name,
+                category: item.category,
+                oldPrice: item.oldPrice || 0,
+                price: item.price,
+                rating: atual.rating || item.rating || 0,
+                reviews: atual.reviews || item.reviews || 0,
+                image: item.image,
+                description: item.description || atual.description || "",
+                details: atual.details || []
+            };
+        });
+    }
+
+    aplicarProdutosVendedor();
 
     window.OndeTem = {
         produtos,
@@ -202,6 +262,8 @@
         adicionarAoCarrinho,
         subtotal,
         obterPedido,
+        obterPedidos,
+        atualizarPedido,
         salvarPedido
     };
 })();

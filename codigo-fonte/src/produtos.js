@@ -112,6 +112,7 @@ const produtos = [
         id: 'iphone-11-pro',
         name: 'iPhone 11 Pro',
         price: 899.90,
+        oldPrice: 1299.00,
         image: 'img/produtos/iphone-11-pro.png',
         store: 'Amazon',
         category: 'Eletrônicos',
@@ -124,6 +125,7 @@ const produtos = [
         id: 'galaxy-s23',
         name: 'Galaxy S23',
         price: 459.00,
+        oldPrice: 620.00,
         image: 'img/produtos/galaxy-s23.png',
         store: 'Amazon',
         category: 'Eletrônicos',
@@ -136,6 +138,7 @@ const produtos = [
         id: 'tv-samsung',
         name: 'TV Samsung',
         price: 1000.90,
+        oldPrice: 3200.00,
         image: 'img/produtos/tv-samsung.jpg',
         store: 'Amazon',
         category: 'Eletrônicos',
@@ -148,6 +151,7 @@ const produtos = [
         id: 'tv-lg-43',
         name: 'TV LG 43"',
         price: 860.99,
+        oldPrice: 2000.00,
         image: 'img/produtos/tv-lg.png',
         store: 'KaBuM!',
         category: 'Eletrônicos',
@@ -160,6 +164,7 @@ const produtos = [
         id: 'playstation-5',
         name: 'PlayStation 5',
         price: 3400.99,
+        oldPrice: 4200.00,
         image: 'img/produtos/playstation-5.png',
         store: 'KaBuM!',
         category: 'Eletrônicos',
@@ -172,6 +177,7 @@ const produtos = [
         id: 'xbox-series-x',
         name: 'Xbox Series X',
         price: 3600.99,
+        oldPrice: 4000.00,
         image: 'img/produtos/xbox-series-x.jpg',
         store: 'Amazon',
         category: 'Eletrônicos',
@@ -181,3 +187,13 @@ const produtos = [
         freeShipping: true
     }
 ];
+
+try {
+    const produtosVendedor = JSON.parse(localStorage.getItem('ondeTemProdutosVendedor'));
+
+    if (Array.isArray(produtosVendedor)) {
+        produtos.splice(0, produtos.length, ...produtosVendedor);
+    }
+} catch (erro) {
+    console.error('Não foi possível carregar os produtos do vendedor:', erro);
+}

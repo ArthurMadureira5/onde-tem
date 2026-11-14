@@ -127,6 +127,52 @@ function adicionarAoCarrinho(botao) {
     }, 1200);
 }
 
+function formatarPreco(valor) {
+    return Number(valor).toLocaleString('pt-BR', {
+        style: 'currency',
+        currency: 'BRL'
+    });
+}
+
+function aplicarProdutosVendedor() {
+    if (typeof produtos === 'undefined') return;
+
+    grupos.forEach(function (grupo) {
+        grupo.querySelectorAll('.produto').forEach(function (card) {
+            const botao = card.querySelector('.botao-carrinho');
+            const produto = produtos.find(function (item) {
+                return item.id === botao.dataset.id;
+            });
+
+            if (!produto) {
+                card.remove();
+                return;
+            }
+
+            const foto = card.querySelector('.foto > img');
+            const precoAntigo = card.querySelector('.preco-antigo');
+
+            card.dataset.nome = produto.name;
+            card.querySelector('.foto-nome').textContent = produto.name;
+            foto.src = produto.image;
+            foto.alt = produto.name;
+
+            card.querySelector('.preco-atual').textContent = formatarPreco(produto.price);
+            precoAntigo.textContent = produto.oldPrice > produto.price ? formatarPreco(produto.oldPrice) : '';
+            precoAntigo.hidden = !(produto.oldPrice > produto.price);
+
+            botao.dataset.preco = produto.price;
+            botao.dataset.imagem = produto.image;
+        });
+
+        if (!grupo.querySelector('.produto')) {
+            grupo.remove();
+        }
+    });
+}
+
+aplicarProdutosVendedor();
+
 document.querySelectorAll('.botao-carrinho').forEach(function (botao) {
     botao.addEventListener('click', function () {
         adicionarAoCarrinho(botao);

@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     quantity: i.quantity
                 })),
                 total,
-                formaPagamento: escolhido?.value || "PIX",
+                formaPagamento: botao.dataset.finalizarCompra || escolhido?.value || "PIX",
                 status: "preparado",
                 criadoEm: new Date().toISOString()
             });

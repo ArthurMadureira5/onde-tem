@@ -71,31 +71,18 @@
 
         <section class="resumo-vendedor" aria-label="Resumo">
             <div class="resumo-item">
-                <span class="resumo-icone">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6.5v11L12 22l9-4.5v-11L12 2zm0 2.2 6.6 3.3L12 10.8 5.4 7.5 12 4.2zM5 9.1l6 3v7.6l-6-3V9.1zm8 10.6v-7.6l6-3v7.6l-6 3z"/></svg>
-                </span>
-                <div>
-                    <small>Produtos anunciados</small>
-                    <strong id="total-produtos">0</strong>
-                </div>
+                <small>Produtos anunciados</small>
+                <strong id="total-produtos">0</strong>
             </div>
 
             <div class="resumo-item">
-                <span class="resumo-icone">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></svg>
-                </span>
-                <div>
-                    <small>Pedidos recebidos</small>
-                    <strong id="total-pedidos">0</strong>
-                </div>
+                <small>Produtos vendidos</small>
+                <strong id="total-vendidos">0</strong>
             </div>
 
             <div class="resumo-item">
-                <span class="resumo-icone resumo-icone-cheio">$</span>
-                <div>
-                    <small>Faturamento</small>
-                    <strong id="total-faturamento">R$ 0,00</strong>
-                </div>
+                <small>Faturamento</small>
+                <strong id="total-faturamento">R$ 0,00</strong>
             </div>
         </section>
 
@@ -112,18 +99,20 @@
                     </label>
 
                     <label>
+                        Loja
+                        <input type="text" name="loja" required>
+                    </label>
+
+                    <label>
                         Categoria
                         <select name="categoria" required>
                             <option value="">Selecione</option>
-                            <option value="Celulares">Celulares</option>
-                            <option value="TVs">TVs</option>
-                            <option value="Consoles">Consoles</option>
                             <option value="Esportes">Esportes</option>
-                            <option value="Acessórios">Acessórios</option>
-                            <option value="Beleza">Beleza</option>
-                            <option value="Casa">Casa</option>
                             <option value="Eletrônicos">Eletrônicos</option>
                             <option value="Moda">Moda</option>
+                            <option value="Casa">Casa</option>
+                            <option value="Beleza">Beleza</option>
+                            <option value="Acessórios">Acessórios</option>
                         </select>
                     </label>
 
@@ -149,10 +138,15 @@
                         <textarea name="descricao" rows="3"></textarea>
                     </label>
 
+                    <label class="campo-check">
+                        <input type="checkbox" name="frete">
+                        Frete grátis
+                    </label>
+
                     <p class="mensagem-vendedor" id="mensagem-produto" hidden></p>
 
                     <div class="acoes-vendedor">
-                        <button type="submit" class="botao-salvar">+ Salvar produto</button>
+                        <button type="submit" class="botao-salvar" id="botao-salvar">+ Salvar produto</button>
                         <button type="button" class="botao-tabela" id="cancelar-edicao" hidden>Cancelar</button>
                     </div>
                 </form>
@@ -203,6 +197,7 @@
 
     <footer class="rodape"></footer>
 
+    <script src="produtos.js"></script>
     <script src="dados.js"></script>
     <script src="vendedor.js"></script>
     <script src="dados.js"></script>

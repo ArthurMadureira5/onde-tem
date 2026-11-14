@@ -26,37 +26,10 @@
 }
 
 .resumo-item {
-    display: flex;
-    align-items: center;
-    gap: 14px;
     padding: 12px 16px;
     border: 1px solid var(--borda);
     border-radius: 4px;
     background: var(--branco);
-}
-
-.resumo-icone {
-    width: 34px;
-    height: 34px;
-    display: inline-flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    color: var(--azul-escuro);
-}
-
-.resumo-icone svg {
-    width: 30px;
-    height: 30px;
-    fill: currentColor;
-}
-
-.resumo-icone-cheio {
-    border-radius: 50%;
-    background: var(--azul-escuro);
-    color: var(--branco);
-    font-size: 18px;
-    font-weight: 700;
 }
 
 .resumo-item small {
@@ -271,4 +244,18 @@
     .linha-campos {
         grid-template-columns: 1fr;
     }
+}
+
+.form-vendedor .campo-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+}
+
+.form-vendedor .campo-check input {
+    width: auto;
+}
+
+.tabela-vendedor tr.em-edicao td {
+    background: var(--azul-claro);
 }

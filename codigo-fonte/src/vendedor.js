@@ -1,10 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
     const OT = window.OndeTem;
-    const CHAVE_PRODUTOS = "ondeTemProdutosVendedor";
-    const CHAVE_PEDIDOS = "ondeTemPedidosVendedor";
+    const CHAVE_PRODUTOS = OT.CHAVES.produtosVendedor;
 
     const form = document.querySelector("#form-produto");
     const tituloForm = document.querySelector("#titulo-formulario");
+    const botaoSalvar = document.querySelector("#botao-salvar");
     const botaoCancelar = document.querySelector("#cancelar-edicao");
     const mensagem = document.querySelector("#mensagem-produto");
     const listaProdutos = document.querySelector("#lista-produtos");
@@ -18,49 +18,25 @@ document.addEventListener("DOMContentLoaded", () => {
         entregue: "Entregue"
     };
 
+    let lista = [];
+    let pedidos = [];
+    let idEmEdicao = "";
+
     function carregarProdutos() {
         const salvos = OT.ler(CHAVE_PRODUTOS, null);
 
         if (Array.isArray(salvos)) return salvos;
 
-        return Object.values(OT.todosProdutos()).map(p => ({
-            id: p.id,
-            nome: p.name,
-            categoria: p.category,
-            precoAntigo: p.oldPrice || 0,
-            preco: p.price,
-            imagem: p.image,
-            descricao: p.description || ""
-        }));
+        return produtos.map(produto => ({ ...produto }));
     }
 
-    function carregarPedidos() {
-        const pedidos = OT.ler(CHAVE_PEDIDOS, []);
-        const lista = Array.isArray(pedidos) ? pedidos : [];
-        const atual = OT.obterPedido();
-
-        if (atual && atual.codigo) {
-            const existente = lista.find(p => p.codigo === atual.codigo);
-
-            if (existente) {
-                existente.status = atual.status;
-            } else {
-                lista.unshift(atual);
-            }
-        }
-
-        return lista;
+    function carregarDados() {
+        lista = carregarProdutos();
+        pedidos = OT.obterPedidos();
     }
-
-    let produtos = carregarProdutos();
-    let pedidos = carregarPedidos();
 
     function salvarProdutos() {
-        OT.salvar(CHAVE_PRODUTOS, produtos);
-    }
-
-    function salvarPedidos() {
-        OT.salvar(CHAVE_PEDIDOS, pedidos);
+        OT.salvar(CHAVE_PRODUTOS, lista);
     }
 
     function mostrarMensagem(texto) {
@@ -73,10 +49,11 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function atualizarResumo() {
-        const faturamento = pedidos.reduce((soma, p) => soma + Number(p.total || 0), 0);
+        const faturamento = pedidos.reduce((soma, pedido) => soma + Number(pedido.total || 0), 0);
+        const vendidos = pedidos.reduce((soma, pedido) => soma + (pedido.itens || []).reduce((total, item) => total + Number(item.quantity || 0), 0), 0);
 
-        document.querySelector("#total-produtos").textContent = produtos.length;
-        document.querySelector("#total-pedidos").textContent = pedidos.length;
+        document.querySelector("#total-produtos").textContent = lista.length;
+        document.querySelector("#total-vendidos").textContent = vendidos;
         document.querySelector("#total-faturamento").textContent = OT.dinheiro(faturamento);
     }
 
@@ -105,34 +82,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function renderizarProdutos() {
         listaProdutos.replaceChildren();
-        semProdutos.hidden = produtos.length > 0;
+        semProdutos.hidden = lista.length > 0;
 
-        produtos.forEach(produto => {
+        lista.forEach(produto => {
             const linha = document.createElement("tr");
+            linha.classList.toggle("em-edicao", produto.id === idEmEdicao);
 
             const info = document.createElement("div");
             info.className = "produto-tabela";
 
             const imagem = document.createElement("img");
-            imagem.src = produto.imagem || "img/logo-colorida.svg";
+            imagem.src = produto.image || "img/logo-colorida.svg";
             imagem.alt = "";
 
             const nome = document.createElement("span");
-            nome.textContent = produto.nome;
+            nome.textContent = produto.name;
 
             info.append(imagem, nome);
 
             const preco = document.createElement("div");
 
-            if (Number(produto.precoAntigo) > Number(produto.preco)) {
+            if (Number(produto.oldPrice) > Number(produto.price)) {
                 const antigo = document.createElement("span");
                 antigo.className = "preco-antigo-tabela";
-                antigo.textContent = OT.dinheiro(produto.precoAntigo);
+                antigo.textContent = OT.dinheiro(produto.oldPrice);
                 preco.append(antigo);
             }
 
             const atual = document.createElement("strong");
-            atual.textContent = OT.dinheiro(produto.preco);
+            atual.textContent = OT.dinheiro(produto.price);
             preco.append(atual);
 
             const acoes = document.createElement("div");
@@ -144,7 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             linha.append(
                 criarCelula(info),
-                criarCelula(produto.categoria),
+                criarCelula(produto.category),
                 criarCelula(preco),
                 criarCelula(acoes)
             );
@@ -176,14 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             status.addEventListener("change", () => {
                 pedido.status = status.value;
-                salvarPedidos();
-
-                const atual = OT.obterPedido();
-
-                if (atual && atual.codigo === pedido.codigo) {
-                    atual.status = status.value;
-                    OT.salvarPedido(atual);
-                }
+                OT.atualizarPedido(pedido);
             });
 
             const data = pedido.criadoEm
@@ -204,77 +175,120 @@ document.addEventListener("DOMContentLoaded", () => {
         atualizarResumo();
     }
 
+    function renderizarTudo() {
+        renderizarProdutos();
+        renderizarPedidos();
+    }
+
     function limparFormulario() {
         form.reset();
+        idEmEdicao = "";
         form.elements.id.value = "";
         tituloForm.textContent = "Anunciar produto";
+        botaoSalvar.textContent = "+ Salvar produto";
         botaoCancelar.hidden = true;
+        renderizarProdutos();
     }
 
     function editarProduto(id) {
-        const produto = produtos.find(p => p.id === id);
+        const produto = lista.find(item => item.id === id);
 
         if (!produto) return;
 
+        idEmEdicao = id;
         form.elements.id.value = produto.id;
-        form.elements.nome.value = produto.nome;
-        form.elements.categoria.value = produto.categoria;
-        form.elements.precoAntigo.value = produto.precoAntigo || "";
-        form.elements.preco.value = produto.preco;
-        form.elements.imagem.value = produto.imagem || "";
-        form.elements.descricao.value = produto.descricao || "";
+        form.elements.nome.value = produto.name;
+        form.elements.loja.value = produto.store || "";
+        form.elements.categoria.value = produto.category;
+        form.elements.precoAntigo.value = produto.oldPrice || "";
+        form.elements.preco.value = produto.price;
+        form.elements.imagem.value = produto.image || "";
+        form.elements.descricao.value = produto.description || "";
+        form.elements.frete.checked = Boolean(produto.freeShipping);
 
-        tituloForm.textContent = "Editar produto";
+        tituloForm.textContent = `Editar produto: ${produto.name}`;
+        botaoSalvar.textContent = "Salvar alterações";
         botaoCancelar.hidden = false;
+
+        renderizarProdutos();
         form.scrollIntoView({ behavior: "smooth", block: "start" });
+        form.elements.nome.focus({ preventScroll: true });
     }
 
     function excluirProduto(id) {
-        const produto = produtos.find(p => p.id === id);
-
-        if (!produto || !confirm(`Deseja excluir "${produto.nome}"?`)) return;
-
-        produtos = produtos.filter(p => p.id !== id);
+        lista = lista.filter(item => item.id !== id);
         salvarProdutos();
-        renderizarProdutos();
 
-        if (form.elements.id.value === id) limparFormulario();
+        if (idEmEdicao === id) {
+            limparFormulario();
+        } else {
+            renderizarProdutos();
+        }
+    }
+
+    function calcularDesconto(antigo, atual) {
+        if (!(antigo > atual)) return "";
+
+        return `${Math.round((1 - atual / antigo) * 100)}% OFF`;
     }
 
     form.addEventListener("submit", event => {
         event.preventDefault();
 
         const dados = new FormData(form);
-        const id = dados.get("id");
+        const id = String(dados.get("id") || "");
+        const existente = lista.find(item => item.id === id);
+
+        const nome = String(dados.get("nome")).trim();
+        const loja = String(dados.get("loja")).trim();
+        const categoria = String(dados.get("categoria"));
+        const precoAntigo = Number(dados.get("precoAntigo")) || 0;
+        const preco = Number(dados.get("preco"));
+
+        if (!nome || !loja || !categoria || !(preco > 0)) return;
 
         const produto = {
-            id: id || `produto-${Date.now()}`,
-            nome: String(dados.get("nome")).trim(),
-            categoria: String(dados.get("categoria")),
-            precoAntigo: Number(dados.get("precoAntigo")) || 0,
-            preco: Number(dados.get("preco")),
-            imagem: String(dados.get("imagem")).trim(),
-            descricao: String(dados.get("descricao")).trim()
+            ...(existente || { rating: 0, reviews: 0 }),
+            id: existente ? existente.id : `produto-${Date.now()}`,
+            name: nome,
+            store: loja,
+            category: categoria,
+            oldPrice: precoAntigo,
+            price: preco,
+            image: String(dados.get("imagem")).trim(),
+            description: String(dados.get("descricao")).trim(),
+            freeShipping: dados.get("frete") === "on",
+            badge: calcularDesconto(precoAntigo, preco) || (existente && !existente.oldPrice ? existente.badge : "")
         };
 
-        if (!produto.nome || !produto.categoria || !(produto.preco > 0)) return;
-
-        if (id) {
-            produtos = produtos.map(p => p.id === id ? produto : p);
-            mostrarMensagem("Produto atualizado com sucesso.");
+        if (existente) {
+            lista = lista.map(item => item.id === produto.id ? produto : item);
         } else {
-            produtos.push(produto);
-            mostrarMensagem("Produto anunciado com sucesso.");
+            lista.push(produto);
         }
 
         salvarProdutos();
-        renderizarProdutos();
         limparFormulario();
+        mostrarMensagem(existente ? "Produto atualizado com sucesso." : "Produto anunciado com sucesso.");
     });
 
     botaoCancelar.addEventListener("click", limparFormulario);
 
-    salvarPedidos();
-    renderizarProdutos();
-    renderizarPedidos();
+    window.addEventListener("storage", event => {
+        if (event.key === CHAVE_PRODUTOS || event.key === OT.CHAVES.pedidos || event.key === OT.CHAVES.pedido) {
+            carregarDados();
+            renderizarTudo();
+        }
+    });
+
+    window.addEventListener("pageshow", event => {
+        if (event.persisted) {
+            carregarDados();
+            renderizarTudo();
+        }
+    });
+
+    carregarDados();
+    salvarProdutos();
+    renderizarTudo();
 });
