@@ -1,6 +1,6 @@
 # 📊 Relatório de Contribuições do Projeto
 
-**Última atualização:** 29/11/2026 20:08
+**Última atualização:** 29/11/2026 20:12
 
 ---
 
@@ -12,14 +12,14 @@
 | ArthurMadureira5              |        24 |      4070 |       836 |         71 |              0 |               0 |
 | José Augusto Freitas de Sousa |        12 |      5569 |      1947 |         28 |              1 |               1 |
 | Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
-| Sara Goncalves                |       106 |      2944 |       841 |         55 |              1 |               0 |
-| github-actions[bot]           |       101 |       548 |       481 |          3 |            101 |               1 |
+| Sara Goncalves                |       107 |      2949 |       842 |         55 |              2 |               0 |
+| github-actions[bot]           |       102 |       564 |       495 |          3 |            102 |               1 |
 | narayaneferreira27            |        26 |       223 |        10 |         17 |              0 |               0 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-11-22**: ArthurMadureira5: 1, José Augusto Freitas de Sousa: 1, Sara Goncalves: 4, github-actions[bot]: 2
+**2026-11-22**: ArthurMadureira5: 1, José Augusto Freitas de Sousa: 1, Sara Goncalves: 5, github-actions[bot]: 3
 
 **2026-11-15**: Sara Goncalves: 2, github-actions[bot]: 1
 
