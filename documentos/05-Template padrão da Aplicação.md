@@ -39,13 +39,17 @@ Font-size:
 
 O código utilizado para a construção dos elementos citados, incluindo a responsividade, pode ser consultado <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/tree/main/codigo-fonte/src">aqui</a>. As imagens e ícones utilizados no projeto estão disponíveis <a href="https://github.com/ICEI-PUC-Minas-PMV-ADS/pmv-ads-2026-2-t9-g2-avaliacao-de-produtos/tree/main/codigo-fonte/src/img">aqui</a>.
 
+# LAYOUT DO SITE
 
 <img width="1440" height="741" alt="Tela inial (1)" src="https://github.com/user-attachments/assets/beda9f40-13ab-41b9-a23b-b3050bcc6c31" />
 <img width="1440" height="741" alt="Tela inial (2)" src="https://github.com/user-attachments/assets/122b0fbd-6c68-4a0e-82f9-e8c25cf35ba9" />
 
 
 
-> **LOGO**:
+# LOGO
+
+Para a criação da logo e das cores escolhidas, pensamos em remeter à ideia de busca, tanto no nome quanto no símbolo utilizado, que foi a lupa. As cores azul e verde são cores tranquilas, que fazem com que a pessoa permaneça mais tempo no site e possuem significados que atraem o comprador.
+
 <img width="110" height="27" alt="Onde Tem (1)" src="https://github.com/user-attachments/assets/5885ba40-dc96-4693-9e10-ce62db2221de" />
 
 <img width="147" height="36" alt="Onde Tem" src="https://github.com/user-attachments/assets/f59fb010-a496-4b11-9052-4ab7224f4dd5" />
