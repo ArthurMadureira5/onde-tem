@@ -11,8 +11,6 @@
 https://github.com/user-attachments/assets/b3ec870f-b2e6-4e4b-b2cb-a62541128b5a
 
 
-[Adicione vídeo de apresentação.]
-
 ## Hospedagem
 
 [Adicione o endereço eletrônico público onde o site encontra-se hospedado.]
