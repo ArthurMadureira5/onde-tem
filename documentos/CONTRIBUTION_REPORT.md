@@ -10,16 +10,16 @@
 |-------------------------------|-----------|-----------|-----------|------------|----------------|-----------------|
 | Abner Paiva                   |        28 |       286 |       102 |         19 |             28 |               3 |
 | ArthurMadureira5              |        24 |      4070 |       836 |         71 |              0 |               0 |
-| José Augusto Freitas de Sousa |        13 |      5696 |      1958 |         29 |              1 |               1 |
+| José Augusto Freitas de Sousa |        14 |      5701 |      1959 |         30 |              2 |               1 |
 | Kleber Souza                  |         1 |       774 |         0 |         19 |              1 |               3 |
 | Sara Goncalves                |       109 |      2951 |       844 |         56 |              3 |               1 |
-| github-actions[bot]           |       104 |       572 |       503 |          3 |            104 |               1 |
+| github-actions[bot]           |       105 |       577 |       508 |          3 |            105 |               1 |
 | narayaneferreira27            |        26 |       223 |        10 |         17 |              0 |               0 |
 
 
 ## 📅 Contribuições Semanais (Todo o Semestre)
 
-**2026-11-22**: ArthurMadureira5: 1, José Augusto Freitas de Sousa: 2, Sara Goncalves: 7, github-actions[bot]: 5
+**2026-11-22**: ArthurMadureira5: 1, José Augusto Freitas de Sousa: 3, Sara Goncalves: 7, github-actions[bot]: 6
 
 **2026-11-15**: Sara Goncalves: 2, github-actions[bot]: 1
 
