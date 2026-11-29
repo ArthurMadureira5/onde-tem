@@ -10,9 +10,7 @@ O objetivo desse projeto é a criação de uma aplicação web destinada a pesso
 
 ## Integrantes
 
-* Abner Paiva
 * Arthur Penido
-* Gustavo Guedes
 * José Sousa
 * Narayane Ferreira
 * Sara Silva
